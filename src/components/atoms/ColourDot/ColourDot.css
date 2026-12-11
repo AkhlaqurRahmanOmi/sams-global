@@ -1,0 +1,13 @@
+.c-dot {
+  display: inline-block;
+  flex: 0 0 auto;
+  width: var(--dot-size-md);
+  height: var(--dot-size-md);
+  border-radius: var(--radius-round);
+  background-color: var(--dot, var(--brand));
+}
+
+.c-dot--sm {
+  width: var(--dot-size-sm);
+  height: var(--dot-size-sm);
+}

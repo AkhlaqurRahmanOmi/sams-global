@@ -1,0 +1,21 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(./.env)",
+      "Read(./.env.*)",
+      "Bash(pnpm payload migrate)",
+      "Bash(pnpm payload migrate -*)",
+      "Bash(pnpm payload migrate:fresh*)",
+      "Bash(pnpm payload migrate:reset*)",
+      "Bash(pnpm payload migrate:down*)",
+      "Bash(pnpm payload migrate:refresh*)",
+      "Bash(npx payload migrate)",
+      "Bash(npx payload migrate -*)",
+      "Bash(npx payload migrate:fresh*)",
+      "Bash(npx payload migrate:reset*)",
+      "Bash(npx payload migrate:down*)",
+      "Bash(npx payload migrate:refresh*)",
+      "Bash(psql*)"
+    ]
+  }
+}

@@ -1,0 +1,6 @@
+.c-field-error {
+  color: var(--alert-fg);
+  font-size: var(--fs-small);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-snug);
+}

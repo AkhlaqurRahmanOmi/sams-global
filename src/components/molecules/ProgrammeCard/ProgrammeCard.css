@@ -1,0 +1,52 @@
+.c-programme-card {
+  background-color: var(--surface-raised);
+  border-radius: var(--radius-lg);
+  border-top: var(--border-width-accent) solid var(--accent-orange);
+  padding: var(--space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.c-programme-card__eyebrow {
+  font-size: var(--fs-caption);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--ls-eyebrow);
+  text-transform: uppercase;
+  color: var(--brand-strong);
+}
+
+.c-programme-card__title {
+  margin: var(--space-0);
+  font-size: var(--fs-subtitle);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-snug);
+  color: var(--text-primary);
+}
+
+.c-programme-card__body {
+  margin: var(--space-0);
+  flex-grow: 1;
+  color: var(--text-muted);
+}
+
+.c-programme-card__links {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  border-top: var(--border-hairline);
+  padding-top: var(--space-3);
+}
+
+.c-programme-card__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--control-h-md);
+  font-weight: var(--fw-semibold);
+  color: var(--text-link);
+  text-decoration: none;
+}
+
+.c-programme-card__link:hover {
+  color: var(--text-link-hover);
+}

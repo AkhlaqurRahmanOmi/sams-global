@@ -1,0 +1,23 @@
+.c-site-header {
+  width: 100%;
+  background-color: var(--surface-page);
+  border-bottom: var(--border-hairline);
+}
+
+.c-site-header__bar {
+  max-width: var(--content-max);
+  margin-inline: auto;
+  padding: var(--space-3) var(--space-5);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+@media (--bp-md) {
+  .c-site-header__bar {
+    padding: var(--space-3-5) var(--space-8);
+    gap: var(--space-5);
+  }
+}

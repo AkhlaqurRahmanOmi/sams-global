@@ -1,0 +1,28 @@
+.c-text-link {
+  color: var(--text-link);
+  font-weight: var(--fw-semibold);
+  text-decoration: none;
+  transition: color var(--duration-base) var(--ease-standard);
+}
+
+.c-text-link:hover {
+  color: var(--text-link-hover);
+}
+
+.c-text-link--inverse {
+  color: var(--text-on-inverse);
+  font-weight: var(--fw-semibold);
+}
+
+.c-text-link--inverse:hover {
+  color: var(--text-muted-on-inverse);
+}
+
+.c-text-link--inverse-muted {
+  color: var(--text-muted-on-inverse);
+  font-weight: var(--fw-regular);
+}
+
+.c-text-link--inverse-muted:hover {
+  color: var(--text-on-inverse);
+}

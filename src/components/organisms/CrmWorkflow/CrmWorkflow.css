@@ -1,0 +1,161 @@
+.c-crm-workflow {
+  background-color: var(--section-white-bg);
+  color: var(--section-white-fg);
+  border-bottom: var(--border-hairline);
+}
+
+.c-crm-workflow__inner {
+  padding-block: var(--section-pad-y-sm);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-7);
+}
+
+.c-crm-workflow__header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-4);
+}
+
+.c-crm-workflow__head-copy {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2-5);
+  max-width: var(--audience-strip-max-w);
+}
+
+.c-crm-workflow__logo {
+  height: var(--audience-crm-logo-h);
+  width: auto;
+  align-self: flex-start;
+  object-fit: contain;
+}
+
+.c-crm-workflow__wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--audience-crm-logo-h);
+}
+
+.c-crm-workflow__name {
+  font-size: var(--fs-card);
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-tight);
+  color: var(--text-primary);
+}
+
+.c-crm-workflow__heading {
+  margin: var(--space-0);
+  font-size: var(--fs-section);
+  line-height: var(--lh-tight);
+  font-weight: var(--fw-semibold);
+}
+
+.c-crm-workflow__intro {
+  margin: var(--space-0);
+  font-size: var(--fs-lead);
+  line-height: var(--lh-body);
+  color: var(--section-white-muted);
+}
+
+.c-crm-workflow__badge {
+  display: inline-flex;
+  align-items: center;
+  font-size: var(--fs-small);
+  font-weight: var(--fw-semibold);
+  color: var(--pending-fg);
+  background-color: var(--pending-bg);
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-pill);
+  white-space: nowrap;
+}
+
+.c-crm-workflow__flow {
+  list-style: none;
+  margin: var(--space-0);
+  padding: var(--space-0);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.c-crm-workflow__step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.c-crm-workflow__arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--brand);
+  transform: rotate(90deg);
+  flex-shrink: 0;
+}
+
+.c-crm-workflow__actions {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--space-3);
+}
+
+.c-crm-workflow__primary {
+  width: 100%;
+  text-align: center;
+}
+
+.c-crm-workflow__secondary {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--control-h-md);
+  font-weight: var(--fw-semibold);
+  font-size: var(--fs-ui);
+}
+
+@media (--bp-sm) {
+  .c-crm-workflow__primary {
+    width: auto;
+    align-self: flex-start;
+  }
+}
+
+@media (--bp-lg) {
+  .c-crm-workflow__inner {
+    padding-block: var(--section-pad-y-md) var(--space-16);
+  }
+
+  .c-crm-workflow__header {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--space-10);
+  }
+
+  .c-crm-workflow__flow {
+    flex-direction: row;
+    align-items: stretch;
+  }
+
+  .c-crm-workflow__step {
+    flex: 1 1 0;
+    min-width: 0;
+    flex-direction: row;
+    align-items: stretch;
+  }
+
+  .c-crm-workflow__arrow {
+    transform: none;
+    align-self: center;
+  }
+
+  .c-crm-workflow__actions {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--space-4);
+  }
+}

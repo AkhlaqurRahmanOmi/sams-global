@@ -1,0 +1,33 @@
+.c-breadcrumb {
+  color: var(--text-muted);
+  font-size: var(--fs-small);
+  line-height: var(--lh-snug);
+}
+
+.c-breadcrumb--inverse {
+  color: var(--text-muted-on-inverse);
+}
+
+.c-breadcrumb__list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1-5);
+  margin: var(--space-0);
+  padding: var(--space-0);
+}
+
+.c-breadcrumb__item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1-5);
+}
+
+.c-breadcrumb__link {
+  text-decoration: none;
+}
+
+.c-breadcrumb__link:hover {
+  text-decoration: underline;
+  text-underline-offset: var(--space-1);
+}

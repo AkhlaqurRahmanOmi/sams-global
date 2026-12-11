@@ -1,0 +1,14 @@
+.c-icon {
+  display: inline-block;
+  flex: 0 0 auto;
+}
+
+.c-icon--sm {
+  width: var(--icon-sm);
+  height: var(--icon-sm);
+}
+
+.c-icon--md {
+  width: var(--icon-md);
+  height: var(--icon-md);
+}

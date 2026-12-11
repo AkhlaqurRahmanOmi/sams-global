@@ -1,0 +1,58 @@
+.c-uses-grid {
+  background-color: var(--section-pale-bg);
+  color: var(--section-pale-fg);
+  border-bottom: var(--border-hairline);
+}
+
+.c-uses-grid__inner {
+  padding-block: var(--section-pad-y-sm);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.c-uses-grid__header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.c-uses-grid__heading {
+  margin: var(--space-0);
+  font-size: var(--fs-section);
+  line-height: var(--lh-tight);
+  font-weight: var(--fw-semibold);
+}
+
+.c-uses-grid__intro {
+  margin: var(--space-0);
+  font-size: var(--fs-lead);
+  line-height: var(--lh-body);
+  color: var(--section-pale-muted);
+  max-width: var(--audience-intro-max-w);
+}
+
+.c-uses-grid__list {
+  list-style: none;
+  margin: var(--space-0);
+  padding: var(--space-0);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+}
+
+@media (--bp-md) {
+  .c-uses-grid__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (--bp-lg) {
+  .c-uses-grid__inner {
+    padding-block: var(--section-pad-y-md);
+  }
+
+  .c-uses-grid__list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

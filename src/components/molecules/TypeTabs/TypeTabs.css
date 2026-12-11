@@ -1,0 +1,54 @@
+.c-type-tabs__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: var(--space-0);
+  padding: var(--space-0);
+  list-style: none;
+}
+
+.c-type-tabs__item {
+  display: flex;
+}
+
+.c-type-tabs__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--control-h-md);
+  padding: var(--space-2-5) var(--space-4);
+  border: var(--border-hairline);
+  border-radius: var(--radius-pill);
+  background-color: var(--surface-raised);
+  color: var(--brand-strong);
+  font-size: var(--fs-ui);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-tight);
+  text-decoration: none;
+  transition:
+    background-color var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard);
+}
+
+.c-type-tabs__link:hover {
+  border-color: var(--brand-strong);
+  color: var(--deep-ink);
+}
+
+.c-type-tabs__link--active {
+  border-color: var(--brand-strong);
+  background-color: var(--brand-strong);
+  color: var(--text-on-inverse);
+}
+
+.c-type-tabs__link--active:hover {
+  border-color: var(--deep-teal);
+  background-color: var(--deep-teal);
+  color: var(--text-on-inverse);
+}
+
+@media (--bp-md) {
+  .c-type-tabs__link {
+    padding: var(--space-2-5) var(--space-5);
+  }
+}

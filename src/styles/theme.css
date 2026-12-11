@@ -1,0 +1,269 @@
+/* Central design tokens — the only place design values are written (constitution §3). */
+
+@custom-media --bp-sm (min-width: 480px);
+@custom-media --bp-md (min-width: 768px);
+@custom-media --bp-lg (min-width: 1024px);
+@custom-media --bp-xl (min-width: 1440px);
+
+:root {
+  /* Brand & neutral palette */
+  --brand: #3A718B;
+  --brand-strong: #2C5568;
+  --deep-teal: #26495A;
+  --pale-blue-grey: #E7EFF2;
+  --warm-white: #FAF9F6;
+  --deep-ink: #162C35;
+  --accent-orange: #E7974D;
+  --white: #FFFFFF;
+  --muted: #4A5F68;
+  --muted-on-dark: #E6EFF3;
+  --line: #D3E0E6;
+
+  /* Semantic surfaces */
+  --surface-page: var(--warm-white);
+  --surface-raised: var(--white);
+  --surface-muted: var(--pale-blue-grey);
+  --surface-inverse: var(--deep-teal);
+  --surface-brand: var(--brand);
+
+  /* Semantic text */
+  --text-primary: var(--deep-ink);
+  --text-muted: var(--muted);
+  --text-on-inverse: var(--white);
+  --text-muted-on-inverse: var(--muted-on-dark);
+  --text-link: var(--brand-strong);
+  --text-link-hover: var(--deep-ink);
+
+  /* Interactive */
+  --focus-ring: var(--brand);
+  --control-border: #9FB3BC;
+  --line-on-inverse: rgb(255 255 255 / 20%);
+  --line-on-inverse-strong: rgb(255 255 255 / 45%);
+
+  /* Status badge pairs */
+  --ok-bg: #DDF0E4;
+  --ok-fg: #1F6B40;
+  --review-bg: #FBE3CF;
+  --review-fg: #8A4512;
+  --alert-bg: #FBE8E4;
+  --alert-fg: #A3361F;
+  --info-bg: var(--pale-blue-grey);
+  --info-fg: var(--brand-strong);
+  --pending-bg: #EEF2F4;
+  --pending-fg: var(--muted);
+
+  /* Section backgrounds */
+  --section-white-bg: var(--warm-white);
+  --section-white-fg: var(--deep-ink);
+  --section-white-muted: var(--muted);
+  --section-pale-bg: var(--pale-blue-grey);
+  --section-pale-fg: var(--deep-ink);
+  --section-pale-muted: var(--muted);
+  --section-teal-bg: var(--deep-teal);
+  --section-teal-fg: var(--white);
+  --section-teal-muted: var(--muted-on-dark);
+
+  /* Product-neutral accent defaults (overridden on product wrappers via CMS data) */
+  --product-accent: var(--brand);
+  --product-accent-strong: var(--brand-strong);
+
+  /* Typography */
+  --font-sans: var(--font-poppins), system-ui, sans-serif;
+
+  --fs-hero: clamp(2.25rem, 2.3vw + 1.6875rem, 3.75rem);
+  --fs-page-title: clamp(2.125rem, 1.71vw + 1.6875rem, 3.25rem);
+  --fs-section: clamp(1.625rem, 0.76vw + 1.4375rem, 2.125rem);
+  --fs-stat: clamp(2.5rem, 2.29vw + 1.9375rem, 4rem);
+  --fs-title-sm: 1.75rem;
+  --fs-card: 1.375rem;
+  --fs-subtitle: 1.25rem;
+  --fs-lead: 1.125rem;
+  --fs-body: 1rem;
+  --fs-ui: 0.9375rem;
+  --fs-caption: 0.875rem;
+  --fs-small: 0.8125rem;
+  --fs-micro: 0.75rem;
+
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+
+  --lh-display: 1.1;
+  --lh-tight: 1.2;
+  --lh-snug: 1.3;
+  --lh-body: 1.6;
+
+  --ls-heading: -0.02em;
+  --ls-eyebrow: 0.12em;
+
+  /* Spacing (4px base grid) */
+  --space-0: 0;
+  --space-0-5: 0.125rem;
+  --space-1: 0.25rem;
+  --space-1-5: 0.375rem;
+  --space-2: 0.5rem;
+  --space-2-5: 0.625rem;
+  --space-3: 0.75rem;
+  --space-3-5: 0.875rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-5-5: 1.375rem;
+  --space-6: 1.5rem;
+  --space-7: 1.75rem;
+  --space-8: 2rem;
+  --space-9: 2.25rem;
+  --space-10: 2.5rem;
+  --space-11: 2.75rem;
+  --space-12: 3rem;
+  --space-14: 3.5rem;
+  --space-16: 4rem;
+  --space-18: 4.5rem;
+  --space-20: 5rem;
+  --space-22: 5.5rem;
+  --space-24: 6rem;
+
+  /* Radii */
+  --radius-xs: 0.125rem;
+  --radius-sm: 0.25rem;
+  --radius-control: 0.375rem;
+  --radius-md: 0.625rem;
+  --radius-panel: 0.875rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.25rem;
+  --radius-pill: 999px;
+  --radius-round: 50%;
+
+  /* Borders */
+  --border-width-thin: 1px;
+  --border-width-thick: 2px;
+  --border-hairline: var(--border-width-thin) solid var(--line);
+  --border-hairline-inverse: var(--border-width-thin) solid var(--line-on-inverse);
+
+  /* Shadows */
+  --shadow-card: 0 0.375rem 1.125rem rgb(22 44 53 / 10%);
+  --shadow-raised: 0 0.75rem 2rem rgb(22 44 53 / 14%);
+
+  /* Z-index */
+  --z-base: 1;
+  --z-sticky: 20;
+  --z-overlay: 40;
+  --z-modal: 60;
+  --z-toast: 80;
+
+  /* Motion */
+  --duration-fast: 150ms;
+  --duration-base: 200ms;
+  --duration-slow: 350ms;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+
+  /* Layout */
+  --content-max: 77.5rem;
+  --gutter: var(--space-5);
+  --gutter-wide: var(--space-8);
+  --section-pad-y-sm: var(--space-10);
+  --section-pad-y-md: var(--space-14);
+  --step-badge-size: 2.125rem;
+
+  /* Site shell & controls */
+  --header-logo-h-base: 1.5rem;
+  --header-logo-h-md: 1.75rem;
+  --header-logo-h-lg: 2.125rem;
+  --control-h-md: 2.75rem;
+  --control-h-lg: 3rem;
+  --icon-sm: 0.875rem;
+  --icon-md: 1.125rem;
+  --nav-toggle-size: 1.75rem;
+  --dot-size-sm: 0.5625rem;
+  --dot-size-md: 0.625rem;
+  --nav-panel-min-w: 18.75rem;
+  --footer-brand-max-w: 20rem;
+
+  /* Hero */
+  --hero-s0: 30%;
+  --hero-s1: 38%;
+  --hero-s2: 50%;
+  --hero-s3: 62%;
+  --hero-s4: 72%;
+  --hero-pic-w: 70%;
+  --hero-s0-narrow: 28%;
+  --hero-s1-narrow: 35%;
+  --hero-s2-narrow: 42%;
+  --hero-s3-narrow: 49%;
+  --hero-s4-narrow: 56%;
+  --hero-pic-w-narrow: 64%;
+  --hero-fade-y: linear-gradient(
+    180deg,
+    rgb(38 73 90 / 0%) 40%,
+    rgb(38 73 90 / 55%) 72%,
+    var(--deep-teal) 100%
+  );
+  --hero-fade-x: linear-gradient(
+    90deg,
+    var(--deep-teal) 0%,
+    rgb(38 73 90 / 86%) 10%,
+    rgb(38 73 90 / 45%) 24%,
+    rgb(38 73 90 / 12%) 38%,
+    rgb(38 73 90 / 0%) 50%
+  );
+  --hero-shade: linear-gradient(
+    90deg,
+    var(--deep-teal) 0%,
+    var(--deep-teal) var(--hero-s0),
+    rgb(38 73 90 / 88%) var(--hero-s1),
+    rgb(38 73 90 / 50%) var(--hero-s2),
+    rgb(38 73 90 / 12%) var(--hero-s3),
+    rgb(38 73 90 / 0%) var(--hero-s4)
+  );
+  --hero-shade-narrow: linear-gradient(
+    90deg,
+    var(--deep-teal) 0%,
+    var(--deep-teal) var(--hero-s0-narrow),
+    rgb(38 73 90 / 88%) var(--hero-s1-narrow),
+    rgb(38 73 90 / 50%) var(--hero-s2-narrow),
+    rgb(38 73 90 / 12%) var(--hero-s3-narrow),
+    rgb(38 73 90 / 0%) var(--hero-s4-narrow)
+  );
+  --hero-photo-min-h: 28.75rem;
+  --hero-ratio-phone: 16 / 10;
+  --hero-copy-max-w: 37.5rem;
+  --hero-intro-max-w: 35rem;
+  --hero-blend-pad-y-top: 4rem;
+  --hero-blend-pad-y-bottom: 4.25rem;
+  --hero-blend-pad-right: 3rem;
+
+  /* Homepage & illustrations */
+  --border-width-accent: 0.25rem;
+  --radius-2xl: 1.5rem;
+  --products-intro-max-w: 47.5rem;
+  --product-logo-h: 3.25rem;
+  --cta-panel-max-w: 73.5rem;
+  --illus-max-w: 28.75rem;
+  --illus-dot-size: 2.375rem;
+  --illus-avatar-size: 1.625rem;
+  --illus-avatar-sm: 1.25rem;
+  --illus-uni-size: 3.625rem;
+  --illus-uni-max-w: 6rem;
+  --illus-rail-offset: 1.0625rem;
+  --illus-net-dot: 0.5625rem;
+
+  /* Audience pages & scene illustrations */
+  --fs-scene-stat: 1.875rem;
+  --fs-scene-sm: 0.6875rem;
+  --fs-scene-xs: 0.625rem;
+  --audience-logo-box-h: 2.375rem;
+  --audience-logo-h: 2.25rem;
+  --audience-crm-logo-h: 2.5rem;
+  --audience-intro-max-w: 42.5rem;
+  --audience-strip-max-w: 45rem;
+  --audience-action-max-w: 21.25rem;
+  --audience-card-max-w: 32.5rem;
+  --audience-prog-max-w: 35rem;
+  --audience-demo-copy-min-w: 27.5rem;
+
+  /* Contact & form controls */
+  --textarea-min-h: 6rem;
+  --contact-main-basis: 37.5rem;
+  --contact-aside-basis: 18.75rem;
+  --contact-check-min-w: 9.375rem;
+}

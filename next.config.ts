@@ -45,6 +45,8 @@ const nextConfig: NextConfig = {
     return webpackConfig
   },
   reactStrictMode: true,
+  // FR-SE-4: legal routes keep trailing slashes. Decided 2026-12-10: slash on every URL (03-site-shell).
+  trailingSlash: true,
   redirects,
   turbopack: {
     root: path.resolve(dirname),

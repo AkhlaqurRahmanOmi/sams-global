@@ -1,31 +1,26 @@
-version: '3'
+# Dev database only. The app runs on the host with `pnpm dev`.
+# Start: docker compose up -d   ·   Stop: docker compose down   (data stays in the volume)
+name: sams-global
 
 services:
-  payload:
-    image: node:22.23.5-alpine
+  postgres:
+    image: postgres:17-alpine
+    container_name: sams-global-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-sams}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-sams}
+      POSTGRES_DB: ${POSTGRES_DB:-sams_global}
     ports:
-      - '3000:3000'
+      # 5432 and 5433 are taken on this machine; override with POSTGRES_PORT
+      - '127.0.0.1:${POSTGRES_PORT:-5434}:5432'
     volumes:
-      - .:/home/node/app
-      - node_modules:/home/node/app/node_modules
-    working_dir: /home/node/app/
-    command: sh -c "yarn install && yarn dev"
-    depends_on:
-      - mongo
-    env_file:
-      - .env
-
-  mongo:
-    image: mongo:latest
-    ports:
-      - '27017:27017'
-    command:
-      - --storageEngine=wiredTiger
-    volumes:
-      - data:/data/db
-    logging:
-      driver: none
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}']
+      interval: 5s
+      timeout: 5s
+      retries: 10
 
 volumes:
-  data:
-  node_modules:
+  pgdata:

@@ -1,4 +1,7 @@
-# Claude Code
+@AGENTS.md
 
-This project uses the Payload CMS skill at `.claude/skills/payload/`.
-Start with `.claude/skills/payload/SKILL.md` for a quick reference, then see `.claude/skills/payload/reference/` for detailed docs.
+# Claude Code specifics
+
+- Payload CMS skill: `.claude/skills/payload/SKILL.md`, details in `.claude/skills/payload/reference/`.
+- Expert subagents: `.claude/agents/`. Delegate to them for their area; give them the active spec path, not the whole context.
+- Use Context7 for Payload / Next.js / library API details before writing code.

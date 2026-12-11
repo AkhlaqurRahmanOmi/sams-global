@@ -1,0 +1,17 @@
+.c-form-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1-5);
+  min-width: var(--space-0);
+}
+
+.c-form-field--full {
+  grid-column: 1 / -1;
+}
+
+.c-form-field__label {
+  color: var(--text-primary);
+  font-size: var(--fs-caption);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-snug);
+}

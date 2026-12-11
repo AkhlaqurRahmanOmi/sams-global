@@ -1,0 +1,21 @@
+.c-hero-actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin-top: var(--space-1-5);
+}
+
+.c-hero-actions .c-button {
+  width: 100%;
+  text-align: center;
+}
+
+@media (--bp-sm) {
+  .c-hero-actions {
+    flex-flow: row wrap;
+  }
+
+  .c-hero-actions .c-button {
+    width: auto;
+  }
+}

@@ -1,6 +1,9 @@
 const config = {
   plugins: {
-    '@tailwindcss/postcss': {},
+    '@csstools/postcss-global-data': {
+      files: ['src/styles/theme.css'],
+    },
+    'postcss-custom-media': {},
   },
 }
 

@@ -1,0 +1,21 @@
+.c-input {
+  width: 100%;
+  min-height: var(--control-h-md);
+  padding: var(--space-2-5) var(--space-3);
+  border: var(--border-width-thin) solid var(--control-border);
+  border-radius: var(--radius-md);
+  background-color: var(--surface-raised);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: var(--fs-ui);
+  line-height: var(--lh-snug);
+}
+
+.c-input:focus-visible {
+  outline: var(--border-width-thick) solid var(--focus-ring);
+  outline-offset: var(--border-width-thin);
+}
+
+.c-input[aria-invalid='true'] {
+  border-color: var(--alert-fg);
+}

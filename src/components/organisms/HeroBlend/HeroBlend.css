@@ -1,0 +1,106 @@
+.c-hero-blend {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  background-color: var(--surface-inverse);
+  color: var(--text-on-inverse);
+}
+
+.c-hero-blend__text {
+  position: relative;
+  z-index: var(--z-base);
+  min-width: 0;
+  background-color: var(--surface-inverse);
+  padding: var(--space-3) var(--space-5) var(--space-10);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.c-hero-blend--noimg .c-hero-blend__text {
+  padding-top: var(--space-8);
+}
+
+.c-hero-blend__inner {
+  max-width: var(--hero-copy-max-w);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.c-hero-blend__title {
+  margin: var(--space-0);
+  font-size: var(--fs-page-title);
+  line-height: var(--lh-display);
+  font-weight: var(--fw-bold);
+  letter-spacing: var(--ls-heading);
+  color: var(--text-on-inverse);
+}
+
+.c-hero-blend__intro {
+  margin: var(--space-0);
+  font-size: var(--fs-lead);
+  font-weight: var(--fw-medium);
+  line-height: var(--lh-body);
+  color: var(--text-muted-on-inverse);
+}
+
+.c-hero-blend__note {
+  margin: var(--space-0);
+  font-size: var(--fs-caption);
+  color: var(--text-muted-on-inverse);
+}
+
+.c-hero-blend__photo {
+  order: -1;
+  position: relative;
+  aspect-ratio: var(--hero-ratio-phone);
+  overflow: hidden;
+  background-color: var(--surface-inverse);
+}
+
+.c-hero-blend__picture {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.c-hero-blend__fade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: var(--hero-fade-y);
+}
+
+@media (--bp-md) {
+  .c-hero-blend {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .c-hero-blend--noimg {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .c-hero-blend__text {
+    padding: var(--hero-blend-pad-y-top) var(--hero-blend-pad-right) var(--hero-blend-pad-y-bottom)
+      max(var(--gutter-wide), calc((100vw - var(--content-max)) / 2 + var(--gutter-wide)));
+  }
+
+  /* One full-width column: 100% is the section width, so the edge matches the
+     header and footer exactly (100vw would include the scrollbar). */
+  .c-hero-blend--noimg .c-hero-blend__text {
+    padding-top: var(--hero-blend-pad-y-top);
+    padding-right: max(var(--gutter-wide), calc((100% - var(--content-max)) / 2 + var(--gutter-wide)));
+    padding-left: max(var(--gutter-wide), calc((100% - var(--content-max)) / 2 + var(--gutter-wide)));
+  }
+
+  .c-hero-blend__photo {
+    order: 0;
+    aspect-ratio: auto;
+    min-height: var(--hero-photo-min-h);
+  }
+
+  .c-hero-blend__fade {
+    background: var(--hero-fade-x);
+  }
+}

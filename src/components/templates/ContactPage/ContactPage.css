@@ -1,0 +1,30 @@
+.t-contact-body {
+  background-color: var(--section-white-bg);
+}
+
+.t-contact-body__grid {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--space-10);
+  padding-block: var(--space-10) var(--space-16);
+}
+
+.t-contact-body__main {
+  display: flex;
+  flex: 1 1 var(--contact-main-basis);
+  flex-direction: column;
+  gap: var(--space-5);
+  min-width: var(--space-0);
+}
+
+.t-contact-body__aside {
+  flex: 1 1 var(--contact-aside-basis);
+  min-width: var(--space-0);
+}
+
+@media (--bp-lg) {
+  .t-contact-body__grid {
+    padding-block: var(--space-10) var(--space-18);
+  }
+}

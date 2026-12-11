@@ -1,0 +1,42 @@
+{
+  "extends": ["stylelint-config-standard"],
+  "rules": {
+    "color-no-hex": true,
+    "color-named": "never",
+    "function-disallowed-list": ["rgb", "rgba", "hsl", "hsla", "hwb", "lab", "lch", "oklch"],
+    "unit-disallowed-list": ["px", "rem", "em"],
+    "media-feature-name-disallowed-list": ["max-width", "max-height"],
+    "media-feature-range-notation": "prefix",
+    "declaration-property-value-allowed-list": {
+      "/^(font-family|font-size|font-weight|line-height|z-index|box-shadow|border-radius)$/": [
+        "/^var\\(/"
+      ]
+    },
+    "selector-max-specificity": "0,2,0",
+    "selector-class-pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*(?:__[a-z0-9]+(?:-[a-z0-9]+)*)?(?:--[a-z0-9]+(?:-[a-z0-9]+)*)?$",
+    "import-notation": "string"
+  },
+  "overrides": [
+    {
+      "files": ["src/styles/theme.css"],
+      "rules": {
+        "color-no-hex": null,
+        "color-named": null,
+        "function-disallowed-list": null,
+        "unit-disallowed-list": null,
+        "declaration-property-value-allowed-list": null,
+        "color-hex-length": null,
+        "color-function-notation": null,
+        "color-function-alias-notation": null,
+        "alpha-value-notation": null,
+        "custom-property-empty-line-before": null
+      }
+    },
+    {
+      "files": ["src/styles/reset.css", "src/styles/base.css"],
+      "rules": {
+        "selector-max-specificity": null
+      }
+    }
+  ]
+}

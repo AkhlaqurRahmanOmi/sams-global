@@ -1,16 +1,10 @@
-import { dirname } from 'path'
-import { fileURLToPath } from 'url'
-import { FlatCompat } from '@eslint/eslintrc'
-
-const __filename = fileURLToPath(import.meta.url)
-const __dirname = dirname(__filename)
-
-const compat = new FlatCompat({
-  baseDirectory: __dirname,
-})
+import nextVitals from 'eslint-config-next/core-web-vitals'
+import nextTs from 'eslint-config-next/typescript'
+import boundaries from 'eslint-plugin-boundaries'
 
 const eslintConfig = [
-  ...compat.extends('next/core-web-vitals', 'next/typescript'),
+  ...nextVitals,
+  ...nextTs,
   {
     rules: {
       '@typescript-eslint/ban-ts-comment': 'warn',
@@ -26,6 +20,90 @@ const eslintConfig = [
           varsIgnorePattern: '^_',
           destructuredArrayIgnorePattern: '^_',
           caughtErrorsIgnorePattern: '^(_|ignore)',
+        },
+      ],
+    },
+  },
+  {
+    files: ['src/**/*.{js,jsx,ts,tsx,mjs,cjs}'],
+    plugins: {
+      boundaries,
+    },
+    settings: {
+      'boundaries/elements': [
+        { type: 'atom', pattern: 'src/components/atoms/*' },
+        { type: 'molecule', pattern: 'src/components/molecules/*' },
+        { type: 'organism', pattern: 'src/components/organisms/*' },
+        { type: 'template', pattern: 'src/components/templates/*' },
+        { type: 'lib', pattern: 'src/lib/**' },
+        { type: 'payload', pattern: 'src/payload/**' },
+        { type: 'styles', pattern: 'src/styles/**' },
+        { type: 'app', pattern: 'src/app/**' },
+      ],
+      'boundaries/include': ['src/**/*'],
+    },
+    rules: {
+      'boundaries/dependencies': [
+        'error',
+        {
+          default: 'disallow',
+          policies: [
+            {
+              from: { element: { type: 'atom' } },
+              allow: { to: { element: { types: ['atom', 'lib', 'styles'] } } },
+            },
+            {
+              from: { element: { type: 'molecule' } },
+              allow: { to: { element: { types: ['molecule', 'atom', 'lib', 'styles'] } } },
+            },
+            {
+              from: { element: { type: 'organism' } },
+              allow: {
+                to: { element: { types: ['organism', 'molecule', 'atom', 'lib', 'styles'] } },
+              },
+            },
+            {
+              from: { element: { type: 'template' } },
+              allow: {
+                to: {
+                  element: {
+                    types: ['template', 'organism', 'molecule', 'atom', 'lib', 'styles'],
+                  },
+                },
+              },
+            },
+            {
+              from: { element: { type: 'app' } },
+              allow: {
+                to: {
+                  element: {
+                    types: [
+                      'app',
+                      'template',
+                      'organism',
+                      'molecule',
+                      'atom',
+                      'lib',
+                      'payload',
+                      'styles',
+                    ],
+                  },
+                },
+              },
+            },
+            {
+              from: { element: { type: 'payload' } },
+              allow: { to: { element: { types: ['lib', 'payload'] } } },
+            },
+            {
+              from: { element: { type: 'lib' } },
+              allow: { to: { element: { types: ['lib', 'payload'] } } },
+            },
+            {
+              from: { element: { type: 'styles' } },
+              allow: { to: { element: { types: ['styles'] } } },
+            },
+          ],
         },
       ],
     },
