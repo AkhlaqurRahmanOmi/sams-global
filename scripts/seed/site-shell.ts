@@ -77,10 +77,11 @@ export async function siteShell(payload: Payload, req: PayloadRequest): Promise<
       if (found.totalDocs > 0) continue
       await payload.create({
         collection: 'products',
-        // Migration predates later required fields (e.g. 06-product-pages).
+        // Draft: later required fields (06-product-pages) are filled and published by the product-pages step.
+        draft: true,
         data: {
           ...product,
-          _status: 'published',
+          _status: 'draft',
         } as never,
         context: { disableRevalidate: true },
         req,
