@@ -59,9 +59,11 @@ async function main(): Promise<void> {
   payload.logger.info(`seed-admin: created ${email} with role ${ADMIN_ROLE}.`)
 }
 
-main()
-  .then(() => process.exit(0))
-  .catch((error: unknown) => {
-    console.error(error instanceof Error ? error.message : error)
-    process.exit(1)
-  })
+// Top-level await: `payload run` exits as soon as this module's import settles.
+try {
+  await main()
+  process.exit(0)
+} catch (error: unknown) {
+  console.error(error instanceof Error ? error.message : error)
+  process.exit(1)
+}
