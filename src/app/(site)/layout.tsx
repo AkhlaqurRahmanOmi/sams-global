@@ -18,6 +18,13 @@ export function generateMetadata(): Metadata {
     description: DEFAULT_DESCRIPTION,
     openGraph: { siteName: SITE_NAME, locale: 'en_GB', type: 'website' },
     twitter: { card: 'summary_large_image' },
+    icons: {
+      icon: [
+        { url: '/favicon.ico', sizes: '48x48' },
+        { url: '/icon.png', type: 'image/png', sizes: '512x512' },
+      ],
+      apple: '/apple-touch-icon.png',
+    },
     // Spec 14: nothing is indexed unless the production deploy sets SITE_INDEXABLE=true.
     ...(isIndexable() ? {} : { robots: { index: false, follow: false } }),
   }
