@@ -23,6 +23,9 @@ Gate 3 (written 2026-12-13, waiting for human approval). Payload 3.95 (`--theme-
 8. **Screen tips.** `src/payload/admin/ScreenTip/ScreenTip.tsx` (server) used as each collection's/global's `admin.components.Description` with `clientProps`/`serverProps` `{ text, guide }`, text kept in `src/lib/admin/tips.ts`.
 9. **Wording, columns, sort.** Per the table below; labels/descriptions in the existing field files. No schema change: `admin.*` options only, so **no migration**.
 10. **Import map.** `pnpm generate:importmap` after adding components.
+11. **Upgrade guard: variable test.** `tests/int/admin-theme-vars.int.spec.ts` reads `src/styles/admin.css`, collects every Payload variable it sets or reads (`--theme-*`, `--font-body`, `--style-radius-*`, `--base`), and checks each appears in `node_modules/@payloadcms/ui/dist/styles.css`. Failure message names the missing variables and says "Payload renamed its admin variables: remap them in src/styles/admin.css".
+12. **Upgrade guard: reference screenshots.** `tests/admin-visual/admin-visual.e2e.spec.ts` (Playwright, `toHaveScreenshot`, `maxDiffPixelRatio: 0.01`) signs in with the seed test account from the project's seed or example config, then captures login, Overview, Events list, Preview cards edit and Help in light and dark at 1440px. References committed under `tests/admin-visual/__screenshots__/`. Script `pnpm test:admin-visual`; `--update-snapshots` only on purpose after a reviewed change. Dynamic parts (dates, counts, recent changes) are masked. Runs locally against `pnpm dev`; not in the default `test:e2e` run.
+13. **Upgrade checklist.** A short `## Upgrading Payload` section at the top of `admin.css` (comment): bump versions, run the variable test, remap, run the visual script, review differences, update references.
 
 ## List screens
 | Collection | Columns | Default sort | Search fields | Empty text |
@@ -51,7 +54,8 @@ Gate 3 (written 2026-12-13, waiting for human approval). Payload 3.95 (`--theme-
 - `src/payload/admin/{AdminFontProvider,Logo,Icon,Nav,Overview,Help,ScreenTip}/*.tsx` (+ CSS where needed, BEM `c-admin-*`)
 - `src/lib/admin/{nav,overview,tips}.ts`, `src/lib/admin/help/{guides,search}.ts`
 - `src/payload.config.ts` (`admin.components`, `admin.meta`), collections/globals (`admin.description`/`components.Description`, `defaultColumns`, `defaultSort`, `listSearchableFields`, labels)
-- `tests/int/admin-ui.int.spec.ts`
+- `tests/int/admin-ui.int.spec.ts`, `tests/int/admin-theme-vars.int.spec.ts`
+- `tests/admin-visual/admin-visual.e2e.spec.ts` + committed screenshots; `package.json` script `test:admin-visual`
 - `public/admin/{logo,icon}.svg` if no suitable asset exists
 
 ## Schema
@@ -63,7 +67,8 @@ None. Only `admin` options and components; no migration.
 - `spec-reviewer`: before Gate 5.
 
 ## Risks
-- Payload's CSS variable names change in v4 (`--color-*`). Mitigation: all mapping in one file, `admin.css`; upgrade = remap one file.
+- Payload's CSS variable names change in v4 (`--color-*`). Mitigation: versions pinned exactly (already 3.95.0); design in `--admin-*` tokens, adapter in `admin.css` only; the variable test names any renamed variable; reference screenshots show what changed; checklist in `admin.css`.
+- Reference screenshots differ slightly between machines (fonts, GPU). Mitigation: Chrome stable only, fixed viewport, masked dynamic parts, 1% tolerance; references made on the machine that runs the check.
 - Payload's nav shell exports may differ in 3.95. If no public wrapper exists, the fallback is `beforeNavLinks`/`afterNavLinks` + Payload's default nav with our groups (already set in 15) and CSS — recorded as a deviation, no client code of ours.
 - Dark mode doubles visual checks; both are in Verify.
 - Overview counts run several queries per load; all are `count` queries with indexes on `_status`/`createdAt`; acceptable for an admin start screen.

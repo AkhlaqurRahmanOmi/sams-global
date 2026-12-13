@@ -17,6 +17,10 @@ Gate 3 (written 2026-12-13, waiting for human approval). Each task is small enou
 - [ ] T9 — `ScreenTip` + `tips.ts`; `Description` on every content collection and global · check: `tsc --noEmit`
 - [ ] T10 — Labels, descriptions, `defaultColumns`, `defaultSort`, `listSearchableFields`, empty text per plan table · check: `tsc --noEmit`, `pnpm build`
 
+## Upgrade guards
+- [ ] T10a — Variable test `tests/int/admin-theme-vars.int.spec.ts`; class list + upgrade checklist comment in `admin.css` · check: `pnpm test:int`; once with a fake variable name to see it fail (then reverted)
+- [ ] T10b — Reference screenshots `tests/admin-visual/` (5 screens × light/dark, 1440px, masked dynamic parts), script `pnpm test:admin-visual`, references committed · check: script passes; once with a one-token change to see it report a difference (then reverted)
+
 ## Verify
 - [ ] T11 — Browser light + dark, 1440 + 375: login, Overview, Events list, Preview cards edit, Help (spec Verify 3, R2, R8) · check: screenshots + contrast notes
 - [ ] T12 — Help without JavaScript: search, open guide, every screen link resolves (spec Verify 5) · check: Playwright, JS off
@@ -27,4 +31,5 @@ Gate 3 (written 2026-12-13, waiting for human approval). Each task is small enou
 
 ## Notes
 - 2026-12-13 — Spec written after `/impeccable shape` (init wrote `PRODUCT.md`). Human answers: non-technical staff; Overview = shortcuts + needs attention + recent; Help screen + per-screen tips; full SAMS look with dark mode kept; option 2 only.
+- 2026-12-13 — Human asked to add the upgrade guards (variable test, reference screenshots): R11–R13, plan steps 11–13, T10a–T10b.
 - Notion not connected this session: the Task Breakdown row and gate notes wait for the next sync (T16).

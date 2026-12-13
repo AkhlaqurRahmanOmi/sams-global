@@ -49,6 +49,9 @@ This is level 2 from the 2026-12-13 discussion: Payload's own edit forms, saving
 | R8 | Usable at 375px: sidebar collapses to Payload's mobile menu, Overview and Help stack to one column, no sideways scroll |
 | R9 | No new client components except where Payload requires one, each with a justification comment |
 | R10 | Payload upgrades: only official slots are used (`admin.components.*`, `views.dashboard`, a custom root view, collection `Description`); no imports from Payload's internal `dist` paths |
+| R11 | Upgrade guard: our design lives in `--admin-*` tokens; `admin.css` is the only file that names Payload variables or classes, and lists every Payload class it targets at its top |
+| R12 | Upgrade guard: a unit test fails, naming the variable, if any Payload variable mapped in `admin.css` no longer exists in `@payloadcms/ui/dist/styles.css` |
+| R13 | Upgrade guard: committed Playwright reference screenshots of login, Overview, Events list, Preview cards edit and Help, light and dark, at 1440px; a script compares current screens against them |
 
 ## Design sources
 - `SAMS-canvas-build-1796807497-796e/project/Admin.dc.html` (Overview), `AdminNav.dc.html` (sidebar), `Admin-Help.dc.html` + `help-data.js` (Help), `admin-ui.css` (header bar), the other `Admin-*.dc.html` for tips and wording.
@@ -71,3 +74,4 @@ None planned. Sidebar, Overview, Help and tips are server components. If Payload
 4. Role check (human, signed in): Administrator sees everything; Content editor sees no Administration or Enquiries data it lacks; a user with only Brochures sees only Brochures, Media, Help.
 5. Help without JavaScript: search "brochure" returns the brochure guides; every "Go to screen" link resolves.
 6. `impeccable detect` over the changed admin files: no findings left unexplained.
+7. Upgrade guards: the variable test passes and fails when a mapped name is changed to a fake one (checked once, then reverted); the screenshot comparison passes against fresh references and reports a difference after a deliberate one-token change (checked once, then reverted).
