@@ -70,7 +70,7 @@ function serializeMedia(
   }
 
   return {
-    src: media.url,
+    src: media.url.replace(/\/+$/, ''),
     width: typeof media.width === 'number' && media.width > 0 ? media.width : 1600,
     height: typeof media.height === 'number' && media.height > 0 ? media.height : 900,
     alt: trimOrNull(media.alt) ?? fallbackAlt,

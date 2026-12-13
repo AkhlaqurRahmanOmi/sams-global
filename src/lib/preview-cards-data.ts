@@ -40,7 +40,7 @@ function serializeImage(media: string | Media | null | undefined, fallbackAlt: s
   const large = media.sizes?.large
   const url = large?.url ?? media.url
   return {
-    src: url,
+    src: url.replace(/\/+$/, ''),
     width: large?.width ?? (typeof media.width === 'number' ? media.width : 1440),
     height: large?.height ?? (typeof media.height === 'number' ? media.height : 960),
     alt: trimOrNull(media.alt) ?? fallbackAlt,

@@ -72,7 +72,7 @@ export function mediaToSeoImage(
   const alt = trimOrNull(media.alt) ?? fallbackAlt
 
   if (og?.url) {
-    return { url: og.url, width: og.width ?? 1200, height: og.height ?? 630, alt }
+    return { url: og.url.replace(/\/+$/, ''), width: og.width ?? 1200, height: og.height ?? 630, alt }
   }
 
   if (!media.url) {
@@ -80,7 +80,7 @@ export function mediaToSeoImage(
   }
 
   return {
-    url: media.url,
+    url: media.url.replace(/\/+$/, ''),
     width: typeof media.width === 'number' && media.width > 0 ? media.width : 1200,
     height: typeof media.height === 'number' && media.height > 0 ? media.height : 630,
     alt,

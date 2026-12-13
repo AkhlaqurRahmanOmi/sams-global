@@ -37,7 +37,7 @@ function resolveLogo(
   }
 
   return {
-    src: media.url,
+    src: media.url.replace(/\/+$/, ''),
     width: typeof media.width === 'number' && media.width > 0 ? media.width : 255,
     height: typeof media.height === 'number' && media.height > 0 ? media.height : 100,
     alt: trimOrNull(media.alt) ?? doc.name,
