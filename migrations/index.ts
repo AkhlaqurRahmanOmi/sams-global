@@ -6,6 +6,13 @@ import * as migration_20261210_100727_product_pages from './20261210_100727_prod
 import * as migration_20261210_110639_home_content from './20261210_110639_home_content';
 import * as migration_20261210_121813_audience_content from './20261210_121813_audience_content';
 import * as migration_20261211_082947_contact from './20261211_082947_contact';
+import * as migration_20261211_091957_about_partners from './20261211_091957_about_partners';
+import * as migration_20261211_094422_events from './20261211_094422_events';
+import * as migration_20261211_094540_brochures from './20261211_094540_brochures';
+import * as migration_20261211_105742_access from './20261211_105742_access';
+import * as migration_20261211_121612_statistics from './20261211_121612_statistics';
+import * as migration_20261213_052038_seo from './20261213_052038_seo';
+import * as migration_20261213_063300_cms_core from './20261213_063300_cms_core';
 
 export const migrations = [
   {
@@ -46,6 +53,41 @@ export const migrations = [
   {
     up: migration_20261211_082947_contact.up,
     down: migration_20261211_082947_contact.down,
-    name: '20261211_082947_contact'
+    name: '20261211_082947_contact',
+  },
+  {
+    up: migration_20261211_091957_about_partners.up,
+    down: migration_20261211_091957_about_partners.down,
+    name: '20261211_091957_about_partners',
+  },
+  {
+    up: migration_20261211_094422_events.up,
+    down: migration_20261211_094422_events.down,
+    name: '20261211_094422_events',
+  },
+  {
+    up: migration_20261211_094540_brochures.up,
+    down: migration_20261211_094540_brochures.down,
+    name: '20261211_094540_brochures',
+  },
+  {
+    up: migration_20261211_105742_access.up,
+    down: migration_20261211_105742_access.down,
+    name: '20261211_105742_access',
+  },
+  {
+    up: migration_20261211_121612_statistics.up,
+    down: migration_20261211_121612_statistics.down,
+    name: '20261211_121612_statistics',
+  },
+  {
+    up: migration_20261213_052038_seo.up,
+    down: migration_20261213_052038_seo.down,
+    name: '20261213_052038_seo',
+  },
+  {
+    up: migration_20261213_063300_cms_core.up,
+    down: migration_20261213_063300_cms_core.down,
+    name: '20261213_063300_cms_core'
   },
 ];

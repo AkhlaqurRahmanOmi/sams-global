@@ -1,0 +1,36 @@
+/* Admin only: uses Payload admin tokens. */
+.permission-matrix__table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-block: calc(var(--base) * 0.5);
+}
+
+.permission-matrix__table th,
+.permission-matrix__table td {
+  padding: calc(var(--base) * 0.5);
+  border-block-end: thin solid var(--theme-elevation-100);
+  text-align: start;
+}
+
+.permission-matrix__area {
+  display: block;
+}
+
+.permission-matrix__help {
+  display: block;
+  color: var(--theme-elevation-500);
+}
+
+.permission-matrix__group {
+  display: grid;
+  gap: calc(var(--base) * 0.25);
+  margin-block-start: var(--base);
+  padding: calc(var(--base) * 0.5) 0 0;
+  border: 0;
+}
+
+.permission-matrix__check {
+  display: flex;
+  gap: calc(var(--base) * 0.5);
+  align-items: baseline;
+}

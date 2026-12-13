@@ -32,10 +32,7 @@ function hasTrailingSlash(href: string): boolean {
  * Validates href values against FR-PB-12 (https, mailto, tel, #anchor, /internal)
  * and optionally enforces a trailing slash (FR-SE-4) or tel:-only links.
  */
-export function validateHref(
-  value: unknown,
-  options: ValidateHrefOptions = {},
-): true | string {
+export function validateHref(value: unknown, options: ValidateHrefOptions = {}): true | string {
   // A custom validate replaces Payload's built-in one, so `required` must be checked here.
   if (value === undefined || value === null || value === '') {
     return options.required ? 'This field is required.' : true

@@ -1,0 +1,55 @@
+.c-stat-figure {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1-5);
+  min-width: 0;
+}
+
+.c-stat-figure__product {
+  font-size: var(--fs-caption);
+  font-weight: var(--fw-semibold);
+  color: var(--brand-strong);
+}
+
+.c-stat-figure__value {
+  margin: var(--space-0);
+  font-size: var(--fs-stat);
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-display);
+  letter-spacing: var(--ls-heading);
+  color: var(--brand);
+  font-variant-numeric: tabular-nums;
+}
+
+.c-stat-figure__label {
+  margin: var(--space-0);
+  font-weight: var(--fw-medium);
+}
+
+.c-stat-figure__note {
+  margin: var(--space-0);
+  font-size: var(--fs-caption);
+  color: var(--text-muted);
+}
+
+.c-stat-figure--md {
+  gap: var(--space-1);
+}
+
+.c-stat-figure--md .c-stat-figure__value {
+  font-size: var(--fs-stat-tile);
+}
+
+.c-stat-figure--inverse .c-stat-figure__value {
+  font-size: var(--fs-stat-inline);
+  color: var(--text-on-inverse);
+}
+
+.c-stat-figure--inverse .c-stat-figure__label {
+  font-weight: var(--fw-semibold);
+  color: var(--text-on-inverse);
+}
+
+.c-stat-figure--inverse .c-stat-figure__note {
+  color: var(--text-muted-on-inverse);
+}

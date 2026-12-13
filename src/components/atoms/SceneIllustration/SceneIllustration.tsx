@@ -311,12 +311,7 @@ function CrmFollowupsScene({ classes }: { classes: string }) {
       />
       <g transform="translate(40 44)">
         <circle className="c-scene__main" r="9" />
-        <path
-          className="c-scene__on-stroke"
-          d="M0-4v4l3 2"
-          strokeLinecap="round"
-          strokeWidth="2"
-        />
+        <path className="c-scene__on-stroke" d="M0-4v4l3 2" strokeLinecap="round" strokeWidth="2" />
       </g>
       <text className="c-scene__ink c-scene__label-strong" x="58" y="48">
         Call Amara to shortlist universities

@@ -1,7 +1,7 @@
 import type { GlobalConfig } from 'payload'
 
-import { anyone } from '../access/anyone'
-import { authenticated } from '../access/authenticated'
+import { hasPermission, hiddenUnless } from '../access/guards'
+
 import { hrefField } from '../fields/href'
 import { revalidateSiteShellGlobalAfterChange } from '../hooks/revalidateSiteShell'
 
@@ -9,11 +9,12 @@ export const SiteSettings: GlobalConfig = {
   slug: 'site-settings',
   label: 'Site settings',
   access: {
-    read: anyone,
-    update: authenticated,
+    read: () => true,
+    update: hasPermission('settings.manage'),
   },
   admin: {
-    group: 'Site',
+    hidden: hiddenUnless('settings.manage'),
+    group: 'Settings',
   },
   fields: [
     {
@@ -76,6 +77,31 @@ export const SiteSettings: GlobalConfig = {
       label: 'Demo CTA href',
       required: true,
     }),
+    {
+      type: 'collapsible',
+      label: 'Search and sharing defaults',
+      fields: [
+        {
+          name: 'defaultDescription',
+          type: 'textarea',
+          maxLength: 200,
+          admin: {
+            description: 'Used when a page has no description of its own. About 150 characters.',
+          },
+        },
+        {
+          name: 'defaultShareImage',
+          type: 'upload',
+          relationTo: 'media',
+          filterOptions: {
+            mimeType: { contains: 'image' },
+          },
+          admin: {
+            description: 'Shown in link previews when a page has no image. 1200 × 630.',
+          },
+        },
+      ],
+    },
   ],
   hooks: {
     afterChange: [revalidateSiteShellGlobalAfterChange],

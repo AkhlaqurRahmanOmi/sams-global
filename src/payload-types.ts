@@ -67,11 +67,23 @@ export interface Config {
   };
   blocks: {};
   collections: {
-    users: User;
-    media: Media;
-    products: Product;
+    'preview-cards': PreviewCard;
+    statistics: Statistic;
+    'placement-slots': PlacementSlot;
     'site-pages': SitePage;
+    products: Product;
+    organisations: Organisation;
+    testimonials: Testimonial;
+    events: Event;
+    registrations: Registration;
+    brochures: Brochure;
+    'brochure-files': BrochureFile;
+    'brochure-requests': BrochureRequest;
     submissions: Submission;
+    media: Media;
+    users: User;
+    roles: Role;
+    'audit-log': AuditLog;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -79,11 +91,23 @@ export interface Config {
   };
   collectionsJoins: {};
   collectionsSelect: {
-    users: UsersSelect<false> | UsersSelect<true>;
-    media: MediaSelect<false> | MediaSelect<true>;
-    products: ProductsSelect<false> | ProductsSelect<true>;
+    'preview-cards': PreviewCardsSelect<false> | PreviewCardsSelect<true>;
+    statistics: StatisticsSelect<false> | StatisticsSelect<true>;
+    'placement-slots': PlacementSlotsSelect<false> | PlacementSlotsSelect<true>;
     'site-pages': SitePagesSelect<false> | SitePagesSelect<true>;
+    products: ProductsSelect<false> | ProductsSelect<true>;
+    organisations: OrganisationsSelect<false> | OrganisationsSelect<true>;
+    testimonials: TestimonialsSelect<false> | TestimonialsSelect<true>;
+    events: EventsSelect<false> | EventsSelect<true>;
+    registrations: RegistrationsSelect<false> | RegistrationsSelect<true>;
+    brochures: BrochuresSelect<false> | BrochuresSelect<true>;
+    'brochure-files': BrochureFilesSelect<false> | BrochureFilesSelect<true>;
+    'brochure-requests': BrochureRequestsSelect<false> | BrochureRequestsSelect<true>;
     submissions: SubmissionsSelect<false> | SubmissionsSelect<true>;
+    media: MediaSelect<false> | MediaSelect<true>;
+    users: UsersSelect<false> | UsersSelect<true>;
+    roles: RolesSelect<false> | RolesSelect<true>;
+    'audit-log': AuditLogSelect<false> | AuditLogSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -94,10 +118,12 @@ export interface Config {
   };
   fallbackLocale: null;
   globals: {
+    'product-previews': ProductPreview;
     'site-settings': SiteSetting;
     navigation: Navigation;
   };
   globalsSelect: {
+    'product-previews': ProductPreviewsSelect<false> | ProductPreviewsSelect<true>;
     'site-settings': SiteSettingsSelect<false> | SiteSettingsSelect<true>;
     navigation: NavigationSelect<false> | NavigationSelect<true>;
   };
@@ -130,31 +156,88 @@ export interface UserAuthOperations {
   };
 }
 /**
+ * Cards with a photo, text and one button. They appear near the end of the page, above the footer, on the places you choose.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "users".
+ * via the `definition` "preview-cards".
  */
-export interface User {
+export interface PreviewCard {
   id: string;
-  name?: string | null;
+  name: string;
+  eyebrow?: string | null;
+  title: string;
+  /**
+   * One line per row, e.g. the date and the venue.
+   */
+  details?: string | null;
+  body?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  image?: (string | null) | Media;
+  /**
+   * Where the photo is centred when it is cropped to 16:9 on phones.
+   */
+  crop?: {
+    x?: number | null;
+    y?: number | null;
+  };
+  buttonLabel: string;
+  link?: {
+    type?: ('internal' | 'external') | null;
+    /**
+     * Only a published page can be chosen when you publish the card.
+     */
+    internal?:
+      | ({
+          relationTo: 'site-pages';
+          value: string | SitePage;
+        } | null)
+      | ({
+          relationTo: 'products';
+          value: string | Product;
+        } | null)
+      | ({
+          relationTo: 'events';
+          value: string | Event;
+        } | null)
+      | ({
+          relationTo: 'brochures';
+          value: string | Brochure;
+        } | null);
+    external?: string | null;
+  };
+  showOnHome?: boolean | null;
+  showOnPages?:
+    | (
+        | 'institutions'
+        | 'agencies'
+        | 'pay'
+        | 'manage'
+        | 'planner'
+        | 'crm'
+        | 'programme'
+        | 'about'
+        | 'events'
+        | 'brochures'
+        | 'contact'
+      )[]
+    | null;
+  sortOrder: number;
   updatedAt: string;
   createdAt: string;
-  email: string;
-  resetPasswordToken?: string | null;
-  resetPasswordExpiration?: string | null;
-  salt?: string | null;
-  hash?: string | null;
-  resetPasswordRequestedAt?: string | null;
-  loginAttempts?: number | null;
-  lockUntil?: string | null;
-  sessions?:
-    | {
-        id: string;
-        createdAt?: string | null;
-        expiresAt: string;
-      }[]
-    | null;
-  password?: string | null;
-  collection: 'users';
+  _status?: ('draft' | 'published') | null;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -208,88 +291,6 @@ export interface Media {
       filename?: string | null;
     };
   };
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "products".
- */
-export interface Product {
-  id: string;
-  key: string;
-  slug: string;
-  name: string;
-  audience: 'institutions' | 'agencies';
-  task: string;
-  accent: {
-    main: string;
-    text: string;
-    tint: string;
-    line: string;
-    on: string;
-  };
-  logo?: (string | null) | Media;
-  /**
-   * Order in the header product menu.
-   */
-  navOrder: number;
-  /**
-   * Order in the footer product column. Empty: uses the header order.
-   */
-  footerOrder?: number | null;
-  card?: {
-    line?: string | null;
-    body?: string | null;
-  };
-  preview?: {
-    heading?: string | null;
-    text?: string | null;
-    example?: string | null;
-  };
-  how: {
-    heading: string;
-    style: 'steps' | 'flow';
-    steps?:
-      | {
-          text: string;
-          id?: string | null;
-        }[]
-      | null;
-    flow?:
-      | {
-          name: string;
-          text: string;
-          id?: string | null;
-        }[]
-      | null;
-  };
-  example?: {
-    heading?: string | null;
-    text?: string | null;
-  };
-  detail: {
-    heading: string;
-    intro?: string | null;
-    points?:
-      | {
-          title: string;
-          text: string;
-          id?: string | null;
-        }[]
-      | null;
-  };
-  start: {
-    heading: string;
-    steps?:
-      | {
-          title: string;
-          text: string;
-          id?: string | null;
-        }[]
-      | null;
-  };
-  updatedAt: string;
-  createdAt: string;
-  _status?: ('draft' | 'published') | null;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -546,9 +547,567 @@ export interface SitePage {
     directHeading?: string | null;
     privacyNote?: string | null;
   };
+  about?: {
+    heroButtonLabel?: string | null;
+    story?: {
+      heading?: string | null;
+      lead?: string | null;
+      paragraphs?:
+        | {
+            text: string;
+            id?: string | null;
+          }[]
+        | null;
+      milestones?:
+        | {
+            year: string;
+            text: string;
+            product?: (string | null) | Product;
+            id?: string | null;
+          }[]
+        | null;
+    };
+    how?: {
+      heading?: string | null;
+      lead?: string | null;
+      items?:
+        | {
+            title: string;
+            text: string;
+            id?: string | null;
+          }[]
+        | null;
+    };
+    partners?: {
+      eyebrow?: string | null;
+      heading?: string | null;
+      lead?: string | null;
+    };
+    quotes?: {
+      heading?: string | null;
+      intro?: string | null;
+    };
+    devPartners?: {
+      heading?: string | null;
+      paragraphs?:
+        | {
+            text: string;
+            id?: string | null;
+          }[]
+        | null;
+      organisations?: (string | Organisation)[] | null;
+    };
+    collaborations?: {
+      heading?: string | null;
+      intro?: string | null;
+      organisations?: (string | Organisation)[] | null;
+    };
+    team?: {
+      heading?: string | null;
+      lead?: string | null;
+      people?:
+        | {
+            name: string;
+            role: string;
+            linkedin: string;
+            id?: string | null;
+          }[]
+        | null;
+    };
+    closing?: {
+      heading?: string | null;
+      text?: string | null;
+    };
+  };
+  events?: {
+    tabs?: {
+      upcoming?: {
+        label?: string | null;
+        shortLabel?: string | null;
+        heading?: string | null;
+        intro?: string | null;
+        empty?: string | null;
+      };
+      past?: {
+        label?: string | null;
+        shortLabel?: string | null;
+        heading?: string | null;
+        intro?: string | null;
+        empty?: string | null;
+      };
+      webinars?: {
+        label?: string | null;
+        shortLabel?: string | null;
+        heading?: string | null;
+        intro?: string | null;
+        empty?: string | null;
+      };
+      articles?: {
+        label?: string | null;
+        shortLabel?: string | null;
+        heading?: string | null;
+        intro?: string | null;
+        empty?: string | null;
+      };
+    };
+    emptyCta?: string | null;
+  };
+  brochures?: {
+    featuredLabel?: string | null;
+    groups?: {
+      institutions?: {
+        heading?: string | null;
+        intro?: string | null;
+      };
+      agencies?: {
+        heading?: string | null;
+        intro?: string | null;
+      };
+    };
+    emptyOne?: string | null;
+    emptyMany?: string | null;
+    formHeading?: string | null;
+    formIntro?: string | null;
+    submitLabel?: string | null;
+    privacyNote?: string | null;
+    successHeading?: string | null;
+    successText?: string | null;
+    noFileText?: string | null;
+  };
+  seo?: {
+    /**
+     * Leave blank to use the page heading. " — SAMS Global" is added for you.
+     */
+    title?: string | null;
+    /**
+     * About 150 characters. Leave blank to use the introduction.
+     */
+    description?: string | null;
+    /**
+     * 1200 × 630. Leave blank to use the page's own image or the site default.
+     */
+    image?: (string | null) | Media;
+  };
   updatedAt: string;
   createdAt: string;
   _status?: ('draft' | 'published') | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "products".
+ */
+export interface Product {
+  id: string;
+  key: string;
+  slug: string;
+  name: string;
+  audience: 'institutions' | 'agencies';
+  task: string;
+  accent: {
+    main: string;
+    text: string;
+    tint: string;
+    line: string;
+    on: string;
+  };
+  logo?: (string | null) | Media;
+  /**
+   * Order in the header product menu.
+   */
+  navOrder: number;
+  /**
+   * Order in the footer product column. Empty: uses the header order.
+   */
+  footerOrder?: number | null;
+  card?: {
+    line?: string | null;
+    body?: string | null;
+  };
+  preview?: {
+    heading?: string | null;
+    text?: string | null;
+    example?: string | null;
+  };
+  how: {
+    heading: string;
+    style: 'steps' | 'flow';
+    steps?:
+      | {
+          text: string;
+          id?: string | null;
+        }[]
+      | null;
+    flow?:
+      | {
+          name: string;
+          text: string;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  example?: {
+    heading?: string | null;
+    text?: string | null;
+  };
+  detail: {
+    heading: string;
+    intro?: string | null;
+    points?:
+      | {
+          title: string;
+          text: string;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  start: {
+    heading: string;
+    steps?:
+      | {
+          title: string;
+          text: string;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  seo?: {
+    /**
+     * Leave blank to use the page heading. " — SAMS Global" is added for you.
+     */
+    title?: string | null;
+    /**
+     * About 150 characters. Leave blank to use the introduction.
+     */
+    description?: string | null;
+    /**
+     * 1200 × 630. Leave blank to use the page's own image or the site default.
+     */
+    image?: (string | null) | Media;
+  };
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "organisations".
+ */
+export interface Organisation {
+  id: string;
+  name: string;
+  kind: 'university' | 'agency' | 'sector-body';
+  logo?: (string | null) | Media;
+  /**
+   * Show logo publicly only after written logo rights are confirmed.
+   */
+  logoRightsConfirmed?: boolean | null;
+  website?: string | null;
+  description?: string | null;
+  /**
+   * Shown in "Trusted by institutions" on the homepage and For institutions.
+   */
+  inLogoStrip?: boolean | null;
+  stripOrder?: number | null;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "events".
+ */
+export interface Event {
+  id: string;
+  title: string;
+  /**
+   * Lowercase URL slug. Locked once first published.
+   */
+  slug: string;
+  type: 'event' | 'article';
+  kind?: ('in-person' | 'attending' | 'webinar') | null;
+  organiser?: string | null;
+  role?: string | null;
+  featured?: boolean | null;
+  featureLabel?: string | null;
+  /**
+   * Archived events stay at their URL but leave all listings.
+   */
+  archived?: boolean | null;
+  /**
+   * YYYY-MM-DD
+   */
+  startDate: string;
+  /**
+   * YYYY-MM-DD. Defaults to start date if left blank.
+   */
+  endDate?: string | null;
+  /**
+   * As displayed, e.g. "15–16 September 2025" or "November 2025".
+   */
+  dateLabel: string;
+  /**
+   * HH:MM (24-hour local time)
+   */
+  startTime?: string | null;
+  /**
+   * HH:MM (24-hour local time)
+   */
+  endTime?: string | null;
+  /**
+   * IANA time zone name, e.g. Europe/London.
+   */
+  timeZone?: string | null;
+  /**
+   * Venue/city for events, or publisher name for articles.
+   */
+  location?: string | null;
+  registration?: ('form' | 'external' | 'interest' | 'invite' | 'none') | null;
+  registerUrl?: string | null;
+  summary: string;
+  /**
+   * Plain text; blank lines separate paragraphs, "- " lines form bullets.
+   */
+  about?: string | null;
+  /**
+   * Plain text; blank lines separate paragraphs, "- " lines form bullets.
+   */
+  recap?: string | null;
+  /**
+   * Additional plain-text details for in-person events.
+   */
+  details?: string | null;
+  speakers?:
+    | {
+        name: string;
+        role?: string | null;
+        org?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  agenda?:
+    | {
+        heading?: string | null;
+        sessions?:
+          | {
+              time?: string | null;
+              title?: string | null;
+              description?: string | null;
+              /**
+               * Speaker names matching the Speakers list on this event.
+               */
+              speakers?: string[] | null;
+              id?: string | null;
+            }[]
+          | null;
+        id?: string | null;
+      }[]
+    | null;
+  externalUrl?: string | null;
+  recordingUrl?: string | null;
+  articleUrl?: string | null;
+  slidesUrl?: string | null;
+  seo?: {
+    /**
+     * Leave blank to use the page heading. " — SAMS Global" is added for you.
+     */
+    title?: string | null;
+    /**
+     * About 150 characters. Leave blank to use the introduction.
+     */
+    description?: string | null;
+    /**
+     * 1200 × 630. Leave blank to use the page's own image or the site default.
+     */
+    image?: (string | null) | Media;
+  };
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "brochures".
+ */
+export interface Brochure {
+  id: string;
+  title: string;
+  /**
+   * Permanent URL slug. Locked once first published.
+   */
+  slug: string;
+  /**
+   * Optional. Leave empty for the SAMS Global company brochure.
+   */
+  product?: (string | null) | Product;
+  /**
+   * Highlights this brochure at the top of /brochures/ (one at a time).
+   */
+  featured?: boolean | null;
+  description: string;
+  contents?:
+    | {
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  cover?: (string | null) | Media;
+  file?: (string | null) | BrochureFile;
+  pageCount?: number | null;
+  /**
+   * e.g. "2025 edition" or "Version 2.0"
+   */
+  edition?: string | null;
+  version: number;
+  sortOrder: number;
+  seo?: {
+    /**
+     * Leave blank to use the page heading. " — SAMS Global" is added for you.
+     */
+    title?: string | null;
+    /**
+     * About 150 characters. Leave blank to use the introduction.
+     */
+    description?: string | null;
+    /**
+     * 1200 × 630. Leave blank to use the page's own image or the site default.
+     */
+    image?: (string | null) | Media;
+  };
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "brochure-files".
+ */
+export interface BrochureFile {
+  id: string;
+  title?: string | null;
+  updatedAt: string;
+  createdAt: string;
+  url?: string | null;
+  thumbnailURL?: string | null;
+  filename?: string | null;
+  mimeType?: string | null;
+  filesize?: number | null;
+  width?: number | null;
+  height?: number | null;
+  focalX?: number | null;
+  focalY?: number | null;
+}
+/**
+ * Approved figures. Each place on the site that shows figures picks from here (Placement slots).
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "statistics".
+ */
+export interface Statistic {
+  id: string;
+  title?: string | null;
+  product: string | Product;
+  /**
+   * In the base unit: pounds for money (102800000 for £102.8m), the count for numbers, whole percent.
+   */
+  value: number;
+  format: 'number' | 'gbp-millions' | 'gbp' | 'percent';
+  label: string;
+  /**
+   * Shown once under a set of figures that share it.
+   */
+  note?: string | null;
+  /**
+   * A placeholder. Never shown on the live site and cannot be published.
+   */
+  illustrative?: boolean | null;
+  /**
+   * Archiving removes this figure from every place it is shown.
+   */
+  archived?: boolean | null;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * Where figures from Statistics appear. Placing a figure in one section never places it anywhere else.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "placement-slots".
+ */
+export interface PlacementSlot {
+  id: string;
+  key: string;
+  label: string;
+  group: 'homepage' | 'institutions' | 'product' | 'about';
+  /**
+   * When set, only this product’s figures fit here.
+   */
+  product?: (string | null) | Product;
+  maxItems: number;
+  /**
+   * Published figures only, in the order shown. Illustrative and archived figures can’t be placed.
+   */
+  statistics?: (string | Statistic)[] | null;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "testimonials".
+ */
+export interface Testimonial {
+  id: string;
+  organisation: string | Organisation;
+  /**
+   * Optional. Public tag reads "SAMS Global" when empty.
+   */
+  product?: (string | null) | Product;
+  /**
+   * Stored verbatim as typed (no trimming or quote-mark rewriting).
+   */
+  quote: string;
+  reviewState: 'approved' | 'check';
+  /**
+   * Internal, never shown
+   */
+  reviewNote?: string | null;
+  sortOrder: number;
+  archived?: boolean | null;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "registrations".
+ */
+export interface Registration {
+  id: string;
+  event: string | Event;
+  name: string;
+  email: string;
+  organisation: string;
+  source?: string | null;
+  ipHash?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "brochure-requests".
+ */
+export interface BrochureRequest {
+  id: string;
+  brochure: string | Brochure;
+  slug: string;
+  version: number;
+  name: string;
+  email: string;
+  organisation: string;
+  ipHash?: string | null;
+  updatedAt: string;
+  createdAt: string;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -566,6 +1125,89 @@ export interface Submission {
   message?: string | null;
   page: 'contact' | 'book-a-demo';
   ipHash?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "users".
+ */
+export interface User {
+  id: string;
+  name?: string | null;
+  role: string | Role;
+  /**
+   * A suspended person cannot sign in, and any open session ends.
+   */
+  accountStatus: 'active' | 'suspended';
+  /**
+   * Added to the role for this person only.
+   */
+  extraPermissions?: string[] | null;
+  updatedAt: string;
+  createdAt: string;
+  email: string;
+  resetPasswordToken?: string | null;
+  resetPasswordExpiration?: string | null;
+  salt?: string | null;
+  hash?: string | null;
+  resetPasswordRequestedAt?: string | null;
+  loginAttempts?: number | null;
+  lockUntil?: string | null;
+  sessions?:
+    | {
+        id: string;
+        createdAt?: string | null;
+        expiresAt: string;
+      }[]
+    | null;
+  password?: string | null;
+  collection: 'users';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "roles".
+ */
+export interface Role {
+  id: string;
+  name: string;
+  description?: string | null;
+  /**
+   * Everything, including users, site settings, contact data and the audit log. Permissions below are ignored.
+   */
+  fullAccess?: boolean | null;
+  permissions?: string[] | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "audit-log".
+ */
+export interface AuditLog {
+  id: string;
+  user?: (string | null) | User;
+  /**
+   * Copied at the time, so it survives the user being deleted.
+   */
+  userEmail: string;
+  action:
+    | 'publish'
+    | 'unpublish'
+    | 'delete'
+    | 'archive'
+    | 'restore'
+    | 'export'
+    | 'user.create'
+    | 'user.update'
+    | 'user.delete'
+    | 'role.create'
+    | 'role.update'
+    | 'role.delete';
+  entityType: string;
+  entityId?: string | null;
+  entityLabel?: string | null;
+  detail?: string | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -594,24 +1236,72 @@ export interface PayloadLockedDocument {
   id: string;
   document?:
     | ({
-        relationTo: 'users';
-        value: string | User;
+        relationTo: 'preview-cards';
+        value: string | PreviewCard;
       } | null)
     | ({
-        relationTo: 'media';
-        value: string | Media;
+        relationTo: 'statistics';
+        value: string | Statistic;
       } | null)
     | ({
-        relationTo: 'products';
-        value: string | Product;
+        relationTo: 'placement-slots';
+        value: string | PlacementSlot;
       } | null)
     | ({
         relationTo: 'site-pages';
         value: string | SitePage;
       } | null)
     | ({
+        relationTo: 'products';
+        value: string | Product;
+      } | null)
+    | ({
+        relationTo: 'organisations';
+        value: string | Organisation;
+      } | null)
+    | ({
+        relationTo: 'testimonials';
+        value: string | Testimonial;
+      } | null)
+    | ({
+        relationTo: 'events';
+        value: string | Event;
+      } | null)
+    | ({
+        relationTo: 'registrations';
+        value: string | Registration;
+      } | null)
+    | ({
+        relationTo: 'brochures';
+        value: string | Brochure;
+      } | null)
+    | ({
+        relationTo: 'brochure-files';
+        value: string | BrochureFile;
+      } | null)
+    | ({
+        relationTo: 'brochure-requests';
+        value: string | BrochureRequest;
+      } | null)
+    | ({
         relationTo: 'submissions';
         value: string | Submission;
+      } | null)
+    | ({
+        relationTo: 'media';
+        value: string | Media;
+      } | null)
+    | ({
+        relationTo: 'users';
+        value: string | User;
+      } | null)
+    | ({
+        relationTo: 'roles';
+        value: string | Role;
+      } | null)
+    | ({
+        relationTo: 'audit-log';
+        value: string | AuditLog;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -657,175 +1347,64 @@ export interface PayloadMigration {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "users_select".
+ * via the `definition` "preview-cards_select".
  */
-export interface UsersSelect<T extends boolean = true> {
+export interface PreviewCardsSelect<T extends boolean = true> {
   name?: T;
-  updatedAt?: T;
-  createdAt?: T;
-  email?: T;
-  resetPasswordToken?: T;
-  resetPasswordExpiration?: T;
-  salt?: T;
-  hash?: T;
-  resetPasswordRequestedAt?: T;
-  loginAttempts?: T;
-  lockUntil?: T;
-  sessions?:
+  eyebrow?: T;
+  title?: T;
+  details?: T;
+  body?: T;
+  image?: T;
+  crop?:
     | T
     | {
-        id?: T;
-        createdAt?: T;
-        expiresAt?: T;
+        x?: T;
+        y?: T;
       };
+  buttonLabel?: T;
+  link?:
+    | T
+    | {
+        type?: T;
+        internal?: T;
+        external?: T;
+      };
+  showOnHome?: T;
+  showOnPages?: T;
+  sortOrder?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "media_select".
+ * via the `definition` "statistics_select".
  */
-export interface MediaSelect<T extends boolean = true> {
-  alt?: T;
+export interface StatisticsSelect<T extends boolean = true> {
+  title?: T;
+  product?: T;
+  value?: T;
+  format?: T;
+  label?: T;
+  note?: T;
+  illustrative?: T;
+  archived?: T;
   updatedAt?: T;
   createdAt?: T;
-  url?: T;
-  thumbnailURL?: T;
-  filename?: T;
-  mimeType?: T;
-  filesize?: T;
-  width?: T;
-  height?: T;
-  focalX?: T;
-  focalY?: T;
-  sizes?:
-    | T
-    | {
-        thumbnail?:
-          | T
-          | {
-              url?: T;
-              width?: T;
-              height?: T;
-              mimeType?: T;
-              filesize?: T;
-              filename?: T;
-            };
-        medium?:
-          | T
-          | {
-              url?: T;
-              width?: T;
-              height?: T;
-              mimeType?: T;
-              filesize?: T;
-              filename?: T;
-            };
-        large?:
-          | T
-          | {
-              url?: T;
-              width?: T;
-              height?: T;
-              mimeType?: T;
-              filesize?: T;
-              filename?: T;
-            };
-        og?:
-          | T
-          | {
-              url?: T;
-              width?: T;
-              height?: T;
-              mimeType?: T;
-              filesize?: T;
-              filename?: T;
-            };
-      };
+  _status?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "products_select".
+ * via the `definition` "placement-slots_select".
  */
-export interface ProductsSelect<T extends boolean = true> {
+export interface PlacementSlotsSelect<T extends boolean = true> {
   key?: T;
-  slug?: T;
-  name?: T;
-  audience?: T;
-  task?: T;
-  accent?:
-    | T
-    | {
-        main?: T;
-        text?: T;
-        tint?: T;
-        line?: T;
-        on?: T;
-      };
-  logo?: T;
-  navOrder?: T;
-  footerOrder?: T;
-  card?:
-    | T
-    | {
-        line?: T;
-        body?: T;
-      };
-  preview?:
-    | T
-    | {
-        heading?: T;
-        text?: T;
-        example?: T;
-      };
-  how?:
-    | T
-    | {
-        heading?: T;
-        style?: T;
-        steps?:
-          | T
-          | {
-              text?: T;
-              id?: T;
-            };
-        flow?:
-          | T
-          | {
-              name?: T;
-              text?: T;
-              id?: T;
-            };
-      };
-  example?:
-    | T
-    | {
-        heading?: T;
-        text?: T;
-      };
-  detail?:
-    | T
-    | {
-        heading?: T;
-        intro?: T;
-        points?:
-          | T
-          | {
-              title?: T;
-              text?: T;
-              id?: T;
-            };
-      };
-  start?:
-    | T
-    | {
-        heading?: T;
-        steps?:
-          | T
-          | {
-              title?: T;
-              text?: T;
-              id?: T;
-            };
-      };
+  label?: T;
+  group?: T;
+  product?: T;
+  maxItems?: T;
+  statistics?: T;
   updatedAt?: T;
   createdAt?: T;
   _status?: T;
@@ -1113,9 +1692,455 @@ export interface SitePagesSelect<T extends boolean = true> {
         directHeading?: T;
         privacyNote?: T;
       };
+  about?:
+    | T
+    | {
+        heroButtonLabel?: T;
+        story?:
+          | T
+          | {
+              heading?: T;
+              lead?: T;
+              paragraphs?:
+                | T
+                | {
+                    text?: T;
+                    id?: T;
+                  };
+              milestones?:
+                | T
+                | {
+                    year?: T;
+                    text?: T;
+                    product?: T;
+                    id?: T;
+                  };
+            };
+        how?:
+          | T
+          | {
+              heading?: T;
+              lead?: T;
+              items?:
+                | T
+                | {
+                    title?: T;
+                    text?: T;
+                    id?: T;
+                  };
+            };
+        partners?:
+          | T
+          | {
+              eyebrow?: T;
+              heading?: T;
+              lead?: T;
+            };
+        quotes?:
+          | T
+          | {
+              heading?: T;
+              intro?: T;
+            };
+        devPartners?:
+          | T
+          | {
+              heading?: T;
+              paragraphs?:
+                | T
+                | {
+                    text?: T;
+                    id?: T;
+                  };
+              organisations?: T;
+            };
+        collaborations?:
+          | T
+          | {
+              heading?: T;
+              intro?: T;
+              organisations?: T;
+            };
+        team?:
+          | T
+          | {
+              heading?: T;
+              lead?: T;
+              people?:
+                | T
+                | {
+                    name?: T;
+                    role?: T;
+                    linkedin?: T;
+                    id?: T;
+                  };
+            };
+        closing?:
+          | T
+          | {
+              heading?: T;
+              text?: T;
+            };
+      };
+  events?:
+    | T
+    | {
+        tabs?:
+          | T
+          | {
+              upcoming?:
+                | T
+                | {
+                    label?: T;
+                    shortLabel?: T;
+                    heading?: T;
+                    intro?: T;
+                    empty?: T;
+                  };
+              past?:
+                | T
+                | {
+                    label?: T;
+                    shortLabel?: T;
+                    heading?: T;
+                    intro?: T;
+                    empty?: T;
+                  };
+              webinars?:
+                | T
+                | {
+                    label?: T;
+                    shortLabel?: T;
+                    heading?: T;
+                    intro?: T;
+                    empty?: T;
+                  };
+              articles?:
+                | T
+                | {
+                    label?: T;
+                    shortLabel?: T;
+                    heading?: T;
+                    intro?: T;
+                    empty?: T;
+                  };
+            };
+        emptyCta?: T;
+      };
+  brochures?:
+    | T
+    | {
+        featuredLabel?: T;
+        groups?:
+          | T
+          | {
+              institutions?:
+                | T
+                | {
+                    heading?: T;
+                    intro?: T;
+                  };
+              agencies?:
+                | T
+                | {
+                    heading?: T;
+                    intro?: T;
+                  };
+            };
+        emptyOne?: T;
+        emptyMany?: T;
+        formHeading?: T;
+        formIntro?: T;
+        submitLabel?: T;
+        privacyNote?: T;
+        successHeading?: T;
+        successText?: T;
+        noFileText?: T;
+      };
+  seo?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        image?: T;
+      };
   updatedAt?: T;
   createdAt?: T;
   _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "products_select".
+ */
+export interface ProductsSelect<T extends boolean = true> {
+  key?: T;
+  slug?: T;
+  name?: T;
+  audience?: T;
+  task?: T;
+  accent?:
+    | T
+    | {
+        main?: T;
+        text?: T;
+        tint?: T;
+        line?: T;
+        on?: T;
+      };
+  logo?: T;
+  navOrder?: T;
+  footerOrder?: T;
+  card?:
+    | T
+    | {
+        line?: T;
+        body?: T;
+      };
+  preview?:
+    | T
+    | {
+        heading?: T;
+        text?: T;
+        example?: T;
+      };
+  how?:
+    | T
+    | {
+        heading?: T;
+        style?: T;
+        steps?:
+          | T
+          | {
+              text?: T;
+              id?: T;
+            };
+        flow?:
+          | T
+          | {
+              name?: T;
+              text?: T;
+              id?: T;
+            };
+      };
+  example?:
+    | T
+    | {
+        heading?: T;
+        text?: T;
+      };
+  detail?:
+    | T
+    | {
+        heading?: T;
+        intro?: T;
+        points?:
+          | T
+          | {
+              title?: T;
+              text?: T;
+              id?: T;
+            };
+      };
+  start?:
+    | T
+    | {
+        heading?: T;
+        steps?:
+          | T
+          | {
+              title?: T;
+              text?: T;
+              id?: T;
+            };
+      };
+  seo?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        image?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "organisations_select".
+ */
+export interface OrganisationsSelect<T extends boolean = true> {
+  name?: T;
+  kind?: T;
+  logo?: T;
+  logoRightsConfirmed?: T;
+  website?: T;
+  description?: T;
+  inLogoStrip?: T;
+  stripOrder?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "testimonials_select".
+ */
+export interface TestimonialsSelect<T extends boolean = true> {
+  organisation?: T;
+  product?: T;
+  quote?: T;
+  reviewState?: T;
+  reviewNote?: T;
+  sortOrder?: T;
+  archived?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "events_select".
+ */
+export interface EventsSelect<T extends boolean = true> {
+  title?: T;
+  slug?: T;
+  type?: T;
+  kind?: T;
+  organiser?: T;
+  role?: T;
+  featured?: T;
+  featureLabel?: T;
+  archived?: T;
+  startDate?: T;
+  endDate?: T;
+  dateLabel?: T;
+  startTime?: T;
+  endTime?: T;
+  timeZone?: T;
+  location?: T;
+  registration?: T;
+  registerUrl?: T;
+  summary?: T;
+  about?: T;
+  recap?: T;
+  details?: T;
+  speakers?:
+    | T
+    | {
+        name?: T;
+        role?: T;
+        org?: T;
+        id?: T;
+      };
+  agenda?:
+    | T
+    | {
+        heading?: T;
+        sessions?:
+          | T
+          | {
+              time?: T;
+              title?: T;
+              description?: T;
+              speakers?: T;
+              id?: T;
+            };
+        id?: T;
+      };
+  externalUrl?: T;
+  recordingUrl?: T;
+  articleUrl?: T;
+  slidesUrl?: T;
+  seo?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        image?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "registrations_select".
+ */
+export interface RegistrationsSelect<T extends boolean = true> {
+  event?: T;
+  name?: T;
+  email?: T;
+  organisation?: T;
+  source?: T;
+  ipHash?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "brochures_select".
+ */
+export interface BrochuresSelect<T extends boolean = true> {
+  title?: T;
+  slug?: T;
+  product?: T;
+  featured?: T;
+  description?: T;
+  contents?:
+    | T
+    | {
+        text?: T;
+        id?: T;
+      };
+  cover?: T;
+  file?: T;
+  pageCount?: T;
+  edition?: T;
+  version?: T;
+  sortOrder?: T;
+  seo?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        image?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "brochure-files_select".
+ */
+export interface BrochureFilesSelect<T extends boolean = true> {
+  title?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  url?: T;
+  thumbnailURL?: T;
+  filename?: T;
+  mimeType?: T;
+  filesize?: T;
+  width?: T;
+  height?: T;
+  focalX?: T;
+  focalY?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "brochure-requests_select".
+ */
+export interface BrochureRequestsSelect<T extends boolean = true> {
+  brochure?: T;
+  slug?: T;
+  version?: T;
+  name?: T;
+  email?: T;
+  organisation?: T;
+  ipHash?: T;
+  updatedAt?: T;
+  createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1132,6 +2157,122 @@ export interface SubmissionsSelect<T extends boolean = true> {
   message?: T;
   page?: T;
   ipHash?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "media_select".
+ */
+export interface MediaSelect<T extends boolean = true> {
+  alt?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  url?: T;
+  thumbnailURL?: T;
+  filename?: T;
+  mimeType?: T;
+  filesize?: T;
+  width?: T;
+  height?: T;
+  focalX?: T;
+  focalY?: T;
+  sizes?:
+    | T
+    | {
+        thumbnail?:
+          | T
+          | {
+              url?: T;
+              width?: T;
+              height?: T;
+              mimeType?: T;
+              filesize?: T;
+              filename?: T;
+            };
+        medium?:
+          | T
+          | {
+              url?: T;
+              width?: T;
+              height?: T;
+              mimeType?: T;
+              filesize?: T;
+              filename?: T;
+            };
+        large?:
+          | T
+          | {
+              url?: T;
+              width?: T;
+              height?: T;
+              mimeType?: T;
+              filesize?: T;
+              filename?: T;
+            };
+        og?:
+          | T
+          | {
+              url?: T;
+              width?: T;
+              height?: T;
+              mimeType?: T;
+              filesize?: T;
+              filename?: T;
+            };
+      };
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "users_select".
+ */
+export interface UsersSelect<T extends boolean = true> {
+  name?: T;
+  role?: T;
+  accountStatus?: T;
+  extraPermissions?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  email?: T;
+  resetPasswordToken?: T;
+  resetPasswordExpiration?: T;
+  salt?: T;
+  hash?: T;
+  resetPasswordRequestedAt?: T;
+  loginAttempts?: T;
+  lockUntil?: T;
+  sessions?:
+    | T
+    | {
+        id?: T;
+        createdAt?: T;
+        expiresAt?: T;
+      };
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "roles_select".
+ */
+export interface RolesSelect<T extends boolean = true> {
+  name?: T;
+  description?: T;
+  fullAccess?: T;
+  permissions?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "audit-log_select".
+ */
+export interface AuditLogSelect<T extends boolean = true> {
+  user?: T;
+  userEmail?: T;
+  action?: T;
+  entityType?: T;
+  entityId?: T;
+  entityLabel?: T;
+  detail?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -1176,6 +2317,132 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
   createdAt?: T;
 }
 /**
+ * The "See SAMS in action" panels on the homepage. Sample data only: every panel is labelled "Sample data" and none of it comes from Website statistics.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "product-previews".
+ */
+export interface ProductPreview {
+  id: string;
+  pay: {
+    title: string;
+    text: string;
+    /**
+     * The link always goes to the product page.
+     */
+    linkLabel: string;
+    /**
+     * Every claim here is shown in the panel, in this order (the panel has room for 5). Type each claim’s status. The summary counts them: Claims checked is the total, then one figure per status. In the animation, positive statuses such as Matched turn green one by one and the rest appear when the check completes.
+     */
+    claims?:
+      | {
+          claimId: string;
+          studentRef: string;
+          amount: string;
+          status: string;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  manage: {
+    title: string;
+    text: string;
+    /**
+     * The link always goes to the product page.
+     */
+    linkLabel: string;
+    /**
+     * Up to 3 figures, typed as shown.
+     */
+    figures?:
+      | {
+          value: string;
+          label: string;
+          id?: string | null;
+        }[]
+      | null;
+    /**
+     * The panel shows up to 5 agencies. Use sample names, not real partners.
+     */
+    agencies?:
+      | {
+          name: string;
+          region: string;
+          contract: string;
+          review: string;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  planner: {
+    title: string;
+    text: string;
+    /**
+     * The link always goes to the product page.
+     */
+    linkLabel: string;
+    /**
+     * Up to 3 figures. The estimated cost figure is not calculated automatically.
+     */
+    figures?:
+      | {
+          value: string;
+          label: string;
+          id?: string | null;
+        }[]
+      | null;
+    trip: {
+      name: string;
+      dates: string;
+      approval: string;
+    };
+    /**
+     * Up to 5 lines. The estimated cost figure above is not calculated automatically.
+     */
+    activities?:
+      | {
+          date: string;
+          activity: string;
+          type: string;
+          cost: string;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  crm: {
+    title: string;
+    text: string;
+    /**
+     * The link always goes to the product page.
+     */
+    linkLabel: string;
+    /**
+     * Up to 3 figures, typed as shown.
+     */
+    figures?:
+      | {
+          value: string;
+          label: string;
+          id?: string | null;
+        }[]
+      | null;
+    /**
+     * The panel shows up to 5 records. Use first names and an initial only.
+     */
+    students?:
+      | {
+          name: string;
+          course: string;
+          stage: string;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  _status?: ('draft' | 'published') | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "site-settings".
  */
@@ -1198,6 +2465,14 @@ export interface SiteSetting {
       }[]
     | null;
   demoHref: string;
+  /**
+   * Used when a page has no description of its own. About 150 characters.
+   */
+  defaultDescription?: string | null;
+  /**
+   * Shown in link previews when a page has no image. 1200 × 630.
+   */
+  defaultShareImage?: (string | null) | Media;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -1243,6 +2518,107 @@ export interface Navigation {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "product-previews_select".
+ */
+export interface ProductPreviewsSelect<T extends boolean = true> {
+  pay?:
+    | T
+    | {
+        title?: T;
+        text?: T;
+        linkLabel?: T;
+        claims?:
+          | T
+          | {
+              claimId?: T;
+              studentRef?: T;
+              amount?: T;
+              status?: T;
+              id?: T;
+            };
+      };
+  manage?:
+    | T
+    | {
+        title?: T;
+        text?: T;
+        linkLabel?: T;
+        figures?:
+          | T
+          | {
+              value?: T;
+              label?: T;
+              id?: T;
+            };
+        agencies?:
+          | T
+          | {
+              name?: T;
+              region?: T;
+              contract?: T;
+              review?: T;
+              id?: T;
+            };
+      };
+  planner?:
+    | T
+    | {
+        title?: T;
+        text?: T;
+        linkLabel?: T;
+        figures?:
+          | T
+          | {
+              value?: T;
+              label?: T;
+              id?: T;
+            };
+        trip?:
+          | T
+          | {
+              name?: T;
+              dates?: T;
+              approval?: T;
+            };
+        activities?:
+          | T
+          | {
+              date?: T;
+              activity?: T;
+              type?: T;
+              cost?: T;
+              id?: T;
+            };
+      };
+  crm?:
+    | T
+    | {
+        title?: T;
+        text?: T;
+        linkLabel?: T;
+        figures?:
+          | T
+          | {
+              value?: T;
+              label?: T;
+              id?: T;
+            };
+        students?:
+          | T
+          | {
+              name?: T;
+              course?: T;
+              stage?: T;
+              id?: T;
+            };
+      };
+  _status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "site-settings_select".
  */
 export interface SiteSettingsSelect<T extends boolean = true> {
@@ -1265,6 +2641,8 @@ export interface SiteSettingsSelect<T extends boolean = true> {
         id?: T;
       };
   demoHref?: T;
+  defaultDescription?: T;
+  defaultShareImage?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;

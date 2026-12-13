@@ -18,11 +18,7 @@ export const revalidateProductPageAfterChange: CollectionAfterChangeHook = ({
     revalidateTag(productPageCacheTag(doc.slug), { expire: 0 })
   }
 
-  if (
-    previousDoc?.slug &&
-    typeof previousDoc.slug === 'string' &&
-    previousDoc.slug !== doc?.slug
-  ) {
+  if (previousDoc?.slug && typeof previousDoc.slug === 'string' && previousDoc.slug !== doc?.slug) {
     revalidateTag(productPageCacheTag(previousDoc.slug), { expire: 0 })
   }
 

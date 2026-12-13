@@ -90,8 +90,14 @@
      header and footer exactly (100vw would include the scrollbar). */
   .c-hero-blend--noimg .c-hero-blend__text {
     padding-top: var(--hero-blend-pad-y-top);
-    padding-right: max(var(--gutter-wide), calc((100% - var(--content-max)) / 2 + var(--gutter-wide)));
-    padding-left: max(var(--gutter-wide), calc((100% - var(--content-max)) / 2 + var(--gutter-wide)));
+    padding-right: max(
+      var(--gutter-wide),
+      calc((100% - var(--content-max)) / 2 + var(--gutter-wide))
+    );
+    padding-left: max(
+      var(--gutter-wide),
+      calc((100% - var(--content-max)) / 2 + var(--gutter-wide))
+    );
   }
 
   .c-hero-blend__photo {

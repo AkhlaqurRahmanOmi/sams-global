@@ -1,0 +1,51 @@
+.c-logo-strip {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+  margin: var(--space-0);
+  padding: var(--space-0);
+  list-style: none;
+}
+
+.c-logo-strip__item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+}
+
+.c-logo-strip__tile {
+  max-width: var(--logo-strip-tile-max-w);
+}
+
+.c-logo-strip__tile.c-logo-tile--name {
+  aspect-ratio: auto;
+  height: var(--logo-strip-name-h);
+  border-style: dashed;
+  border-color: var(--control-border);
+  background-color: transparent;
+}
+
+@media (--bp-sm) {
+  .c-logo-strip {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (--bp-md) {
+  .c-logo-strip {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (--bp-lg) {
+  .c-logo-strip {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: var(--space-4);
+  }
+
+  .c-logo-strip__item {
+    flex: 1 1 var(--logo-strip-tile-basis);
+  }
+}

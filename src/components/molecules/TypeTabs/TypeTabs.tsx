@@ -19,10 +19,7 @@ export function TypeTabs({ items, label = 'What would you like to do?' }: TypeTa
     <nav aria-label={label} className="c-type-tabs">
       <ul className="c-type-tabs__list">
         {items.map((item) => {
-          const linkClass = [
-            'c-type-tabs__link',
-            item.active ? 'c-type-tabs__link--active' : '',
-          ]
+          const linkClass = ['c-type-tabs__link', item.active ? 'c-type-tabs__link--active' : '']
             .filter(Boolean)
             .join(' ')
 

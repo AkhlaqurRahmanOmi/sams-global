@@ -6,32 +6,24 @@ import { CrmWorkflow } from '@/components/organisms/CrmWorkflow'
 import { Hero } from '@/components/organisms/Hero'
 import { ProgrammeCallout } from '@/components/organisms/ProgrammeCallout'
 import { SceneTiles } from '@/components/organisms/SceneTiles'
+import { PreviewCards } from '@/components/organisms/PreviewCards'
 import { getAgenciesContent } from '@/lib/audience'
 import { getPageHero } from '@/lib/hero'
 import { breadcrumbList } from '@/lib/jsonld'
+import { pageMetadata, toSeoImage } from '@/lib/page-metadata'
+import { getPreviewCards } from '@/lib/preview-cards-data'
 
-const DEFAULT_DESCRIPTION =
-  'SAMS CRM gives your team one place to see who needs a follow-up, where each application stands and what to do next.'
 
 export async function generateMetadata(): Promise<Metadata> {
   const hero = await getPageHero('agencies')
-  const title = `${hero?.name ?? 'For agencies'} — SAMS Global`
-  const description = hero?.intro ?? DEFAULT_DESCRIPTION
-  const canonical = '/agencies/'
 
-  return {
-    title,
-    description,
-    alternates: {
-      canonical,
-    },
-    openGraph: {
-      title,
-      description,
-      url: canonical,
-      type: 'website',
-    },
-  }
+  return pageMetadata({
+    path: '/agencies/',
+    title: hero?.name ?? 'For agencies',
+    description: hero?.intro,
+    image: toSeoImage(hero?.desktopImage),
+    seo: hero?.seo,
+  })
 }
 
 export default async function AgenciesPage() {
@@ -72,6 +64,7 @@ export default async function AgenciesPage() {
       {content?.programme ? (
         <ProgrammeCallout programme={content.programme} variant="card" />
       ) : null}
+      <PreviewCards cards={await getPreviewCards('agencies')} />
     </>
   )
 }

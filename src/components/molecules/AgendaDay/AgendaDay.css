@@ -1,0 +1,71 @@
+.c-agenda-day {
+  border: var(--border-hairline);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background-color: var(--surface-page);
+}
+
+.c-agenda-day__heading {
+  margin: var(--space-0);
+  padding: var(--space-3) var(--space-4);
+  background-color: var(--brand-strong);
+  color: var(--text-on-inverse);
+  font-size: var(--fs-body);
+  font-weight: var(--fw-semibold);
+}
+
+.c-agenda-day__sessions {
+  list-style: none;
+  margin: var(--space-0);
+  padding: var(--space-0);
+}
+
+.c-agenda-day__session {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-3-5) var(--space-4);
+  border-top: var(--border-hairline);
+}
+
+.c-agenda-day__session--first {
+  border-top: var(--space-0);
+}
+
+.c-agenda-day__time {
+  font-weight: var(--fw-bold);
+  font-variant-numeric: tabular-nums;
+  color: var(--text-primary);
+}
+
+.c-agenda-day__body {
+  min-width: 0;
+}
+
+.c-agenda-day__title {
+  margin: var(--space-0);
+  font-weight: var(--fw-semibold);
+}
+
+.c-agenda-day__desc {
+  margin: var(--space-1) var(--space-0) var(--space-0);
+  color: var(--text-muted);
+  font-size: var(--fs-ui);
+}
+
+.c-agenda-day__speakers {
+  margin: var(--space-1) var(--space-0) var(--space-0);
+  font-size: var(--fs-caption);
+  color: var(--brand-strong);
+}
+
+@media (--bp-sm) {
+  .c-agenda-day__session {
+    flex-direction: row;
+    gap: var(--space-4);
+  }
+
+  .c-agenda-day__time {
+    flex: 0 0 var(--event-agenda-time-w);
+  }
+}

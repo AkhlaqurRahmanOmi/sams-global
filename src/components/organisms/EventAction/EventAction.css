@@ -1,0 +1,112 @@
+.c-event-action {
+  background-color: var(--section-white-bg);
+  color: var(--section-white-fg);
+  border-bottom: var(--border-hairline);
+  padding-block: var(--section-pad-y-sm);
+}
+
+.c-event-action__simple {
+  background-color: var(--surface-raised);
+  border: var(--border-hairline);
+  border-top: var(--border-width-accent) solid var(--accent-orange);
+  border-radius: var(--radius-xl);
+  padding: var(--space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  align-items: stretch;
+}
+
+.c-event-action__simple-copy {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1-5);
+}
+
+.c-event-action__heading {
+  margin: var(--space-0);
+  font-size: var(--fs-section);
+  line-height: var(--lh-tight);
+  font-weight: var(--fw-semibold);
+}
+
+.c-event-action__text {
+  margin: var(--space-0);
+  color: var(--text-muted);
+}
+
+.c-event-action__btn {
+  width: 100%;
+}
+
+.c-event-action__split {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.c-event-action__info {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.c-event-action__speakers {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}
+
+.c-event-action__speakers-title {
+  margin: var(--space-0);
+  font-size: var(--fs-lead);
+  font-weight: var(--fw-semibold);
+}
+
+.c-event-action__speakers-list {
+  margin: var(--space-0);
+  padding-left: var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.c-event-action__form-col {
+  min-width: 0;
+}
+
+@media (--bp-md) {
+  .c-event-action__simple {
+    padding: var(--space-8);
+    flex-flow: row wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-5) var(--space-10);
+  }
+
+  .c-event-action__simple-copy {
+    flex: 1 1 var(--audience-demo-copy-min-w);
+  }
+
+  .c-event-action__btn {
+    width: auto;
+  }
+}
+
+@media (--bp-lg) {
+  .c-event-action {
+    padding-block: var(--space-12);
+  }
+
+  .c-event-action__split {
+    flex-flow: row wrap;
+    align-items: flex-start;
+  }
+
+  .c-event-action__info,
+  .c-event-action__form-col {
+    flex: 1 1 var(--event-form-min-w);
+  }
+}

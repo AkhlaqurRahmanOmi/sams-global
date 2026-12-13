@@ -13,17 +13,9 @@ export interface HomeExpanderProps {
   demo: HomeContent['demo']
 }
 
-export function HomeExpander({
-  expander,
-  compliance,
-  strategy,
-  demo,
-}: HomeExpanderProps) {
+export function HomeExpander({ expander, compliance, strategy, demo }: HomeExpanderProps) {
   return (
-    <section
-      aria-label={expander.intro ?? expander.openLabel}
-      className="c-home-expander"
-    >
+    <section aria-label={expander.intro ?? expander.openLabel} className="c-home-expander">
       {expander.intro ? (
         <div className="u-container c-home-expander__head">
           <p className="c-home-expander__intro">{expander.intro}</p>
@@ -41,11 +33,7 @@ export function HomeExpander({
             intro={compliance.intro}
             pillars={compliance.pillars}
           />
-          <Values
-            heading={strategy.heading}
-            intro={strategy.intro}
-            values={strategy.values}
-          />
+          <Values heading={strategy.heading} intro={strategy.intro} values={strategy.values} />
           {demo ? (
             <CtaBand
               button={{ href: demo.href, label: demo.label }}

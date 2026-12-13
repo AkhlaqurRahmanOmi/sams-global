@@ -1,10 +1,6 @@
 import type { Metadata } from 'next'
 
-import {
-  buildContactMetadata,
-  ContactRouteView,
-  type ContactSearchParams,
-} from './ContactRoute'
+import { buildContactMetadata, ContactRouteView, type ContactSearchParams } from './ContactRoute'
 
 export const dynamic = 'force-dynamic'
 

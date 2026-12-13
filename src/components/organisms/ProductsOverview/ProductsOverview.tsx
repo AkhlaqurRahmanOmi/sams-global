@@ -1,7 +1,9 @@
 import { ProductCard } from '@/components/molecules/ProductCard'
 import { ProgrammeCard } from '@/components/molecules/ProgrammeCard'
+import { StatTiles } from '@/components/organisms/StatTiles'
 import type { HomeContent, HomeProgrammeCard } from '@/lib/home'
 import type { ShellProduct } from '@/lib/site-shell'
+import type { StatSetView } from '@/lib/statistics/set'
 
 import './ProductsOverview.css'
 
@@ -11,6 +13,8 @@ export interface ProductsOverviewProps {
   agencyProducts: ShellProduct[]
   programmeCard: HomeProgrammeCard | null
   headingId?: string
+  /** Figures for the CRM card (slot `homeCrm`); nothing renders when empty. */
+  crmStats?: StatSetView
 }
 
 export function ProductsOverview({
@@ -19,6 +23,7 @@ export function ProductsOverview({
   agencyProducts,
   programmeCard,
   headingId = 'products-overview-title',
+  crmStats,
 }: ProductsOverviewProps) {
   const hasWideAgencyCard = agencyProducts.length === 1 && Boolean(programmeCard)
 
@@ -55,7 +60,11 @@ export function ProductsOverview({
                   className={hasWideAgencyCard ? 'c-products-overview__card--wide' : undefined}
                   key={product.id}
                   product={product}
-                />
+                >
+                  {product.key === 'crm' && crmStats && crmStats.count > 0 ? (
+                    <StatTiles set={crmStats} variant="card" />
+                  ) : null}
+                </ProductCard>
               ))}
               {programmeCard ? <ProgrammeCard card={programmeCard} /> : null}
             </div>

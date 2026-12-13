@@ -1,0 +1,30 @@
+.c-stat-group {
+  display: grid;
+  gap: var(--space-8);
+  margin: var(--space-0);
+  padding: var(--space-0);
+  list-style: none;
+}
+
+.c-stat-group__item {
+  padding-top: var(--space-4);
+  border-top: var(--border-hairline);
+}
+
+@media (--bp-md) {
+  .c-stat-group {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (--bp-lg) {
+  .c-stat-group {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  .c-stat-group__item {
+    flex: 1 1 var(--stat-group-basis);
+    max-width: var(--stat-group-max-w);
+  }
+}

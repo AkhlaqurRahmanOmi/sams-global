@@ -169,6 +169,7 @@
   --header-logo-h-base: 1.5rem;
   --header-logo-h-md: 1.75rem;
   --header-logo-h-lg: 2.125rem;
+  --control-h-sm: 2.25rem;
   --control-h-md: 2.75rem;
   --control-h-lg: 3rem;
   --icon-sm: 0.875rem;
@@ -228,6 +229,28 @@
   --hero-ratio-phone: 16 / 10;
   --hero-copy-max-w: 37.5rem;
   --hero-intro-max-w: 35rem;
+  --error-state-max-w: 40rem;
+  --fs-error-code: clamp(5rem, 9vw + 2rem, 11rem);
+
+  /* Homepage product previews (spec 15). Heights from HeroPreview.dc.html (tallest panel: Pay on phones, Planner on desktop). */
+  --preview-h-sm: 41rem;
+  --preview-h-lg: 39rem;
+  --preview-logo-h: 2.375rem;
+  --preview-bar-h: 0.375rem;
+  --fs-preview-title: 1.0625rem;
+  --fs-preview-figure: 1.25rem;
+  --preview-cols-pay: minmax(0, 1fr) minmax(0, 1fr) 5.25rem 6.75rem;
+  --preview-cols-crm: minmax(0, 0.8fr) minmax(0, 1.5fr) 11rem;
+  --preview-cols-planner: 3.25rem minmax(0, 1fr) 4rem 5.25rem;
+  --preview-cols-manage: minmax(0, 1.2fr) minmax(0, 0.7fr) 6rem 5.75rem;
+  --preview-fade: 0.4s;
+  --preview-dim-opacity: 0.35;
+  --underline-offset: 0.1875rem;
+
+  /* Preview cards (spec 15). */
+  --preview-card-ratio: 16 / 9;
+  --preview-card-cols: minmax(0, 1fr) minmax(0, 1.2fr);
+  --preview-card-media-min-h: 13.75rem;
   --hero-blend-pad-y-top: 4rem;
   --hero-blend-pad-y-bottom: 4.25rem;
   --hero-blend-pad-right: 3rem;
@@ -266,4 +289,81 @@
   --contact-main-basis: 37.5rem;
   --contact-aside-basis: 18.75rem;
   --contact-check-min-w: 9.375rem;
+
+  /* About, partners & legal */
+  --logo-box-ratio: 255 / 100;
+  --quote-logo-max-w: 10.625rem;
+  --collab-logo-h: 4rem;
+  --collab-logo-img-max-h: 3.5rem;
+  --collab-logo-img-max-w: 13.75rem;
+  --timeline-rule-w: 2px;
+  --timeline-pad-l: 1.375rem;
+  --timeline-line-x: 0.375rem;
+  --timeline-line-inset-y: 0.875rem;
+  --timeline-dot-x: -1.3125rem;
+  --timeline-dot-y: 1.125rem;
+  --timeline-dot-ring: 0 0 0 0.1875rem var(--surface-page);
+  --timeline-arrow-w: 1.375rem;
+  --timeline-arrow-color: #7FA3B4;
+  --about-story-copy-min-w: 26.25rem;
+  --about-story-body-min-w: 32.5rem;
+  --about-how-card-min-w: 15rem;
+  --about-partners-lead-max-w: 51.25rem;
+  --about-quote-card-min-w: 20rem;
+  --about-dev-copy-min-w: 21.25rem;
+  --about-dev-grid-min-w: 32.5rem;
+  --about-dev-tile-min-w: 11.25rem;
+  --about-team-avatar-size: 3.25rem;
+  --anchor-scroll-offset: 6.5rem;
+  --legal-side-w: 17.5rem;
+  --legal-body-max-w: 47.5rem;
+  --legal-sticky-top: 5.5rem;
+  --legal-toc-max-h: calc(100vh - 13.75rem);
+
+  /* Events & Brochures */
+  --date-tile-w: 3.875rem;
+  --date-tile-day-pad: 0.5625rem 0.125rem 0.375rem;
+  --date-tile-mon-pad: 0.3125rem 0.125rem;
+  --status-upcoming-bg: #FCEBDD;
+  --status-upcoming-fg: #8A4512;
+  --tab-bar-border: #B9CCD4;
+  --tab-hover-bg: rgb(255 255 255 / 55%);
+  --tab-active-bg: rgb(255 255 255 / 70%);
+  --pill-on-dark-bg: rgb(255 255 255 / 15%);
+  --event-card-min-w: 18.75rem;
+  --event-aside-min-w: 18.75rem;
+  --event-aside-max-w: 27.5rem;
+  --event-main-min-w: 32.5rem;
+  --event-form-min-w: 23.75rem;
+  --event-agenda-day-min-w: 26.25rem;
+  --event-agenda-time-w: 4rem;
+  --article-copy-min-w: 26.25rem;
+  --video-ratio: 16 / 9;
+  --cover-ratio-a4: 210 / 297;
+  --cover-panel-ratio: 4 / 3;
+  --brochure-cover-max-w: 17.5rem;
+  --brochure-cover-inline-max-w: 15rem;
+  --brochure-feat-cover-max-w: 18.75rem;
+  --brochure-feat-media-min-w: 21.25rem;
+  --brochure-feat-body-min-w: 26.25rem;
+  --brochure-card-min-w: 18.75rem;
+  --brochure-detail-min-w: 26.25rem;
+  --brochure-form-min-w: 23.75rem;
+  --brochure-contents-min-w: 13.75rem;
+  --brochure-cover-h-pct: 88%;
+  --brochure-gradient: linear-gradient(160deg, var(--brand) 0%, var(--deep-teal) 100%);
+  --shadow-cover: 0 0.75rem 2rem rgb(22 44 53 / 20%);
+  --shadow-cover-sm: 0 0.5rem 1.5rem rgb(22 44 53 / 18%);
+
+  /* 13-statistics: figures and the logo strip */
+  --fs-stat-inline: 2.5rem;
+  --fs-stat-tile: 2.125rem;
+  --stat-group-basis: 17.5rem;
+  --stat-group-max-w: 24.375rem;
+  --stat-item-basis: 15rem;
+  --stat-item-max-w: 23.75rem;
+  --stat-strip-text-basis: 17.5rem;
+  --logo-strip-tile-basis: 6.25rem;
+  --logo-strip-tile-max-w: 15.9375rem;
+  --logo-strip-name-h: 4.75rem;
 }

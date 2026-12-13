@@ -1,6 +1,6 @@
 import Image from 'next/image'
 import Link from 'next/link'
-import type { CSSProperties } from 'react'
+import type { CSSProperties, ReactNode } from 'react'
 
 import { ColourDot } from '@/components/atoms/ColourDot'
 import { Icon } from '@/components/atoms/Icon'
@@ -12,12 +12,15 @@ export interface ProductCardProps {
   product: ShellProduct
   showWorksOnOwn?: boolean
   className?: string
+  /** Extra content above the link, e.g. the CRM card figures (13-statistics). */
+  children?: ReactNode
 }
 
 export function ProductCard({
   product,
   showWorksOnOwn = false,
   className,
+  children,
 }: ProductCardProps) {
   const classes = ['c-product-card', className].filter(Boolean).join(' ')
   const accentVars = {
@@ -48,6 +51,7 @@ export function ProductCard({
           Works on its own
         </span>
       ) : null}
+      {children}
       <Link className="c-product-card__link" href={product.href}>
         Explore {product.name} →
       </Link>

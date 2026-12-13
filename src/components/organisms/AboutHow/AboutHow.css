@@ -1,0 +1,75 @@
+.c-about-how {
+  background-color: var(--section-pale-bg);
+  color: var(--section-pale-fg);
+  padding-block: var(--section-pad-y-sm);
+}
+
+.c-about-how__inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-7);
+}
+
+.c-about-how__header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2-5);
+}
+
+.c-about-how__heading {
+  margin: var(--space-0);
+  font-size: var(--fs-section);
+  line-height: var(--lh-tight);
+  font-weight: var(--fw-bold);
+  letter-spacing: var(--ls-heading);
+}
+
+.c-about-how__lead {
+  margin: var(--space-0);
+  font-size: var(--fs-lead);
+  color: var(--section-pale-muted);
+  max-width: var(--legal-body-max-w);
+}
+
+.c-about-how__grid {
+  list-style: none;
+  margin: var(--space-0);
+  padding: var(--space-0);
+  display: grid;
+  gap: var(--space-5);
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.c-about-how__card {
+  background-color: var(--surface-raised);
+  border-radius: var(--radius-xl);
+  padding: var(--space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  border-top: var(--border-width-thick) solid var(--brand);
+}
+
+.c-about-how__card-title {
+  margin: var(--space-0);
+  font-size: var(--fs-card);
+  line-height: var(--lh-snug);
+  font-weight: var(--fw-semibold);
+}
+
+.c-about-how__card-text {
+  margin: var(--space-0);
+  color: var(--text-muted);
+}
+
+@media (--bp-md) {
+  .c-about-how__grid {
+    grid-template-columns: repeat(auto-fit, minmax(var(--about-how-card-min-w), 1fr));
+  }
+}
+
+@media (--bp-lg) {
+  .c-about-how {
+    padding-block: var(--section-pad-y-md);
+  }
+}

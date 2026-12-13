@@ -8,6 +8,12 @@
   padding-block: var(--section-pad-y-sm);
 }
 
+.c-cta-band--teal {
+  background-color: var(--section-teal-bg);
+  color: var(--section-teal-fg);
+  padding-block: var(--space-12);
+}
+
 .c-cta-band__panel {
   background-color: var(--section-teal-bg);
   color: var(--section-teal-fg);
@@ -26,6 +32,12 @@
   border-top: var(--border-width-accent) solid var(--accent-orange);
   border-radius: var(--radius-xl);
   padding: var(--space-6);
+}
+
+.c-cta-band--teal .c-cta-band__panel {
+  background-color: transparent;
+  border-radius: var(--space-0);
+  padding: var(--space-0);
 }
 
 .c-cta-band__copy {
@@ -65,6 +77,12 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-2-5);
+}
+
+.c-cta-band__buttons {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
 }
 
 .c-cta-band__contact {
@@ -112,6 +130,15 @@
 
   .c-cta-band--light .c-cta-band__copy {
     flex: 1 1 var(--audience-demo-copy-min-w);
+  }
+
+  .c-cta-band--teal .c-cta-band__copy {
+    flex: 1 1 var(--audience-demo-copy-min-w);
+  }
+
+  .c-cta-band__buttons {
+    flex-flow: row wrap;
+    flex: 0 0 auto;
   }
 
   .c-cta-band__actions {

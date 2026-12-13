@@ -33,20 +33,13 @@ export function NavItem({
   onBlur,
 }: NavItemProps) {
   const hasProducts = item.productMenu !== 'none' && products.length > 0
-  const linkClassName = [
-    'c-nav-item__link',
-    isActive ? 'c-nav-item__link--active' : '',
-  ]
+  const linkClassName = ['c-nav-item__link', isActive ? 'c-nav-item__link--active' : '']
     .filter(Boolean)
     .join(' ')
 
   if (!hasProducts) {
     return (
-      <Link
-        aria-current={isActive ? 'page' : undefined}
-        className={linkClassName}
-        href={item.href}
-      >
+      <Link aria-current={isActive ? 'page' : undefined} className={linkClassName} href={item.href}>
         {item.label}
       </Link>
     )

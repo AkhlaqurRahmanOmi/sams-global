@@ -58,6 +58,13 @@
   color: var(--text-on-inverse);
 }
 
+.c-hero__subtitle {
+  margin: var(--space-0);
+  font-size: var(--fs-lead);
+  font-weight: var(--fw-medium);
+  color: var(--text-on-inverse);
+}
+
 .c-hero__intro {
   margin: var(--space-0);
   max-width: var(--hero-intro-max-w);

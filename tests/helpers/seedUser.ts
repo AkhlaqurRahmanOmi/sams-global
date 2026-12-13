@@ -22,10 +22,17 @@ export async function seedTestUser(): Promise<void> {
     },
   })
 
-  // Create fresh test user
+  // Create fresh test user with the seeded Administrator role (spec 12-access: role is required)
+  const { docs } = await payload.find({
+    collection: 'roles',
+    where: { name: { equals: 'Administrator' } },
+    limit: 1,
+    depth: 0,
+  })
+  if (!docs[0]) throw new Error('Administrator role missing: apply the access migration first.')
   await payload.create({
     collection: 'users',
-    data: testUser,
+    data: { ...testUser, role: docs[0].id, accountStatus: 'active' },
   })
 }
 

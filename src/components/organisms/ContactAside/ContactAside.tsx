@@ -6,7 +6,10 @@ export interface ContactAsideProps {
   nextHeading: string
   nextSteps: readonly string[]
   directHeading: string
-  settings: Pick<ShellSiteSettings, 'companyName' | 'addressLines' | 'email' | 'phone' | 'phoneHref'>
+  settings: Pick<
+    ShellSiteSettings,
+    'companyName' | 'addressLines' | 'email' | 'phone' | 'phoneHref'
+  >
 }
 
 export function ContactAside({

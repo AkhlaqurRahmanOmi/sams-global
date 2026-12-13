@@ -3,10 +3,7 @@ import type { FieldHook, TextField } from 'payload'
 const HEX_COLOUR_RE = /^#[0-9A-F]{6}$/
 
 /** Validates an uppercase 6-digit hex colour (#RRGGBB). */
-export function validateHexColour(
-  value: unknown,
-  options?: { required?: boolean },
-): true | string {
+export function validateHexColour(value: unknown, options?: { required?: boolean }): true | string {
   // A custom validate replaces Payload's built-in one, so `required` must be checked here.
   if (value === undefined || value === null || value === '') {
     return options?.required ? 'This field is required.' : true

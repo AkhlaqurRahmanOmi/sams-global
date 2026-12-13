@@ -12,6 +12,8 @@ import './Hero.css'
 export interface HeroProps {
   hero: HeroData
   breadcrumb?: BreadcrumbItem[]
+  badge?: ReactNode
+  subtitle?: string | null
   titleId?: string
   className?: string
   children?: ReactNode
@@ -20,6 +22,8 @@ export interface HeroProps {
 export function Hero({
   hero,
   breadcrumb,
+  badge,
+  subtitle,
   titleId = 'hero-title',
   className,
   children,
@@ -37,8 +41,7 @@ export function Hero({
     .filter(Boolean)
     .join(' ')
 
-  const desktopSizes =
-    hero.layout === 'narrow' ? `${MQ_MD} 64vw, 100vw` : `${MQ_MD} 70vw, 100vw`
+  const desktopSizes = hero.layout === 'narrow' ? `${MQ_MD} 64vw, 100vw` : `${MQ_MD} 70vw, 100vw`
 
   return (
     <section aria-labelledby={titleId} className={classes}>
@@ -59,10 +62,11 @@ export function Hero({
           {breadcrumb && breadcrumb.length > 0 ? (
             <Breadcrumb items={breadcrumb} variant="inverse" />
           ) : null}
-          {hero.eyebrow ? <Eyebrow>{hero.eyebrow}</Eyebrow> : null}
+          {badge ?? (hero.eyebrow ? <Eyebrow>{hero.eyebrow}</Eyebrow> : null)}
           <h1 className="c-hero__title" id={titleId}>
             {hero.headline}
           </h1>
+          {subtitle ? <p className="c-hero__subtitle">{subtitle}</p> : null}
           {hero.intro ? <p className="c-hero__intro">{hero.intro}</p> : null}
           <HeroActions primary={hero.primary} secondary={hero.secondary} />
           {hero.note ? <p className="c-hero__note">{hero.note}</p> : null}

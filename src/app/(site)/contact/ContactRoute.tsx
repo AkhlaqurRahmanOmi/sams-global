@@ -3,12 +3,15 @@ import { notFound } from 'next/navigation'
 
 import { JsonLd } from '@/components/atoms/JsonLd'
 import { ContactPageTemplate } from '@/components/templates/ContactPage'
+import { PreviewCards } from '@/components/organisms/PreviewCards'
 import { getContactContent } from '@/lib/contact-page'
 import { resolveProduct, resolveType } from '@/lib/contact/params'
 import { CONTACT_TYPES, type ContactProductOption, type ContactRoute } from '@/lib/contact/types'
 import { getPageHero, type HeroData } from '@/lib/hero'
 import { breadcrumbList } from '@/lib/jsonld'
 import { getSiteShell } from '@/lib/site-shell'
+import { pageMetadata, toSeoImage } from '@/lib/page-metadata'
+import { getPreviewCards } from '@/lib/preview-cards-data'
 
 import { submitContact } from './actions'
 
@@ -21,7 +24,10 @@ async function resolveContactPageData(route: ContactRoute, searchParams: Contact
     getSiteShell(),
   ])
 
-  const allProducts = [...shell.productsByAudience.institutions, ...shell.productsByAudience.agencies]
+  const allProducts = [
+    ...shell.productsByAudience.institutions,
+    ...shell.productsByAudience.agencies,
+  ]
   const productOptions: ContactProductOption[] = allProducts.map((product) => ({
     id: product.id,
     key: product.key,
@@ -33,7 +39,7 @@ async function resolveContactPageData(route: ContactRoute, searchParams: Contact
   const type = resolveType(searchParams.type, routeDefault)
   const productKey = resolveProduct(searchParams.product, productOptions)
   const selectedProduct = productKey
-    ? productOptions.find((product) => product.key === productKey) ?? null
+    ? (productOptions.find((product) => product.key === productKey) ?? null)
     : null
 
   return {
@@ -50,33 +56,26 @@ export async function buildContactMetadata(
   route: ContactRoute,
   searchParams: ContactSearchParams,
 ): Promise<Metadata> {
-  const { content, type, selectedProduct } = await resolveContactPageData(route, searchParams)
-  const canonical = route === 'book-a-demo' ? '/book-a-demo/' : '/contact/'
+  const { hero, content, type, selectedProduct } = await resolveContactPageData(
+    route,
+    searchParams,
+  )
   const typeCopy = content?.types[type]
 
-  const baseHeading =
-    typeCopy?.heading ?? (route === 'book-a-demo' ? 'Book a demo' : 'Contact us')
+  const baseHeading = typeCopy?.heading ?? (route === 'book-a-demo' ? 'Book a demo' : 'Contact us')
   const heading =
     type === 'demo' && selectedProduct ? `${baseHeading}: ${selectedProduct.name}` : baseHeading
 
-  const title = `${heading} — SAMS Global`
-  const description =
-    typeCopy?.intro ??
-    'Book a demo, request the brochure, or ask a question about SAMS Global platforms.'
-
-  return {
-    title,
-    description,
-    alternates: {
-      canonical,
-    },
-    openGraph: {
-      title,
-      description,
-      url: canonical,
-      type: 'website',
-    },
-  }
+  // Spec 14: query variants (?type=, ?product=) canonicalise to the route itself.
+  return pageMetadata({
+    path: route === 'book-a-demo' ? '/book-a-demo/' : '/contact/',
+    title: heading,
+    description:
+      typeCopy?.intro ??
+      'Book a demo, request the brochure, or ask a question about SAMS Global platforms.',
+    image: toSeoImage(hero?.desktopImage),
+    seo: hero?.seo,
+  })
 }
 
 export async function ContactRouteView({
@@ -149,6 +148,7 @@ export async function ContactRouteView({
         tabs={tabs}
         type={type}
       />
+      <PreviewCards cards={await getPreviewCards('contact')} />
     </>
   )
 }

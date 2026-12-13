@@ -30,10 +30,7 @@ export function CheckboxGroup({
   onToggle,
 }: CheckboxGroupProps) {
   return (
-    <fieldset
-      aria-describedby={error ? errorId : undefined}
-      className="c-checkbox-group"
-    >
+    <fieldset aria-describedby={error ? errorId : undefined} className="c-checkbox-group">
       <legend className="c-checkbox-group__legend">{legend}</legend>
       {help ? <p className="c-checkbox-group__help">{help}</p> : null}
       <div className="c-checkbox-group__grid">

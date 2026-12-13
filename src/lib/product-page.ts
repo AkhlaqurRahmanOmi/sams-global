@@ -4,6 +4,7 @@ import { productPageCacheTag } from '@/payload/hooks/revalidateProductPage'
 import type { Product } from '@/payload-types'
 
 import { getPayloadClient } from './payload'
+import { serializeSeo, type SeoOverrides } from './seo'
 import type { ProductAudience } from './site-shell'
 
 export interface ProductAccent {
@@ -73,6 +74,8 @@ export interface ProductPageContent {
 export interface ProductPageData {
   product: ProductSummary
   page: ProductPageContent
+  /** Search and sharing overrides (spec 14). */
+  seo: SeoOverrides
 }
 
 function trimOrNull(value: string | null | undefined): string | null {
@@ -123,6 +126,7 @@ function serializeProductPage(doc: Product): ProductPageData {
     .filter((step) => step.title.length > 0 && step.text.length > 0)
 
   return {
+    seo: serializeSeo(doc.seo, doc.name),
     product: {
       key: doc.key,
       slug: doc.slug,
@@ -191,7 +195,7 @@ async function fetchProductPage(slug: string): Promise<ProductPageData | null> {
 }
 
 export async function getProductPage(slug: string): Promise<ProductPageData | null> {
-  const cached = unstable_cache(() => fetchProductPage(slug), ['product-page', slug], {
+  const cached = unstable_cache(() => fetchProductPage(slug), ['product-page', 'v2', slug], {
     tags: [productPageCacheTag(slug)],
   })
 

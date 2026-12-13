@@ -18,11 +18,7 @@ export function Breadcrumb({ items, variant = 'default', className }: Breadcrumb
     return null
   }
 
-  const classes = [
-    'c-breadcrumb',
-    variant === 'inverse' ? 'c-breadcrumb--inverse' : '',
-    className,
-  ]
+  const classes = ['c-breadcrumb', variant === 'inverse' ? 'c-breadcrumb--inverse' : '', className]
     .filter(Boolean)
     .join(' ')
 

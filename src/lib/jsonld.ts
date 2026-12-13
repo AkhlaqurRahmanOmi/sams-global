@@ -48,3 +48,13 @@ export function organization(settings: OrganizationInput): Record<string, unknow
     ...(sameAs.length > 0 ? { sameAs } : {}),
   }
 }
+
+export function website(name: string): Record<string, unknown> {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name,
+    url: `${getServerSideURL().replace(/\/+$/, '')}/`,
+    inLanguage: 'en-GB',
+  }
+}

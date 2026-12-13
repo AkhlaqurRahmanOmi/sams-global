@@ -1,0 +1,100 @@
+.c-brochure-form {
+  background-color: var(--surface-raised);
+  border: var(--border-hairline);
+  border-radius: var(--radius-xl);
+  padding: var(--space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.c-brochure-form__head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.c-brochure-form__title {
+  margin: var(--space-0);
+  font-size: var(--fs-card);
+  font-weight: var(--fw-semibold);
+}
+
+.c-brochure-form__intro {
+  margin: var(--space-0);
+  font-size: var(--fs-caption);
+  color: var(--text-muted);
+}
+
+.c-brochure-form__alert {
+  margin: var(--space-0);
+  background-color: var(--alert-bg);
+  color: var(--alert-fg);
+  border-radius: var(--radius-md);
+  padding: var(--space-2-5) var(--space-3-5);
+  font-size: var(--fs-caption);
+  font-weight: var(--fw-semibold);
+}
+
+.c-brochure-form__submit {
+  width: 100%;
+}
+
+.c-brochure-form__privacy {
+  margin: var(--space-0);
+  font-size: var(--fs-small);
+  color: var(--text-muted);
+}
+
+.c-brochure-form__policy-link {
+  color: var(--brand-strong);
+  font-weight: var(--fw-semibold);
+}
+
+.c-brochure-success {
+  background-color: var(--surface-raised);
+  border: var(--border-hairline);
+  border-top: var(--border-width-accent) solid var(--ok-fg);
+  border-radius: var(--radius-xl);
+  padding: var(--space-7);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3-5);
+}
+
+.c-brochure-success__kicker {
+  margin: var(--space-0);
+  font-size: var(--fs-caption);
+  font-weight: var(--fw-semibold);
+  color: var(--ok-fg);
+}
+
+.c-brochure-success__title {
+  margin: var(--space-0);
+  font-size: var(--fs-card);
+  font-weight: var(--fw-semibold);
+}
+
+.c-brochure-success__text {
+  margin: var(--space-0);
+  color: var(--text-muted);
+}
+
+.c-brochure-success__download {
+  width: 100%;
+  text-align: center;
+}
+
+.c-brochure-success__demo {
+  font-weight: var(--fw-semibold);
+  color: var(--brand-strong);
+  align-self: flex-start;
+}
+
+@media (--bp-lg) {
+  .c-brochure-form__submit,
+  .c-brochure-success__download {
+    width: auto;
+    align-self: flex-start;
+  }
+}

@@ -3,7 +3,12 @@
 import { headers } from 'next/headers'
 
 import { resolveType } from '@/lib/contact/params'
-import { extractClientIp, hashIp, isOverLimit, rateLimitWindowStart } from '@/lib/contact/rate-limit'
+import {
+  extractClientIp,
+  hashIp,
+  isOverLimit,
+  rateLimitWindowStart,
+} from '@/lib/contact/rate-limit'
 import type { ContactActionState, ContactFormValues, ContactRoute } from '@/lib/contact/types'
 import { validateContact } from '@/lib/contact/validate'
 import { getPayloadClient } from '@/lib/payload'
@@ -62,7 +67,10 @@ export async function submitContact(
 
   try {
     const shell = await getSiteShell()
-    const allProducts = [...shell.productsByAudience.institutions, ...shell.productsByAudience.agencies]
+    const allProducts = [
+      ...shell.productsByAudience.institutions,
+      ...shell.productsByAudience.agencies,
+    ]
     const productByKey = new Map(allProducts.map((product) => [product.key, product]))
 
     const validated = validateContact(type, values, Array.from(productByKey.keys()))
@@ -139,7 +147,8 @@ export async function submitContact(
     console.error('Contact submission failed', error)
     return {
       status: 'error',
-      message: 'Something went wrong sending your request. Please try again or contact us directly.',
+      message:
+        'Something went wrong sending your request. Please try again or contact us directly.',
       values,
     }
   }

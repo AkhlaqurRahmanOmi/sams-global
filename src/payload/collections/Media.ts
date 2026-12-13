@@ -1,10 +1,11 @@
 import type { CollectionConfig } from 'payload'
 
+import { anyAreaEdit, hasPermission, hiddenUnlessAnyAreaEdit } from '../access/guards'
+import { auditContentAfterDelete } from '../hooks/audit'
+import { revalidateMediaAfterChange, revalidateMediaAfterDelete } from '../hooks/revalidateMedia'
+
 import path from 'path'
 import { fileURLToPath } from 'url'
-
-import { anyone } from '../access/anyone'
-import { authenticated } from '../access/authenticated'
 
 const dirname = path.dirname(fileURLToPath(import.meta.url))
 
@@ -12,10 +13,18 @@ const dirname = path.dirname(fileURLToPath(import.meta.url))
 export const Media: CollectionConfig = {
   slug: 'media',
   access: {
-    create: authenticated,
-    delete: authenticated,
-    read: anyone,
-    update: authenticated,
+    create: anyAreaEdit,
+    delete: hasPermission('media.delete'),
+    read: () => true,
+    update: anyAreaEdit,
+  },
+  admin: {
+    group: 'Media',
+    hidden: hiddenUnlessAnyAreaEdit,
+  },
+  hooks: {
+    afterChange: [revalidateMediaAfterChange],
+    afterDelete: [revalidateMediaAfterDelete, auditContentAfterDelete],
   },
   fields: [
     {

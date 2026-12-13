@@ -1,26 +1,32 @@
 import type { CollectionConfig } from 'payload'
 
-import { authenticated } from '../access/authenticated'
+import { dataAccess, hiddenUnless } from '../access/guards'
+import { submissionsExport } from '../endpoints/exportCsv'
 
 /**
  * Contact and Book a demo form submissions.
  * Public writes happen exclusively via the contact page Server Action (`overrideAccess: true`).
- * Signed-in CMS users can read and delete submissions, never create or edit them.
+ * Read with `submissions.view`, delete with `submissions.delete`, export with `submissions.export`; never created or edited in the admin.
  */
 export const Submissions: CollectionConfig = {
   slug: 'submissions',
-  access: {
-    create: () => false,
-    delete: authenticated,
-    read: authenticated,
-    update: () => false,
-  },
+  access: dataAccess('submissions'),
   admin: {
+    components: {
+      beforeListTable: [
+        {
+          path: '/payload/views/ExportButton/ExportButton#ExportButton',
+          serverProps: { collection: 'submissions', permission: 'submissions.export' },
+        },
+      ],
+    },
+    hidden: hiddenUnless('submissions.view'),
     defaultColumns: ['createdAt', 'type', 'name', 'organisation', 'email'],
     group: 'Enquiries',
     useAsTitle: 'name',
   },
   defaultSort: '-createdAt',
+  endpoints: [submissionsExport],
   fields: [
     {
       name: 'type',

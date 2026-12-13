@@ -1,0 +1,50 @@
+.c-cover-image {
+  display: block;
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-cover-sm);
+}
+
+.c-cover-image--card {
+  height: var(--brochure-cover-h-pct);
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+.c-cover-image--featured {
+  width: min(var(--brochure-feat-cover-max-w), 100%);
+  height: auto;
+  box-shadow: var(--shadow-cover);
+}
+
+.c-cover-image--detail {
+  width: min(var(--brochure-cover-inline-max-w), 100%);
+  max-width: var(--brochure-cover-max-w);
+  height: auto;
+  box-shadow: var(--shadow-cover);
+}
+
+.c-cover-image--placeholder {
+  aspect-ratio: var(--cover-ratio-a4);
+  background: var(--brochure-gradient);
+  color: var(--text-on-inverse);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: var(--space-4);
+  font-weight: var(--fw-bold);
+  font-size: var(--fs-lead);
+  line-height: var(--lh-tight);
+}
+
+.c-cover-image--card.c-cover-image--placeholder {
+  height: var(--brochure-cover-h-pct);
+  width: auto;
+}
+
+.c-cover-image--featured.c-cover-image--placeholder,
+.c-cover-image--detail.c-cover-image--placeholder {
+  width: min(var(--brochure-cover-inline-max-w), 100%);
+  padding: var(--space-5);
+  font-size: var(--fs-card);
+}

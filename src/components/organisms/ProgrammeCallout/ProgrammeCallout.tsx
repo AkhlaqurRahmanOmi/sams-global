@@ -32,9 +32,7 @@ export function ProgrammeCallout({
             <h2 className="c-programme-callout__heading" id={headingId}>
               {programme.heading}
             </h2>
-            {programme.text ? (
-              <p className="c-programme-callout__text">{programme.text}</p>
-            ) : null}
+            {programme.text ? <p className="c-programme-callout__text">{programme.text}</p> : null}
           </div>
 
           {programme.actionLabel && programme.actionHref ? (

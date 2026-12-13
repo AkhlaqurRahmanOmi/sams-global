@@ -15,11 +15,7 @@ import { Button } from '@/components/atoms/Button'
 import { ColourDot } from '@/components/atoms/ColourDot'
 import { Icon } from '@/components/atoms/Icon'
 import { NavItem } from '@/components/molecules/NavItem'
-import type {
-  ProductAudience,
-  ShellNavItem,
-  ShellProduct,
-} from '@/lib/site-shell'
+import type { ProductAudience, ShellNavItem, ShellProduct } from '@/lib/site-shell'
 
 import './MainNav.css'
 
@@ -48,19 +44,12 @@ function isRouteActive(
     return true
   }
   if (item.productMenu !== 'none') {
-    return productsByAudience[item.productMenu].some(
-      (product) => pathname === product.href,
-    )
+    return productsByAudience[item.productMenu].some((product) => pathname === product.href)
   }
   return false
 }
 
-export function MainNav({
-  logo,
-  items,
-  demoHref,
-  productsByAudience,
-}: MainNavProps) {
+export function MainNav({ logo, items, demoHref, productsByAudience }: MainNavProps) {
   const pathname = usePathname() ?? '/'
   const [drawerPathname, setDrawerPathname] = useState<string | null>(null)
   const [openMenu, setOpenMenu] = useState<{
@@ -111,29 +100,19 @@ export function MainNav({
 
   function handleDesktopToggle(itemId: string) {
     setOpenMenu((prev) =>
-      prev?.id === itemId && prev.pathname === pathname
-        ? null
-        : { id: itemId, pathname },
+      prev?.id === itemId && prev.pathname === pathname ? null : { id: itemId, pathname },
     )
   }
 
-  function handleDesktopKeyDown(
-    event: KeyboardEvent<HTMLDivElement>,
-    itemId: string,
-  ) {
+  function handleDesktopKeyDown(event: KeyboardEvent<HTMLDivElement>, itemId: string) {
     if (event.key === 'Escape' && openMenuId === itemId) {
       setOpenMenu(null)
-      const toggle = event.currentTarget.querySelector<HTMLButtonElement>(
-        '.c-nav-item__toggle',
-      )
+      const toggle = event.currentTarget.querySelector<HTMLButtonElement>('.c-nav-item__toggle')
       toggle?.focus()
     }
   }
 
-  function handleDesktopBlur(
-    event: FocusEvent<HTMLDivElement>,
-    itemId: string,
-  ) {
+  function handleDesktopBlur(event: FocusEvent<HTMLDivElement>, itemId: string) {
     if (openMenuId !== itemId) {
       return
     }
@@ -157,10 +136,7 @@ export function MainNav({
 
         <nav aria-label="Main" className="c-main-nav__desktop">
           {items.map((item) => {
-            const products =
-              item.productMenu !== 'none'
-                ? productsByAudience[item.productMenu]
-                : []
+            const products = item.productMenu !== 'none' ? productsByAudience[item.productMenu] : []
             return (
               <NavItem
                 key={item.id}
@@ -200,19 +176,13 @@ export function MainNav({
 
       <nav
         aria-label="Main"
-        className={[
-          'c-main-nav__drawer',
-          drawerOpen ? 'c-main-nav__drawer--open' : '',
-        ]
+        className={['c-main-nav__drawer', drawerOpen ? 'c-main-nav__drawer--open' : '']
           .filter(Boolean)
           .join(' ')}
         id="mobile-menu"
       >
         {items.map((item) => {
-          const products =
-            item.productMenu !== 'none'
-              ? productsByAudience[item.productMenu]
-              : []
+          const products = item.productMenu !== 'none' ? productsByAudience[item.productMenu] : []
           const isActive = isRouteActive(item, pathname, productsByAudience)
           const hasProducts = products.length > 0
 
@@ -235,13 +205,8 @@ export function MainNav({
             )
           }
 
-          const isProductCurrent = products.some(
-            (product) => pathname === product.href,
-          )
-          const subOpen =
-            item.id in mobileOpenMenus
-              ? mobileOpenMenus[item.id]
-              : isProductCurrent
+          const isProductCurrent = products.some((product) => pathname === product.href)
+          const subOpen = item.id in mobileOpenMenus ? mobileOpenMenus[item.id] : isProductCurrent
           const subPanelId = `nav-mdd-${item.id}`
 
           return (
@@ -296,9 +261,7 @@ export function MainNav({
                           aria-current={isProductActive ? 'page' : undefined}
                           className={[
                             'c-main-nav__drawer-sub-link',
-                            isProductActive
-                              ? 'c-main-nav__drawer-sub-link--active'
-                              : '',
+                            isProductActive ? 'c-main-nav__drawer-sub-link--active' : '',
                           ]
                             .filter(Boolean)
                             .join(' ')}

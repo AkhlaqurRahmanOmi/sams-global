@@ -2,7 +2,7 @@
 
 | Gate | Notion tasks | Requirements | Blocked by | Depends on |
 | --- | --- | --- | --- | --- |
-| 4 — implementing (spec, plan and tasks approved 2026-12-10) | #13 Build Contact and Book a demo; #31 Build the submissions collection and public write endpoint (core only, see Scope) | FR-FM-1, FR-FM-2, FR-FM-3, FR-FM-4 (partial), FR-FM-5, FR-EV-5, FR-PB-8, FR-PB-12, FR-SE-1, FR-SE-7 (deferred), Q-11 (interim), Q-12, Q-17; constitution §2–4, §6, §7 | Q-12: no sender, so nothing is emailed; the team reads submissions in the admin. Contact hero photo missing (text-only hero until an editor uploads it) | 03-site-shell (Site settings), 04-hero, 05-homepage (`noBracketHint`, SitePages tabs), 07-audience-pages (its migration first: both change SitePages) |
+| 5 — verified (signed off 2026-12-11) | #13 Build Contact and Book a demo; #31 Build the submissions collection and public write endpoint (core only, see Scope) | FR-FM-1, FR-FM-2, FR-FM-3, FR-FM-4 (partial), FR-FM-5, FR-EV-5, FR-PB-8, FR-PB-12, FR-SE-1, FR-SE-7 (deferred), Q-11 (interim), Q-12, Q-17; constitution §2–4, §6, §7 | Q-12: no sender, so nothing is emailed; the team reads submissions in the admin. Contact hero photo missing (text-only hero until an editor uploads it) | 03-site-shell (Site settings), 04-hero, 05-homepage (`noBracketHint`, SitePages tabs), 07-audience-pages (its migration first: both change SitePages) |
 
 ## Goal
 `/contact/` and `/book-a-demo/` become one working page. A visitor picks what they want (demo, brochure, question, Agent Maturity Programme), fills a short form, and the request is **stored in the CMS** where the team can read it. Errors show next to the field. Every link already pointing at `/contact/?type=demo…` starts working.

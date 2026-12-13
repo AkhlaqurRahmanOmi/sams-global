@@ -19,12 +19,7 @@ export interface SiteFooterProps {
   productsByAudience: Record<ProductAudience, ShellProduct[]>
 }
 
-export function SiteFooter({
-  settings,
-  columns,
-  legal,
-  productsByAudience,
-}: SiteFooterProps) {
+export function SiteFooter({ settings, columns, legal, productsByAudience }: SiteFooterProps) {
   const renderedColumns: Array<{
     id: string
     heading: string
@@ -36,10 +31,10 @@ export function SiteFooter({
         ? [...productsByAudience[column.productAudience]]
             .sort((a, b) => a.footerOrder - b.footerOrder)
             .map((product) => ({
-            id: `product-${product.id}`,
-            label: product.name,
-            href: product.href,
-          }))
+              id: `product-${product.id}`,
+              label: product.name,
+              href: product.href,
+            }))
         : []
 
     return {
@@ -87,11 +82,7 @@ export function SiteFooter({
             >
               {settings.email}
             </TextLink>
-            <TextLink
-              className="c-site-footer__link"
-              href={settings.phoneHref}
-              variant="inverse"
-            >
+            <TextLink className="c-site-footer__link" href={settings.phoneHref} variant="inverse">
               {settings.phone}
             </TextLink>
           </p>

@@ -3,10 +3,15 @@ import { notFound } from 'next/navigation'
 
 import { JsonLd } from '@/components/atoms/JsonLd'
 import { ProductPage } from '@/components/templates/ProductPage'
+import { PreviewCards } from '@/components/organisms/PreviewCards'
 import { getPageHero, type HeroData } from '@/lib/hero'
 import { breadcrumbList } from '@/lib/jsonld'
 import { getProductPage, type ProductSummary } from '@/lib/product-page'
+import { getSlotSets } from '@/lib/statistics-data'
+import { productSlotKey } from '@/lib/statistics/slots'
 import { SITE_PAGE_KEYS, type SitePageKey } from '@/payload/fields/hero'
+import { pageMetadata, toSeoImage } from '@/lib/page-metadata'
+import { getPreviewCards } from '@/lib/preview-cards-data'
 
 export const dynamicParams = true
 
@@ -55,23 +60,14 @@ export async function generateMetadata({ params }: ProductRouteProps): Promise<M
   }
 
   const hero = await resolveHeroForProduct(data.product)
-  const title = `${data.product.name} — SAMS Global`
-  const description = hero.intro ?? data.product.task
-  const canonical = `/products/${data.product.slug}/`
 
-  return {
-    title,
-    description,
-    alternates: {
-      canonical,
-    },
-    openGraph: {
-      title,
-      description,
-      url: canonical,
-      type: 'website',
-    },
-  }
+  return pageMetadata({
+    path: `/products/${data.product.slug}/`,
+    title: data.product.name,
+    description: hero.intro ?? data.product.task,
+    image: toSeoImage(hero.desktopImage),
+    seo: data.seo,
+  })
 }
 
 export default async function ProductSlugPage({ params }: ProductRouteProps) {
@@ -82,7 +78,12 @@ export default async function ProductSlugPage({ params }: ProductRouteProps) {
     notFound()
   }
 
-  const hero = await resolveHeroForProduct(data.product)
+  const slotKey = productSlotKey(data.product.key)
+  const [hero, sets] = await Promise.all([
+    resolveHeroForProduct(data.product),
+    slotKey ? getSlotSets([slotKey]) : Promise.resolve(null),
+  ])
+  const numbers = slotKey && sets ? sets[slotKey] : undefined
   const audienceCrumb =
     data.product.audience === 'agencies'
       ? { name: 'For agencies', url: '/agencies/' }
@@ -97,7 +98,10 @@ export default async function ProductSlugPage({ params }: ProductRouteProps) {
   return (
     <>
       <JsonLd data={breadcrumbSchema} />
-      <ProductPage hero={hero} page={data.page} product={data.product} />
+      <ProductPage hero={hero} numbers={numbers} page={data.page} product={data.product} />
+      {isSitePageKey(data.product.key) ? (
+        <PreviewCards cards={await getPreviewCards(data.product.key)} />
+      ) : null}
     </>
   )
 }

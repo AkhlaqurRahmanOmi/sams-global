@@ -1,7 +1,7 @@
 import type { GlobalConfig } from 'payload'
 
-import { anyone } from '../access/anyone'
-import { authenticated } from '../access/authenticated'
+import { hasPermission, hiddenUnless } from '../access/guards'
+
 import { hrefField } from '../fields/href'
 import { revalidateSiteShellGlobalAfterChange } from '../hooks/revalidateSiteShell'
 
@@ -15,11 +15,12 @@ export const Navigation: GlobalConfig = {
   slug: 'navigation',
   label: 'Navigation',
   access: {
-    read: anyone,
-    update: authenticated,
+    read: () => true,
+    update: hasPermission('settings.manage'),
   },
   admin: {
-    group: 'Site',
+    hidden: hiddenUnless('settings.manage'),
+    group: 'Settings',
   },
   fields: [
     {
@@ -46,7 +47,8 @@ export const Navigation: GlobalConfig = {
           name: 'menuHeading',
           type: 'text',
           admin: {
-            condition: (_, siblingData) => siblingData?.productMenu && siblingData.productMenu !== 'none',
+            condition: (_, siblingData) =>
+              siblingData?.productMenu && siblingData.productMenu !== 'none',
           },
         },
       ],

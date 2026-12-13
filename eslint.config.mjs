@@ -36,6 +36,7 @@ const eslintConfig = [
         { type: 'organism', pattern: 'src/components/organisms/*' },
         { type: 'template', pattern: 'src/components/templates/*' },
         { type: 'lib', pattern: 'src/lib/**' },
+        { type: 'content', pattern: 'src/content/**' },
         { type: 'payload', pattern: 'src/payload/**' },
         { type: 'styles', pattern: 'src/styles/**' },
         { type: 'app', pattern: 'src/app/**' },
@@ -97,7 +98,11 @@ const eslintConfig = [
             },
             {
               from: { element: { type: 'lib' } },
-              allow: { to: { element: { types: ['lib', 'payload'] } } },
+              allow: { to: { element: { types: ['lib', 'payload', 'content'] } } },
+            },
+            {
+              from: { element: { type: 'content' } },
+              allow: { to: { element: { types: ['content'] } } },
             },
             {
               from: { element: { type: 'styles' } },

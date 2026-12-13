@@ -1,0 +1,30 @@
+/* Admin only: uses Payload admin tokens. */
+.export-csv {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--base) * 0.5);
+  align-items: flex-end;
+  margin-block-end: var(--base);
+}
+
+.export-csv__field {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--base) * 0.25);
+}
+
+.export-csv__label {
+  color: var(--theme-elevation-500);
+}
+
+.export-csv__select {
+  padding: calc(var(--base) * 0.25) calc(var(--base) * 0.5);
+  border: thin solid var(--theme-elevation-150);
+  border-radius: var(--style-radius-s);
+  background: var(--theme-input-bg);
+  color: var(--theme-text);
+}
+
+.export-csv__button {
+  margin: 0;
+}

@@ -1,5 +1,7 @@
 import { Button } from '@/components/atoms/Button'
+import { StatTiles } from '@/components/organisms/StatTiles'
 import type { ProductExample, ProductPageContent } from '@/lib/product-page'
+import type { StatSetView } from '@/lib/statistics/set'
 
 import './ProductHow.css'
 
@@ -9,6 +11,8 @@ export interface ProductHowProps {
   demoHref: string
   demoLabel: string
   headingId?: string
+  /** "{product} in numbers" (13-statistics, slot `product<Name>`); omitted when empty. */
+  numbers?: StatSetView
 }
 
 export function ProductHow({
@@ -17,26 +21,23 @@ export function ProductHow({
   demoHref,
   demoLabel,
   headingId = 'how-title',
+  numbers,
 }: ProductHowProps) {
   const isFlow = how.style === 'flow'
   const hasFlow = isFlow && how.flow.length > 0
   const hasSteps = !isFlow && how.steps.length > 0
 
-  if (!hasFlow && !hasSteps && !example) {
+  const hasNumbers = Boolean(numbers && numbers.count > 0)
+
+  if (!hasFlow && !hasSteps && !example && !hasNumbers) {
     return null
   }
 
-  const bodyClass = [
-    'c-product-how__body',
-    hasSteps && example ? 'c-product-how__body--split' : '',
-  ]
+  const bodyClass = ['c-product-how__body', hasSteps && example ? 'c-product-how__body--split' : '']
     .filter(Boolean)
     .join(' ')
 
-  const exampleClass = [
-    'c-product-how__example',
-    isFlow ? 'c-product-how__example--half' : '',
-  ]
+  const exampleClass = ['c-product-how__example', isFlow ? 'c-product-how__example--half' : '']
     .filter(Boolean)
     .join(' ')
 
@@ -129,6 +130,10 @@ export function ProductHow({
                 </div>
               ) : null}
             </div>
+          ) : null}
+
+          {numbers && hasNumbers ? (
+            <StatTiles headingId="product-numbers-title" set={numbers} variant="panel" />
           ) : null}
         </div>
       </div>

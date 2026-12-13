@@ -4,15 +4,23 @@ import type { ReactNode } from 'react'
 import { SiteFooter } from '@/components/organisms/SiteFooter'
 import { SiteHeader } from '@/components/organisms/SiteHeader'
 import { getServerSideURL } from '@/lib/getURL'
+import { DEFAULT_DESCRIPTION, isIndexable, SITE_NAME } from '@/lib/seo'
 import { getSiteShell } from '@/lib/site-shell'
 import { poppins } from '@/styles/fonts'
 import '@/styles/index.css'
 
 export const dynamic = 'force-dynamic'
 
-export const metadata: Metadata = {
-  metadataBase: new URL(getServerSideURL()),
-  title: 'SAMS Global',
+export function generateMetadata(): Metadata {
+  return {
+    metadataBase: new URL(getServerSideURL()),
+    title: { default: SITE_NAME, template: `%s — ${SITE_NAME}` },
+    description: DEFAULT_DESCRIPTION,
+    openGraph: { siteName: SITE_NAME, locale: 'en_GB', type: 'website' },
+    twitter: { card: 'summary_large_image' },
+    // Spec 14: nothing is indexed unless the production deploy sets SITE_INDEXABLE=true.
+    ...(isIndexable() ? {} : { robots: { index: false, follow: false } }),
+  }
 }
 
 export default async function SiteLayout({ children }: { children: ReactNode }) {

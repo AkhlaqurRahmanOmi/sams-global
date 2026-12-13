@@ -22,11 +22,7 @@ export function TextLink({
   className,
   ariaCurrent,
 }: TextLinkProps) {
-  const classes = [
-    'c-text-link',
-    variant !== 'default' ? `c-text-link--${variant}` : '',
-    className,
-  ]
+  const classes = ['c-text-link', variant !== 'default' ? `c-text-link--${variant}` : '', className]
     .filter(Boolean)
     .join(' ')
 

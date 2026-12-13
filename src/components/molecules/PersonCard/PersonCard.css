@@ -1,0 +1,63 @@
+.c-person-card {
+  background-color: var(--surface-raised);
+  border: var(--border-hairline);
+  border-radius: var(--radius-lg);
+  padding: var(--space-5);
+  display: flex;
+  align-items: center;
+  gap: var(--space-3-5);
+  height: 100%;
+  text-decoration: none;
+  color: inherit;
+  transition:
+    border-color var(--duration-fast) var(--ease-standard),
+    box-shadow var(--duration-fast) var(--ease-standard);
+}
+
+.c-person-card:hover {
+  color: inherit;
+  border-color: var(--brand);
+  box-shadow: var(--shadow-card);
+}
+
+.c-person-card:focus-visible {
+  outline: var(--border-width-thick) solid var(--accent-orange);
+  outline-offset: var(--space-1);
+}
+
+.c-person-card__initials {
+  flex: 0 0 var(--about-team-avatar-size);
+  height: var(--about-team-avatar-size);
+  border-radius: var(--radius-round);
+  background-color: var(--brand);
+  color: var(--text-on-inverse);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: var(--fw-semibold);
+  font-size: var(--fs-body);
+}
+
+.c-person-card__meta {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.c-person-card__name {
+  font-weight: var(--fw-semibold);
+  color: var(--text-primary);
+}
+
+.c-person-card__role {
+  font-size: var(--fs-caption);
+  color: var(--text-muted);
+}
+
+.c-person-card__link {
+  font-size: var(--fs-small);
+  font-weight: var(--fw-semibold);
+  color: var(--brand-strong);
+  margin-top: var(--space-1);
+}

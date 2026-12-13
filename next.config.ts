@@ -45,6 +45,10 @@ const nextConfig: NextConfig = {
     return webpackConfig
   },
   reactStrictMode: true,
+  // Spec 14: two root layouts ((site), (payload)), so unmatched URLs need app/global-not-found.tsx.
+  experimental: {
+    globalNotFound: true,
+  },
   // FR-SE-4: legal routes keep trailing slashes. Decided 2026-12-10: slash on every URL (03-site-shell).
   trailingSlash: true,
   redirects,

@@ -1,9 +1,11 @@
 import type { CollectionConfig } from 'payload'
 
-import { authenticated } from '../access/authenticated'
-import { authenticatedOrPublished } from '../access/authenticatedOrPublished'
+import { areaAccess, hiddenUnless, publishGuardHook } from '../access/guards'
+import { auditContentAfterChange, auditContentAfterDelete } from '../hooks/audit'
+
 import { hexColourField } from '../fields/hexColour'
 import { productPageFields } from '../fields/productPage'
+import { seoTab } from '../fields/seo'
 import {
   revalidateProductPageAfterChange,
   revalidateProductPageAfterDelete,
@@ -15,15 +17,11 @@ import {
 
 export const Products: CollectionConfig = {
   slug: 'products',
-  access: {
-    create: authenticated,
-    delete: authenticated,
-    read: authenticatedOrPublished,
-    update: authenticated,
-  },
+  access: areaAccess('pages'),
   admin: {
+    hidden: hiddenUnless('pages.edit'),
     defaultColumns: ['name', 'audience', 'navOrder', '_status'],
-    group: 'Site',
+    group: 'Pages',
     useAsTitle: 'name',
   },
   defaultSort: 'navOrder',
@@ -103,12 +101,22 @@ export const Products: CollectionConfig = {
           label: 'Page',
           fields: productPageFields,
         },
+        seoTab,
       ],
     },
   ],
   hooks: {
-    afterChange: [revalidateSiteShellAfterChange, revalidateProductPageAfterChange],
-    afterDelete: [revalidateSiteShellAfterDelete, revalidateProductPageAfterDelete],
+    beforeChange: [publishGuardHook(() => 'pages')],
+    afterChange: [
+      revalidateSiteShellAfterChange,
+      revalidateProductPageAfterChange,
+      auditContentAfterChange,
+    ],
+    afterDelete: [
+      revalidateSiteShellAfterDelete,
+      revalidateProductPageAfterDelete,
+      auditContentAfterDelete,
+    ],
   },
   versions: {
     drafts: true,

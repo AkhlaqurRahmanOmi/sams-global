@@ -1,0 +1,91 @@
+.c-stat-tiles {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3-5);
+  min-width: 0;
+}
+
+.c-stat-tiles__heading {
+  margin: var(--space-0);
+  font-size: var(--fs-caption);
+  font-weight: var(--fw-semibold);
+  color: var(--brand-strong);
+}
+
+.c-stat-tiles__list {
+  display: grid;
+  gap: var(--space-4);
+  margin: var(--space-0);
+  padding: var(--space-0);
+  list-style: none;
+}
+
+.c-stat-tiles__tile {
+  min-width: 0;
+}
+
+.c-stat-tiles__note {
+  margin: var(--space-0);
+  font-size: var(--fs-caption);
+  color: var(--text-muted);
+}
+
+/* Homepage CRM card */
+.c-stat-tiles--card .c-stat-tiles__tile {
+  padding: var(--space-3-5) var(--space-4);
+  border-radius: var(--radius-md);
+  background-color: var(--pale-blue-grey);
+}
+
+/* Product page panel */
+.c-stat-tiles--panel {
+  padding: var(--space-5);
+  border: var(--border-hairline);
+  border-radius: var(--radius-lg);
+  background-color: var(--surface-raised);
+}
+
+.c-stat-tiles--panel .c-stat-tiles__heading {
+  letter-spacing: var(--ls-eyebrow);
+  text-transform: uppercase;
+}
+
+.c-stat-tiles--panel .c-stat-tiles__tile {
+  padding-top: var(--space-2-5);
+  border-top: var(--border-width-accent) solid var(--brand);
+}
+
+/* For institutions */
+.c-stat-tiles--list {
+  padding-top: var(--space-5);
+  border-top: var(--border-hairline);
+}
+
+.c-stat-tiles--list .c-stat-tiles__list {
+  gap: var(--space-6) var(--space-10);
+}
+
+/* About: deep tiles */
+.c-stat-tiles--inverse .c-stat-tiles__tile {
+  padding: var(--space-6);
+  border-radius: var(--radius-xl);
+  background-color: var(--surface-inverse);
+}
+
+@media (--bp-md) {
+  .c-stat-tiles__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .c-stat-tiles--one .c-stat-tiles__list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (--bp-lg) {
+  .c-stat-tiles--card .c-stat-tiles__list,
+  .c-stat-tiles--list .c-stat-tiles__list,
+  .c-stat-tiles--inverse .c-stat-tiles__list {
+    grid-template-columns: repeat(var(--stat-cols), minmax(0, 1fr));
+  }
+}

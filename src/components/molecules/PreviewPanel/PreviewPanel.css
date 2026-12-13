@@ -1,0 +1,265 @@
+/* Product preview panel (spec 15, HeroPreview.dc.html). Mobile-first; min height so rotating never shifts the page. */
+.c-preview-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-block-size: var(--preview-h-sm);
+  padding: var(--space-5);
+  overflow: hidden;
+  border-radius: var(--radius-xl);
+  background-color: var(--surface-raised);
+  color: var(--text-primary);
+  box-shadow: var(--shadow-raised);
+}
+
+.c-preview-panel__head,
+.c-preview-panel__foot,
+.c-preview-panel__trip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.c-preview-panel__logo {
+  inline-size: auto;
+  block-size: var(--preview-logo-h);
+}
+
+.c-preview-panel__name {
+  font-size: var(--fs-preview-title);
+  font-weight: var(--fw-bold);
+}
+
+.c-preview-panel__intro {
+  min-inline-size: 0;
+}
+
+.c-preview-panel__title {
+  margin: var(--space-0);
+  font-size: var(--fs-preview-title);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-snug);
+}
+
+.c-preview-panel__text {
+  margin: var(--space-0);
+  color: var(--text-muted);
+  font-size: var(--fs-small);
+  line-height: var(--lh-body);
+}
+
+.c-preview-panel__figures {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2);
+  margin: var(--space-0);
+}
+
+.c-preview-panel__figure {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  min-inline-size: 0;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  background-color: var(--surface-muted);
+}
+
+.c-preview-panel__figure-value {
+  margin: var(--space-0);
+  color: var(--brand);
+  font-size: var(--fs-preview-figure);
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-tight);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.c-preview-panel__figure-label {
+  color: var(--text-muted);
+  font-size: var(--fs-micro);
+  line-height: var(--lh-snug);
+}
+
+.c-preview-panel__bar {
+  appearance: none;
+  inline-size: 100%;
+  block-size: var(--preview-bar-h);
+  border: 0;
+  border-radius: var(--radius-pill);
+  background-color: var(--pending-bg);
+  overflow: hidden;
+}
+
+.c-preview-panel__bar::-webkit-progress-bar {
+  background-color: var(--pending-bg);
+}
+
+.c-preview-panel__bar::-webkit-progress-value {
+  background-color: var(--brand);
+  transition: inline-size var(--preview-fade) var(--ease-standard);
+}
+
+.c-preview-panel__bar::-moz-progress-bar {
+  background-color: var(--brand);
+}
+
+.c-preview-panel__trip {
+  padding: var(--space-3) var(--space-3-5);
+  border: var(--border-hairline);
+  border-radius: var(--radius-lg);
+}
+
+.c-preview-panel__trip-copy {
+  min-inline-size: 0;
+}
+
+.c-preview-panel__trip-name {
+  margin: var(--space-0);
+  overflow: hidden;
+  font-size: var(--fs-caption);
+  font-weight: var(--fw-semibold);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.c-preview-panel__trip-dates {
+  margin: var(--space-0);
+  color: var(--text-muted);
+  font-size: var(--fs-micro);
+}
+
+.c-preview-panel__rows {
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: column;
+  gap: var(--space-1-5);
+  margin: var(--space-0);
+  padding: var(--space-0);
+  list-style: none;
+}
+
+/* Phones: two lines per row — the main cell above the others, pills on the right. */
+.c-preview-panel__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  background-color: var(--warm-white);
+  font-size: var(--fs-small);
+  transition: opacity var(--preview-fade) var(--ease-standard);
+}
+
+.c-preview-panel__row--dim {
+  opacity: var(--preview-dim-opacity);
+}
+
+.c-preview-panel__cells {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-0) var(--space-2);
+  min-inline-size: 0;
+}
+
+.c-preview-panel__cell {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-variant-numeric: tabular-nums;
+}
+
+.c-preview-panel__cell:first-child {
+  flex-basis: 100%;
+}
+
+.c-preview-panel__cell--bold {
+  font-weight: var(--fw-semibold);
+}
+
+.c-preview-panel__cell--muted {
+  color: var(--text-muted);
+}
+
+.c-preview-panel__pills {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--space-1);
+}
+
+.c-preview-panel__footnote {
+  margin: var(--space-0);
+  color: var(--text-muted);
+  font-size: var(--fs-small);
+}
+
+.c-preview-panel__link {
+  color: var(--text-link);
+  font-size: var(--fs-caption);
+  font-weight: var(--fw-semibold);
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.c-preview-panel__link:hover {
+  color: var(--text-link-hover);
+  text-decoration: underline;
+}
+
+.c-preview-panel__controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-block-start: calc(var(--space-1) * -1);
+  padding-block-start: var(--space-2);
+  border-block-start: var(--border-hairline);
+}
+
+/* Wider: one line per row, columns per product as drawn. */
+@media (--bp-md) {
+  .c-preview-panel {
+    min-block-size: var(--preview-h-lg);
+    padding: var(--space-5) var(--space-6);
+  }
+
+  .c-preview-panel__figures--3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .c-preview-panel__figures--4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .c-preview-panel__row {
+    grid-template-columns: var(--preview-cols-pay);
+  }
+
+  .c-preview-panel--crm .c-preview-panel__row {
+    grid-template-columns: var(--preview-cols-crm);
+  }
+
+  .c-preview-panel--planner .c-preview-panel__row {
+    grid-template-columns: var(--preview-cols-planner);
+  }
+
+  .c-preview-panel--manage .c-preview-panel__row {
+    grid-template-columns: var(--preview-cols-manage);
+  }
+
+  .c-preview-panel__cells,
+  .c-preview-panel__pills {
+    display: contents;
+  }
+
+  .c-preview-panel__cell--end {
+    text-align: end;
+  }
+
+  .c-preview-panel__pills .c-status-pill {
+    justify-self: start;
+  }
+}

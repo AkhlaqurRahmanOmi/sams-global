@@ -9,15 +9,9 @@ export interface ColourDotProps {
 }
 
 export function ColourDot({ colour, size = 'md', className }: ColourDotProps) {
-  const classes = ['c-dot', size === 'sm' ? 'c-dot--sm' : '', className]
-    .filter(Boolean)
-    .join(' ')
+  const classes = ['c-dot', size === 'sm' ? 'c-dot--sm' : '', className].filter(Boolean).join(' ')
 
   return (
-    <span
-      aria-hidden="true"
-      className={classes}
-      style={{ '--dot': colour } as CSSProperties}
-    />
+    <span aria-hidden="true" className={classes} style={{ '--dot': colour } as CSSProperties} />
   )
 }

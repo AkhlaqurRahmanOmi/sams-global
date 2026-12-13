@@ -1,6 +1,1 @@
-export {
-  DoorCard,
-  DoorCardGrid,
-  type DoorCardGridProps,
-  type DoorCardProps,
-} from './DoorCard'
+export { DoorCard, DoorCardGrid, type DoorCardGridProps, type DoorCardProps } from './DoorCard'

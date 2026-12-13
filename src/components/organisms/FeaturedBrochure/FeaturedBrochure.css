@@ -1,0 +1,81 @@
+.c-featured-brochure {
+  background-color: var(--section-white-bg);
+  color: var(--section-white-fg);
+  padding-block: var(--section-pad-y-sm);
+}
+
+.c-featured-brochure__card {
+  background-color: var(--surface-raised);
+  border: var(--border-hairline);
+  border-radius: var(--radius-2xl);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.c-featured-brochure__media {
+  background-color: var(--surface-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-8);
+}
+
+.c-featured-brochure__body {
+  padding: var(--space-6);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--space-3-5);
+}
+
+.c-featured-brochure__title {
+  margin: var(--space-0);
+  font-size: var(--fs-section);
+  line-height: var(--lh-tight);
+  font-weight: var(--fw-bold);
+}
+
+.c-featured-brochure__desc {
+  margin: var(--space-0);
+  color: var(--text-muted);
+  font-size: var(--fs-lead);
+}
+
+.c-featured-brochure__meta {
+  margin: var(--space-0);
+  font-size: var(--fs-caption);
+  color: var(--text-muted);
+}
+
+.c-featured-brochure__action {
+  margin-top: var(--space-1-5);
+}
+
+.c-featured-brochure__btn {
+  width: 100%;
+}
+
+@media (--bp-md) {
+  .c-featured-brochure {
+    padding-block: var(--section-pad-y-md);
+  }
+
+  .c-featured-brochure__card {
+    flex-flow: row wrap;
+  }
+
+  .c-featured-brochure__media {
+    flex: 1 1 var(--brochure-feat-media-min-w);
+    padding: var(--space-9);
+  }
+
+  .c-featured-brochure__body {
+    flex: 1.4 1 var(--brochure-feat-body-min-w);
+    padding: var(--space-10);
+  }
+
+  .c-featured-brochure__btn {
+    width: auto;
+  }
+}

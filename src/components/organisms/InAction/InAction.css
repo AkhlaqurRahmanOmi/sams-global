@@ -64,7 +64,7 @@
   color: var(--text-primary);
 }
 
-.c-in-action__tab[aria-current='true'] {
+.c-in-action__tab[aria-selected='true'] {
   background-color: var(--accent-main, var(--brand-strong));
   border-color: var(--accent-main, var(--brand-strong));
   color: var(--accent-on, var(--text-on-inverse));
@@ -101,12 +101,34 @@
 
 .c-in-action__visual {
   grid-area: visual;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3-5);
   min-width: 0;
 }
 
+/* Pause / Replay inside the panel footer (client only). */
+.c-in-action__control {
+  min-block-size: var(--control-h-sm);
+  padding: var(--space-2) var(--space-0-5);
+  border: 0;
+  background-color: transparent;
+  color: var(--text-link);
+  font: inherit;
+  font-size: var(--fs-small);
+  font-weight: var(--fw-semibold);
+  text-decoration: underline;
+  text-underline-offset: var(--underline-offset);
+  cursor: pointer;
+}
+
+.c-in-action__control:hover {
+  color: var(--text-link-hover);
+}
+
 .c-in-action__illus {
-  margin-top: var(--space-0);
-  max-width: 100%;
+  margin-top: var(--space-2-5);
+  max-width: var(--illus-max-w);
 }
 
 .c-in-action__example {
@@ -148,9 +170,6 @@
     gap: var(--space-7) var(--space-14);
   }
 
-  .c-in-action__visual {
-    align-self: center;
-  }
 
   /* The text column is narrower than four tabs: wrap instead of hiding one behind a scroll. */
   .c-in-action__tabs {

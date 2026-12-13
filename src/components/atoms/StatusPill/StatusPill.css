@@ -1,0 +1,66 @@
+.c-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  align-self: flex-start;
+  font-size: var(--fs-small);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-tight);
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-pill);
+}
+
+.c-status-pill--info {
+  background-color: var(--info-bg);
+  color: var(--info-fg);
+}
+
+.c-status-pill--upcoming {
+  background-color: var(--accent-orange);
+  color: var(--deep-ink);
+}
+
+.c-status-pill--past,
+.c-status-pill--archived {
+  background-color: var(--pill-on-dark-bg);
+  color: var(--text-on-inverse);
+}
+
+.c-status-pill--featured {
+  background-color: var(--status-upcoming-bg);
+  color: var(--status-upcoming-fg);
+  font-weight: var(--fw-bold);
+  letter-spacing: var(--ls-eyebrow);
+  text-transform: uppercase;
+}
+
+.c-status-pill--recording {
+  background-color: var(--ok-bg);
+  color: var(--ok-fg);
+}
+
+/* Product preview statuses (spec 15, prototype S.statusTone). */
+.c-status-pill--ok {
+  background-color: var(--ok-bg);
+  color: var(--ok-fg);
+}
+
+.c-status-pill--review {
+  background-color: var(--review-bg);
+  color: var(--review-fg);
+}
+
+.c-status-pill--alert {
+  background-color: var(--alert-bg);
+  color: var(--alert-fg);
+}
+
+.c-status-pill--neutral {
+  background-color: var(--pending-bg);
+  color: var(--pending-fg);
+}
+
+.c-status-pill--start {
+  background-color: var(--accent-orange);
+  color: var(--deep-ink);
+}

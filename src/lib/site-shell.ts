@@ -4,6 +4,7 @@ import { SITE_SHELL_CACHE_TAG } from '@/payload/hooks/revalidateSiteShell'
 import type { Media, Navigation, Product, SiteSetting } from '@/payload-types'
 
 import { getPayloadClient } from './payload'
+import { mediaToSeoImage, type SeoDefaults } from './seo'
 
 export type ProductAudience = 'institutions' | 'agencies'
 
@@ -82,6 +83,8 @@ export interface ShellSiteSettings {
     href: string
   }>
   demoHref: string
+  /** Search and sharing defaults (spec 14). */
+  seoDefaults?: SeoDefaults
 }
 
 export interface SiteShellData {
@@ -155,6 +158,10 @@ function serializeSettings(doc: SiteSetting): ShellSiteSettings {
       href: item.href,
     })),
     demoHref: doc.demoHref ?? '/book-a-demo',
+    seoDefaults: {
+      description: doc.defaultDescription?.trim() || null,
+      image: mediaToSeoImage(doc.defaultShareImage, doc.companyName || 'SAMS Global'),
+    },
   }
 }
 
@@ -236,6 +243,6 @@ async function fetchSiteShell(): Promise<SiteShellData> {
 }
 
 // Bump the version when SiteShellData changes shape, so a cached entry from older code is never read.
-export const getSiteShell = unstable_cache(fetchSiteShell, ['site-shell', 'v2'], {
+export const getSiteShell = unstable_cache(fetchSiteShell, ['site-shell', 'v3'], {
   tags: [SITE_SHELL_CACHE_TAG],
 })

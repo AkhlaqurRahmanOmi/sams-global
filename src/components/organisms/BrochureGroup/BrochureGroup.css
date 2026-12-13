@@ -1,0 +1,71 @@
+.c-brochure-group {
+  padding-block: var(--section-pad-y-sm);
+}
+
+.c-brochure-group--pale {
+  background-color: var(--section-pale-bg);
+  color: var(--section-pale-fg);
+}
+
+.c-brochure-group--white {
+  background-color: var(--section-white-bg);
+  color: var(--section-white-fg);
+}
+
+.c-brochure-group__inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.c-brochure-group__header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1-5);
+}
+
+.c-brochure-group__heading {
+  margin: var(--space-0);
+  font-size: var(--fs-section);
+  line-height: var(--lh-tight);
+  font-weight: var(--fw-bold);
+}
+
+.c-brochure-group__intro {
+  margin: var(--space-0);
+  color: var(--text-muted);
+  max-width: var(--legal-body-max-w);
+}
+
+.c-brochure-group__grid {
+  list-style: none;
+  margin: var(--space-0);
+  padding: var(--space-0);
+  display: grid;
+  gap: var(--space-6);
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.c-brochure-group__missing {
+  margin: var(--space-0);
+  background-color: var(--surface-raised);
+  border: var(--border-width-thin) dashed var(--line);
+  border-radius: var(--radius-panel);
+  padding: var(--space-4) var(--space-5-5);
+  color: var(--text-muted);
+}
+
+.c-brochure-group__missing-link {
+  font-weight: var(--fw-semibold);
+  color: var(--brand-strong);
+}
+
+@media (--bp-lg) {
+  .c-brochure-group {
+    padding-block: var(--section-pad-y-md);
+  }
+
+  .c-brochure-group__grid {
+    grid-template-columns: repeat(auto-fill, minmax(var(--brochure-card-min-w), 1fr));
+  }
+}

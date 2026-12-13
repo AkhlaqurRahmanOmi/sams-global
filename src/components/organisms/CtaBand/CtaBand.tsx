@@ -15,7 +15,11 @@ export interface CtaBandProps {
     label: string
     href: string
   }
-  variant?: 'brand' | 'light'
+  secondaryButton?: {
+    label: string
+    href: string
+  } | null
+  variant?: 'brand' | 'light' | 'teal'
   contact?: CtaBandContact | null
   id?: string
   headingId?: string
@@ -26,6 +30,7 @@ export function CtaBand({
   heading,
   text,
   button,
+  secondaryButton,
   variant = 'brand',
   contact,
   id,
@@ -35,6 +40,7 @@ export function CtaBand({
   const classes = [
     'c-cta-band',
     variant === 'light' ? 'c-cta-band--light' : '',
+    variant === 'teal' ? 'c-cta-band--teal' : '',
     className,
   ]
     .filter(Boolean)
@@ -71,6 +77,20 @@ export function CtaBand({
                   </a>
                 ) : null}
               </p>
+            </div>
+          ) : secondaryButton ? (
+            <div className="c-cta-band__buttons">
+              <Button className="c-cta-band__btn" href={button.href} size="lg" variant="accent">
+                {button.label}
+              </Button>
+              <Button
+                className="c-cta-band__btn"
+                href={secondaryButton.href}
+                size="lg"
+                variant={variant === 'light' ? 'outline' : 'outline-inverse'}
+              >
+                {secondaryButton.label}
+              </Button>
             </div>
           ) : (
             <Button className="c-cta-band__btn" href={button.href} size="lg" variant="accent">

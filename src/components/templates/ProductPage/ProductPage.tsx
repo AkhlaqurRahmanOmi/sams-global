@@ -8,6 +8,7 @@ import { ProductHow } from '@/components/organisms/ProductHow'
 import { ProductStart } from '@/components/organisms/ProductStart'
 import type { HeroData } from '@/lib/hero'
 import type { ProductPageContent, ProductSummary } from '@/lib/product-page'
+import type { StatSetView } from '@/lib/statistics/set'
 
 import './ProductPage.css'
 
@@ -15,6 +16,7 @@ export interface ProductPageProps {
   product: ProductSummary
   hero: HeroData
   page: ProductPageContent
+  numbers?: StatSetView
 }
 
 function formatDemoLabel(productName: string): string {
@@ -22,7 +24,7 @@ function formatDemoLabel(productName: string): string {
   return shortName ? `Book a ${shortName} demo` : 'Book a demo'
 }
 
-export function ProductPage({ product, hero, page }: ProductPageProps) {
+export function ProductPage({ product, hero, page, numbers }: ProductPageProps) {
   const accentVars = {
     '--accent-main': product.accent.main,
     '--accent-text': product.accent.text,
@@ -54,6 +56,7 @@ export function ProductPage({ product, hero, page }: ProductPageProps) {
         demoLabel={demoLabel}
         example={page.example}
         how={page.how}
+        numbers={numbers}
       />
       <ProductDetail detail={page.detail} />
       <ProductStart start={page.start} />

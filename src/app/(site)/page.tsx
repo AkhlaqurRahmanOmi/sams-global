@@ -6,13 +6,18 @@ import { Hero } from '@/components/organisms/Hero'
 import { HomeExpander } from '@/components/organisms/HomeExpander'
 import { InAction } from '@/components/organisms/InAction'
 import { ProductsOverview } from '@/components/organisms/ProductsOverview'
+import { StatGroup } from '@/components/organisms/StatGroup'
+import { TrustedBy } from '@/components/organisms/TrustedBy'
+import { PreviewCards } from '@/components/organisms/PreviewCards'
 import { getPageHero } from '@/lib/hero'
 import { getHomeContent } from '@/lib/home'
-import { organization } from '@/lib/jsonld'
+import { organization, website } from '@/lib/jsonld'
+import { pageMetadata, toSeoImage } from '@/lib/page-metadata'
+import { getPreviewCards } from '@/lib/preview-cards-data'
+import { getProductPreviews } from '@/lib/previews-data'
+import { SITE_NAME } from '@/lib/seo'
 import { getSiteShell } from '@/lib/site-shell'
-
-const DEFAULT_DESCRIPTION =
-  'Practical tools that help universities and recruitment agencies work together with clarity, control and compliance.'
+import { getLogoStrip, getSlotSets } from '@/lib/statistics-data'
 
 interface HomePageProps {
   searchParams: Promise<{ preview?: string | string[] }>
@@ -20,50 +25,42 @@ interface HomePageProps {
 
 export async function generateMetadata(): Promise<Metadata> {
   const hero = await getPageHero('home')
-  const title = hero?.headline ? `${hero.headline} — SAMS Global` : 'SAMS Global'
-  const description = hero?.intro ?? DEFAULT_DESCRIPTION
 
-  return {
-    title,
-    description,
-    alternates: {
-      canonical: '/',
-    },
-    openGraph: {
-      title,
-      description,
-      url: '/',
-      type: 'website',
-    },
-  }
+  return pageMetadata({
+    path: '/',
+    title: hero?.headline ?? 'SAMS Global',
+    description: hero?.intro,
+    image: toSeoImage(hero?.desktopImage),
+    seo: hero?.seo,
+  })
 }
 
 export default async function HomePage({ searchParams }: HomePageProps) {
-  const [{ preview }, hero, home, shell] = await Promise.all([
+  const [{ preview }, hero, home, shell, stats, logos, previews, cards] = await Promise.all([
     searchParams,
     getPageHero('home'),
     getHomeContent(),
     getSiteShell(),
+    getSlotSets(['homePay', 'homeManage', 'homePlanner', 'homeCrm'] as const),
+    getLogoStrip(),
+    getProductPreviews(),
+    getPreviewCards('home'),
   ])
 
   const organizationSchema = organization(shell.settings)
+  const websiteSchema = website(SITE_NAME)
   const previewParam = Array.isArray(preview) ? preview[0] : preview
   const allProducts = [
     ...shell.productsByAudience.institutions,
     ...shell.productsByAudience.agencies,
   ]
-  const fallbackPreviewKey = allProducts.some((p) => p.key === 'pay')
-    ? 'pay'
-    : (allProducts[0]?.key ?? 'pay')
-  const selectedPreviewKey =
-    previewParam && allProducts.some((p) => p.key === previewParam)
-      ? previewParam
-      : fallbackPreviewKey
+  const selectedPreviewKey = previewParam ?? null
 
   if (!hero) {
     return (
       <>
         <JsonLd data={organizationSchema} />
+        <JsonLd data={websiteSchema} />
         <section className="u-container">
           <h1>SAMS Global</h1>
           <p>Foundation in progress.</p>
@@ -75,16 +72,12 @@ export default async function HomePage({ searchParams }: HomePageProps) {
   return (
     <>
       <JsonLd data={organizationSchema} />
+      <JsonLd data={websiteSchema} />
       <Hero hero={hero} titleId="home-hero-title">
         {home && home.doors.length > 0 ? (
           <DoorCardGrid>
             {home.doors.map((door) => (
-              <DoorCard
-                href={door.href}
-                key={door.id}
-                label={door.label}
-                text={door.text}
-              />
+              <DoorCard href={door.href} key={door.id} label={door.label} text={door.text} />
             ))}
           </DoorCardGrid>
         ) : null}
@@ -93,12 +86,17 @@ export default async function HomePage({ searchParams }: HomePageProps) {
         <>
           <InAction
             heading={home.inAction.heading}
+            previews={previews}
             products={allProducts}
             selectedKey={selectedPreviewKey}
           />
+          <TrustedBy heading="Trusted by institutions" logos={logos}>
+            <StatGroup sets={[stats.homePay, stats.homeManage, stats.homePlanner]} />
+          </TrustedBy>
           <ProductsOverview
             agencyProducts={shell.productsByAudience.agencies}
             copy={home.products}
+            crmStats={stats.homeCrm}
             institutionProducts={shell.productsByAudience.institutions}
             programmeCard={home.programmeCard}
           />
@@ -110,6 +108,7 @@ export default async function HomePage({ searchParams }: HomePageProps) {
           />
         </>
       ) : null}
+      <PreviewCards cards={cards} />
     </>
   )
 }

@@ -1,0 +1,33 @@
+.c-date-tile {
+  flex: 0 0 auto;
+  width: var(--date-tile-w);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  text-align: center;
+  line-height: var(--lh-display);
+  font-weight: var(--fw-bold);
+}
+
+.c-date-tile__day {
+  display: block;
+  font-size: var(--fs-subtitle);
+  padding: var(--date-tile-day-pad);
+  background-color: var(--surface-muted);
+  color: var(--brand-strong);
+  white-space: nowrap;
+}
+
+.c-date-tile--upcoming .c-date-tile__day {
+  background-color: var(--status-upcoming-bg);
+  color: var(--status-upcoming-fg);
+}
+
+.c-date-tile__mon {
+  display: block;
+  font-style: normal;
+  font-size: var(--fs-micro);
+  letter-spacing: var(--ls-eyebrow);
+  padding: var(--date-tile-mon-pad);
+  background-color: var(--accent-orange);
+  color: var(--deep-ink);
+}

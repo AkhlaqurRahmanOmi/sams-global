@@ -1,23 +1,24 @@
 import type { CollectionConfig } from 'payload'
 
-import { authenticated } from '../access/authenticated'
-import { authenticatedOrPublished } from '../access/authenticatedOrPublished'
+import { hiddenUnless, publishGuardHook, siteKeyArea, sitePagesAccess } from '../access/guards'
+import { auditContentAfterChange, auditContentAfterDelete } from '../hooks/audit'
+
+import { aboutContentTab } from '../fields/aboutContent'
 import { agenciesContentTab } from '../fields/agenciesContent'
+import { brochuresContentTab } from '../fields/brochuresContent'
 import { contactContentTab } from '../fields/contactContent'
+import { eventsContentTab } from '../fields/eventsContent'
 import { heroField, SITE_PAGE_KEY_OPTIONS } from '../fields/hero'
 import { homeContentTab } from '../fields/homeContent'
 import { institutionsContentTab } from '../fields/institutionsContent'
-import { revalidatePageAfterChange } from '../hooks/revalidatePage'
+import { seoTab } from '../fields/seo'
+import { revalidatePageAfterChange, revalidatePageAfterDelete } from '../hooks/revalidatePage'
 
 export const SitePages: CollectionConfig = {
   slug: 'site-pages',
-  access: {
-    create: authenticated,
-    delete: () => false,
-    read: authenticatedOrPublished,
-    update: authenticated,
-  },
+  access: sitePagesAccess,
   admin: {
+    hidden: hiddenUnless('homepage.edit', 'pages.edit'),
     defaultColumns: ['name', 'key', 'route', '_status'],
     group: 'Pages',
     useAsTitle: 'name',
@@ -63,11 +64,17 @@ export const SitePages: CollectionConfig = {
         institutionsContentTab,
         agenciesContentTab,
         contactContentTab,
+        aboutContentTab,
+        eventsContentTab,
+        brochuresContentTab,
+        seoTab,
       ],
     },
   ],
   hooks: {
-    afterChange: [revalidatePageAfterChange],
+    beforeChange: [publishGuardHook(siteKeyArea)],
+    afterChange: [revalidatePageAfterChange, auditContentAfterChange],
+    afterDelete: [revalidatePageAfterDelete, auditContentAfterDelete],
   },
   versions: {
     drafts: true,

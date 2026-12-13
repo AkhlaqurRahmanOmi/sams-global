@@ -1,0 +1,100 @@
+import type { MetadataRoute } from 'next'
+
+import { POLICIES } from './policies'
+import { getPayloadClient } from './payload'
+import { canonicalPath } from './seo'
+
+/** Built-in routes (spec 14). Products, events and brochures come from the CMS. */
+export const STATIC_ROUTES = [
+  '/',
+  '/institutions/',
+  '/agencies/',
+  '/about/',
+  '/events-and-insights/',
+  '/brochures/',
+  '/contact/',
+  '/book-a-demo/',
+] as const
+
+export interface SitemapRecord {
+  path: string
+  updatedAt?: string | null
+}
+
+/** Published records only; archived events and articles (which link out) are left out. */
+export async function getSitemapRecords(): Promise<SitemapRecord[]> {
+  const payload = await getPayloadClient()
+  const published = { _status: { equals: 'published' } } as const
+
+  const [products, events, brochures] = await Promise.all([
+    payload.find({
+      collection: 'products',
+      depth: 0,
+      draft: false,
+      limit: 100,
+      pagination: false,
+      select: { slug: true, updatedAt: true },
+      where: published,
+    }),
+    payload.find({
+      collection: 'events',
+      depth: 0,
+      draft: false,
+      limit: 500,
+      pagination: false,
+      select: { slug: true, updatedAt: true },
+      where: {
+        and: [
+          published,
+          { type: { equals: 'event' } },
+          { archived: { not_equals: true } },
+        ],
+      },
+    }),
+    payload.find({
+      collection: 'brochures',
+      depth: 0,
+      draft: false,
+      limit: 100,
+      pagination: false,
+      select: { slug: true, updatedAt: true },
+      where: published,
+    }),
+  ])
+
+  return [
+    ...products.docs.map((doc) => ({ path: `/products/${doc.slug}/`, updatedAt: doc.updatedAt })),
+    ...events.docs.map((doc) => ({
+      path: `/events-and-insights/${doc.slug}/`,
+      updatedAt: doc.updatedAt,
+    })),
+    ...brochures.docs.map((doc) => ({
+      path: `/brochures/${doc.slug}/`,
+      updatedAt: doc.updatedAt,
+    })),
+  ]
+}
+
+export function toSitemap(origin: string, records: SitemapRecord[]): MetadataRoute.Sitemap {
+  const base = origin.replace(/\/+$/, '')
+  const all: SitemapRecord[] = [
+    ...STATIC_ROUTES.map((path) => ({ path })),
+    ...POLICIES.map((policy) => ({ path: policy.route })),
+    ...records,
+  ]
+  const seen = new Set<string>()
+
+  return all.flatMap((record) => {
+    const path = canonicalPath(record.path)
+    if (seen.has(path)) {
+      return []
+    }
+    seen.add(path)
+    return [
+      {
+        url: `${base}${path}`,
+        ...(record.updatedAt ? { lastModified: new Date(record.updatedAt) } : {}),
+      },
+    ]
+  })
+}

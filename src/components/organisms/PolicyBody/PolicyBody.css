@@ -1,0 +1,67 @@
+.c-policy-body {
+  max-width: var(--legal-body-max-w);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+}
+
+.c-policy-body__p {
+  margin: var(--space-0) var(--space-0) var(--space-3-5);
+}
+
+.c-policy-body__list {
+  margin: var(--space-0) var(--space-0) var(--space-4);
+  padding-left: var(--space-6);
+}
+
+.c-policy-body__item {
+  margin: var(--space-0) var(--space-0) var(--space-1-5);
+  padding-left: var(--space-1);
+}
+
+.c-policy-body__part {
+  margin: var(--space-11) var(--space-0) var(--space-4);
+  padding-top: var(--space-7);
+  border-top: var(--border-width-thick) solid var(--brand);
+  font-size: var(--fs-title-sm);
+  line-height: var(--lh-tight);
+  font-weight: var(--fw-bold);
+  scroll-margin-top: var(--legal-sticky-top);
+}
+
+.c-policy-body__part--first {
+  margin-top: var(--space-0);
+  border-top: var(--space-0);
+  padding-top: var(--space-0);
+}
+
+.c-policy-body__sec {
+  margin: var(--space-8) var(--space-0) var(--space-3);
+  font-size: var(--fs-subtitle);
+  line-height: var(--lh-snug);
+  font-weight: var(--fw-semibold);
+  color: var(--text-primary);
+  scroll-margin-top: var(--legal-sticky-top);
+}
+
+.c-policy-body__sec--first {
+  margin-top: var(--space-0);
+}
+
+.c-policy-body__sub {
+  margin: var(--space-5-5) var(--space-0) var(--space-2);
+  font-size: var(--fs-body);
+  line-height: var(--lh-snug);
+  font-weight: var(--fw-semibold);
+  color: var(--brand-strong);
+  scroll-margin-top: var(--legal-sticky-top);
+}
+
+.c-policy-body__link {
+  text-decoration: underline;
+}
+
+@media (--bp-lg) {
+  .c-policy-body {
+    font-size: var(--fs-lead);
+  }
+}

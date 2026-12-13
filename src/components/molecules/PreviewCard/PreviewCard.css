@@ -1,0 +1,100 @@
+/* Preview card (spec 15, PromoCards.dc.html). Mobile-first: photo 16:9 above the text; side by side from tablet. */
+.c-preview-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  overflow: hidden;
+  border: var(--border-hairline);
+  border-radius: var(--radius-xl);
+  background-color: var(--surface-raised);
+}
+
+.c-preview-card__media {
+  position: relative;
+  aspect-ratio: var(--preview-card-ratio);
+  overflow: hidden;
+  background-color: var(--surface-muted);
+}
+
+.c-preview-card__image {
+  object-fit: cover;
+  object-position: var(--crop-x, 50%) var(--crop-y, 50%);
+}
+
+.c-preview-card__content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--space-2-5);
+  padding: var(--space-6) var(--space-5);
+}
+
+.c-preview-card__eyebrow {
+  color: var(--brand-strong);
+  font-size: var(--fs-caption);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--ls-eyebrow);
+  text-transform: uppercase;
+}
+
+.c-preview-card__title {
+  margin: var(--space-0);
+  font-size: var(--fs-card);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-snug);
+}
+
+.c-preview-card__details {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-0-5) var(--space-0) var(--space-0-5) var(--space-3);
+  border-inline-start: var(--border-width-accent) solid var(--accent-orange);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-body);
+}
+
+.c-preview-card__details p {
+  margin: var(--space-0);
+}
+
+.c-preview-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2-5);
+  color: var(--text-muted);
+  line-height: var(--lh-body);
+}
+
+.c-preview-card__body p,
+.c-preview-card__body ul,
+.c-preview-card__body ol {
+  margin: var(--space-0);
+}
+
+.c-preview-card__body a {
+  color: var(--text-link);
+}
+
+.c-preview-card__button {
+  align-self: flex-start;
+  margin-block-start: var(--space-1-5);
+}
+
+@media (--bp-md) {
+  .c-preview-card {
+    grid-template-columns: var(--preview-card-cols);
+  }
+
+  .c-preview-card--no-image {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .c-preview-card__media {
+    aspect-ratio: auto;
+    min-block-size: var(--preview-card-media-min-h);
+  }
+
+  .c-preview-card__content {
+    padding: var(--space-7) var(--space-8);
+  }
+}

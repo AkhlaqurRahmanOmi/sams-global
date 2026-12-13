@@ -9,38 +9,35 @@ import { ProgrammeCallout } from '@/components/organisms/ProgrammeCallout'
 import { UsesGrid } from '@/components/organisms/UsesGrid'
 import { getInstitutionsContent } from '@/lib/audience'
 import { getPageHero } from '@/lib/hero'
+import { StatTiles } from '@/components/organisms/StatTiles'
+import { TrustedBy } from '@/components/organisms/TrustedBy'
+import { PreviewCards } from '@/components/organisms/PreviewCards'
 import { breadcrumbList } from '@/lib/jsonld'
+import { getLogoStrip, getSlotSets } from '@/lib/statistics-data'
 import { getSiteShell } from '@/lib/site-shell'
+import { pageMetadata, toSeoImage } from '@/lib/page-metadata'
+import { getPreviewCards } from '@/lib/preview-cards-data'
 
-const DEFAULT_DESCRIPTION =
-  'Keep track of your agency network, plan recruitment activity and verify commission claims.'
 
 export async function generateMetadata(): Promise<Metadata> {
   const hero = await getPageHero('institutions')
-  const title = `${hero?.name ?? 'For institutions'} — SAMS Global`
-  const description = hero?.intro ?? DEFAULT_DESCRIPTION
-  const canonical = '/institutions/'
 
-  return {
-    title,
-    description,
-    alternates: {
-      canonical,
-    },
-    openGraph: {
-      title,
-      description,
-      url: canonical,
-      type: 'website',
-    },
-  }
+  return pageMetadata({
+    path: '/institutions/',
+    title: hero?.name ?? 'For institutions',
+    description: hero?.intro,
+    image: toSeoImage(hero?.desktopImage),
+    seo: hero?.seo,
+  })
 }
 
 export default async function InstitutionsPage() {
-  const [hero, content, shell] = await Promise.all([
+  const [hero, content, shell, stats, logos] = await Promise.all([
     getPageHero('institutions'),
     getInstitutionsContent(),
     getSiteShell(),
+    getSlotSets(['institutions'] as const),
+    getLogoStrip(),
   ])
 
   if (!hero) {
@@ -63,6 +60,9 @@ export default async function InstitutionsPage() {
           items={content.products.items}
         />
       ) : null}
+      <TrustedBy heading="Trusted by institutions" headingId="inst-trusted-title" logos={logos}>
+        <StatTiles headingId="inst-nums" set={stats.institutions} variant="list" />
+      </TrustedBy>
       {content && content.uses.items.length > 0 ? (
         <UsesGrid
           heading={content.uses.heading}
@@ -87,6 +87,7 @@ export default async function InstitutionsPage() {
           variant="light"
         />
       ) : null}
+      <PreviewCards cards={await getPreviewCards('institutions')} />
     </>
   )
 }

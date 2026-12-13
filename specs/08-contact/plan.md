@@ -1,6 +1,6 @@
 # 08-contact — plan
 
-Gate 4 (approved 2026-12-10). Implements `spec.md`. Starts after 07's migration is applied (both change SitePages; `migrate:create` diffs against the latest snapshot). Builds on 03's Site settings, 04's `Hero`, 05's `noBracketHint` and SitePages tabs, and the site-shell products.
+Gate 5 (verified 2026-12-11). Implements `spec.md`. Starts after 07's migration is applied (both change SitePages; `migrate:create` diffs against the latest snapshot). Builds on 03's Site settings, 04's `Hero`, 05's `noBracketHint` and SitePages tabs, and the site-shell products.
 
 ## Phone layout (mobile-first, decided before any CSS)
 

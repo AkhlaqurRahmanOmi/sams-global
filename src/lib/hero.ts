@@ -5,6 +5,7 @@ import { pageCacheTag } from '@/payload/hooks/revalidatePage'
 import type { Media, SitePage } from '@/payload-types'
 
 import { getPayloadClient } from './payload'
+import { serializeSeo, type SeoOverrides } from './seo'
 
 export type { SitePageKey }
 
@@ -40,6 +41,8 @@ export interface HeroData {
   crop: HeroCrop
   note: string | null
   layout: 'wide' | 'narrow'
+  /** Search and sharing overrides (spec 14). */
+  seo?: SeoOverrides
 }
 
 function trimOrNull(value: string | null | undefined): string | null {
@@ -97,6 +100,7 @@ function serializeSitePageHero(doc: SitePage): HeroData {
     },
     note: trimOrNull(hero.note),
     layout: hero.layout === 'narrow' ? 'narrow' : 'wide',
+    seo: serializeSeo(doc.seo, doc.name),
   }
 }
 
@@ -133,7 +137,7 @@ async function fetchPageHero(key: SitePageKey): Promise<HeroData | null> {
 }
 
 export async function getPageHero(key: SitePageKey): Promise<HeroData | null> {
-  const cached = unstable_cache(() => fetchPageHero(key), ['page-hero', key], {
+  const cached = unstable_cache(() => fetchPageHero(key), ['page-hero', 'v2', key], {
     tags: [pageCacheTag(key)],
   })
 
