@@ -2,7 +2,6 @@ build
 dist / media
 node_modules
 .DS_Store
-.env
 .next
 next-env.d.ts
 .vercel
@@ -25,3 +24,4 @@ node_modules/
 .idea/
 tsconfig.tsbuildinfo
 SAMS-canvas-build-1796807497-796e/
+config.bat
