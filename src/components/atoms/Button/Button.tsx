@@ -3,6 +3,8 @@ import type { MouseEventHandler, ReactNode } from 'react'
 
 import { isExternalHref, isNonNextHref } from '@/lib/links'
 
+import { Spinner } from '../Spinner'
+
 import './Button.css'
 
 export interface ButtonProps {
@@ -15,6 +17,9 @@ export interface ButtonProps {
   className?: string
   type?: 'button' | 'submit' | 'reset'
   disabled?: boolean
+  /** Shows the spinner and `loadingLabel`; the button is disabled while true. Announce via a role="status" text. */
+  loading?: boolean
+  loadingLabel?: string
   onClick?: MouseEventHandler<HTMLButtonElement | HTMLAnchorElement>
 }
 
@@ -28,6 +33,8 @@ export function Button({
   className,
   type = 'button',
   disabled = false,
+  loading = false,
+  loadingLabel,
   onClick,
 }: ButtonProps) {
   const classes = [
@@ -35,6 +42,7 @@ export function Button({
     `c-button--${variant}`,
     `c-button--${size}`,
     fullWidth ? 'c-button--full' : '',
+    loading ? 'c-button--loading' : '',
     className,
   ]
     .filter(Boolean)
@@ -65,8 +73,21 @@ export function Button({
   }
 
   return (
-    <button className={classes} disabled={disabled} onClick={onClick} type={type}>
-      {children}
+    <button
+      className={classes}
+      disabled={disabled || loading}
+      aria-busy={loading || undefined}
+      onClick={onClick}
+      type={type}
+    >
+      {loading ? (
+        <>
+          <Spinner size="sm" />
+          {loadingLabel ?? children}
+        </>
+      ) : (
+        children
+      )}
     </button>
   )
 }

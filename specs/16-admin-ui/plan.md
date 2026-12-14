@@ -1,6 +1,6 @@
 # 16-admin-ui — plan
 
-Gate 3 (written 2026-12-13, waiting for human approval). Payload 3.95 (`--theme-*`, `--theme-elevation-*`, `--font-body`, `--style-radius-*` variables; Payload CSS sits in `@layer payload-default`, so unlayered overrides win).
+Gate 4 (approved by the human 2026-12-13; implementing). Payload 3.95 (`--theme-*`, `--theme-elevation-*`, `--font-body`, `--style-radius-*` variables; Payload CSS sits in `@layer payload-default`, so unlayered overrides win).
 
 ## Phone layout (mobile-first, decided before any CSS)
 | Part | 375px | ≥ 768px | ≥ 1024px |
@@ -24,8 +24,13 @@ Gate 3 (written 2026-12-13, waiting for human approval). Payload 3.95 (`--theme-
 9. **Wording, columns, sort.** Per the table below; labels/descriptions in the existing field files. No schema change: `admin.*` options only, so **no migration**.
 10. **Import map.** `pnpm generate:importmap` after adding components.
 11. **Upgrade guard: variable test.** `tests/int/admin-theme-vars.int.spec.ts` reads `src/styles/admin.css`, collects every Payload variable it sets or reads (`--theme-*`, `--font-body`, `--style-radius-*`, `--base`), and checks each appears in `node_modules/@payloadcms/ui/dist/styles.css`. Failure message names the missing variables and says "Payload renamed its admin variables: remap them in src/styles/admin.css".
-12. **Upgrade guard: reference screenshots.** `tests/admin-visual/admin-visual.e2e.spec.ts` (Playwright, `toHaveScreenshot`, `maxDiffPixelRatio: 0.01`) signs in with the seed test account from the project's seed or example config, then captures login, Overview, Events list, Preview cards edit and Help in light and dark at 1440px. References committed under `tests/admin-visual/__screenshots__/`. Script `pnpm test:admin-visual`; `--update-snapshots` only on purpose after a reviewed change. Dynamic parts (dates, counts, recent changes) are masked. Runs locally against `pnpm dev`; not in the default `test:e2e` run.
+12. **Upgrade guard: reference screenshots.** `tests/admin-visual/admin-visual.e2e.spec.ts` (Playwright, `toHaveScreenshot`, `maxDiffPixelRatio: 0.01`, animations disabled) signs in with the seed test account from the project's seed or example config, then captures login, Overview, Events list, Preview cards edit (plus its Publish modal and the Delete modal) and Help in light and dark at 1440px. References committed under `tests/admin-visual/__screenshots__/`. Script `pnpm test:admin-visual`; `--update-snapshots` only on purpose after a reviewed change. Dynamic parts (dates, counts, recent changes) are masked. Runs locally against `pnpm dev`; not in the default `test:e2e` run.
 13. **Upgrade checklist.** A short `## Upgrading Payload` section at the top of `admin.css` (comment): bump versions, run the variable test, remap, run the visual script, review differences, update references.
+14. **Motion setup.** `pnpm add motion` (exact version pinned, like Payload). `AdminMotionProvider` (client) registered in `admin.components.providers` next to `AdminFontProvider`: `MotionConfig reducedMotion="user"` + transition defaults read once from `--admin-motion-duration`, `--admin-motion-duration-fast`, `--admin-motion-ease`, `--admin-motion-distance` (`getComputedStyle`), with safe fallbacks only in that file. Public site never imports `src/payload/admin/**` (ESLint boundary rule added).
+15. **Confirm modal.** `src/payload/admin/ConfirmDialog/ConfirmDialog.tsx` (client): portal to `body`, backdrop + panel `motion.div`s inside `AnimatePresence`, `role="alertdialog"`, `aria-labelledby/-describedby`, initial focus Cancel, focus trap, Esc/backdrop cancel, focus return, `inert` on the admin root while open; props `title`, `text`, `confirmLabel`, `tone` (`primary` | `danger`), `onConfirm` (may be async: buttons disabled + "Publishing…" while it runs).
+16. **Publish / Unpublish.** `ConfirmPublishButton` reads `useDocumentInfo()` (title, `hasPublishPermission`, collection/global label) and `useForm()`; on confirm calls `submit({ overrides: { _status: 'published' } })` exactly as Payload's own button does (checked against `@payloadcms/ui` 3.95 `PublishButton` source when building); hidden when Payload would hide its own. `ConfirmUnpublishButton` does the same for unpublish (Payload's unpublish request). Registered via `admin.components.edit.PublishButton` / `UnpublishButton` on every draft collection and Product previews (a helper adds them, so no collection is missed; a test asserts it).
+17. **Delete.** Payload's own `ConfirmationModal` keeps working. `admin.css` restyles it (`.confirmation-modal`, `.delete-document`, `.delete-many` listed in the class list) with keyframe animations using the same `--admin-motion-*` tokens (CSS only; `prefers-reduced-motion` turns them off). Wording via `i18n: { translations: { en: { general: { aboutToDelete, aboutToDeleteCount, … } } } }` in `payload.config.ts`.
+18. **Other motion.** `NavGroup` (height/opacity), Overview card hover/press (`whileHover`/`whileTap` on links rendered by a tiny client wrapper, or CSS transitions where no state is needed: prefer CSS), `HelpGuideSwitch` (cross-fade keyed by guide id), Payload toasts restyled with CSS transitions. Rule: CSS transitions when no exit animation or state is involved; Motion only for exit animations and height changes.
 
 ## List screens
 | Collection | Columns | Default sort | Search fields | Empty text |
@@ -51,7 +56,8 @@ Gate 3 (written 2026-12-13, waiting for human approval). Payload 3.95 (`--theme-
 
 ## Files
 - `src/styles/theme.css` (admin tokens, light + dark), `src/styles/admin.css` (new), `src/app/(payload)/custom.scss` (imports), `.stylelintrc.json` (scoped override for `src/styles/admin.css`)
-- `src/payload/admin/{AdminFontProvider,Logo,Icon,Nav,Overview,Help,ScreenTip}/*.tsx` (+ CSS where needed, BEM `c-admin-*`)
+- `src/payload/admin/{AdminFontProvider,AdminMotionProvider,Logo,Icon,Nav,NavGroup,Overview,Help,HelpGuideSwitch,ScreenTip,ConfirmDialog,ConfirmPublishButton,ConfirmUnpublishButton}/*.tsx` (+ CSS, BEM `c-admin-*`)
+- `package.json` (`motion`, pinned), `eslint.config.mjs` (site must not import `src/payload/admin/**`)
 - `src/lib/admin/{nav,overview,tips}.ts`, `src/lib/admin/help/{guides,search}.ts`
 - `src/payload.config.ts` (`admin.components`, `admin.meta`), collections/globals (`admin.description`/`components.Description`, `defaultColumns`, `defaultSort`, `listSearchableFields`, labels)
 - `tests/int/admin-ui.int.spec.ts`, `tests/int/admin-theme-vars.int.spec.ts`
@@ -68,6 +74,9 @@ None. Only `admin` options and components; no migration.
 
 ## Risks
 - Payload's CSS variable names change in v4 (`--color-*`). Mitigation: versions pinned exactly (already 3.95.0); design in `--admin-*` tokens, adapter in `admin.css` only; the variable test names any renamed variable; reference screenshots show what changed; checklist in `admin.css`.
+- Custom Publish button relies on Payload's public form hooks (`useForm().submit` with `_status`). If 3.95's own button does more (e.g. scheduled publish, locale options), we mirror it or fall back to wrapping Payload's exported `PublishButton` and intercepting its click; checked when building and recorded.
+- Two modal implementations (ours for publish, Payload's for delete) could drift in look. Mitigation: both styled from the same tokens; the reference screenshots include both modals.
+- Motion adds client JS to the admin only (~30–40 KB gzip for `motion/react`); measured and recorded. The public site is unaffected (ESLint boundary + build check).
 - Reference screenshots differ slightly between machines (fonts, GPU). Mitigation: Chrome stable only, fixed viewport, masked dynamic parts, 1% tolerance; references made on the machine that runs the check.
 - Payload's nav shell exports may differ in 3.95. If no public wrapper exists, the fallback is `beforeNavLinks`/`afterNavLinks` + Payload's default nav with our groups (already set in 15) and CSS — recorded as a deviation, no client code of ours.
 - Dark mode doubles visual checks; both are in Verify.

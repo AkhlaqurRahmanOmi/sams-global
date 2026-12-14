@@ -5,6 +5,9 @@
 @custom-media --bp-lg (min-width: 1024px);
 @custom-media --bp-xl (min-width: 1440px);
 
+/* Header switches to the one-row desktop nav when logo + nav + "Book a demo" fit (1168px + 64px padding). */
+@custom-media --bp-nav (min-width: 1240px);
+
 :root {
   /* Brand & neutral palette */
   --brand: #3A718B;
@@ -156,6 +159,13 @@
   --duration-base: 200ms;
   --duration-slow: 350ms;
   --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --spinner-size-sm: 1rem;
+  --spinner-size-md: 1.5rem;
+  --spinner-stroke: 2.25;
+  --spinner-period: 900ms;
+  --spinner-period-inner: 1400ms;
+  --spinner-period-reduced: 4s;
 
   /* Layout */
   --content-max: 77.5rem;
@@ -366,4 +376,152 @@
   --logo-strip-tile-basis: 6.25rem;
   --logo-strip-tile-max-w: 15.9375rem;
   --logo-strip-name-h: 4.75rem;
+
+  /* Admin (spec 16). Design tokens for the Payload admin; src/styles/admin.css maps Payload's own
+     variables onto these. Neutral ramp is teal-tinted (white → deep ink); Payload inverts it for dark. */
+  --admin-base-0: #FFFFFF;
+  --admin-base-50: #F4F7F8;
+  --admin-base-100: #E7EFF2;
+  --admin-base-150: #D3E0E6;
+  --admin-base-200: #C1D1D8;
+  --admin-base-250: #B0C2CA;
+  --admin-base-300: #9FB3BC;
+  --admin-base-350: #92A6AF;
+  --admin-base-400: #869AA3;
+  --admin-base-450: #798E97;
+  --admin-base-500: #6D828B;
+  --admin-base-550: #61767F;
+  --admin-base-600: #566A73;
+  --admin-base-650: #4A5F68;
+  --admin-base-700: #384D56;
+  --admin-base-750: #273C45;
+  --admin-base-800: #162C35;
+  --admin-base-850: #12252D;
+  --admin-base-900: #0E1F26;
+  --admin-base-950: #0A181E;
+  --admin-base-1000: #071216;
+  --admin-success-0: #F3F8FA;
+  --admin-success-50: #E7F1F5;
+  --admin-success-100: #DCEAF0;
+  --admin-success-150: #C9DDE6;
+  --admin-success-200: #B5D0DC;
+  --admin-success-250: #A2C4D3;
+  --admin-success-300: #8FB7C9;
+  --admin-success-350: #7AA5B9;
+  --admin-success-400: #6593AA;
+  --admin-success-450: #4F829A;
+  --admin-success-500: #3A718B;
+  --admin-success-550: #336379;
+  --admin-success-600: #2C5568;
+  --admin-success-650: #294F61;
+  --admin-success-700: #26495A;
+  --admin-success-750: #21404F;
+  --admin-success-800: #1C3844;
+  --admin-success-850: #18303A;
+  --admin-success-900: #132830;
+  --admin-success-950: #0E1F25;
+  --admin-success-1000: #0A161B;
+  --admin-bg: var(--admin-base-0);
+  --admin-surface: var(--admin-base-0);
+  --admin-surface-muted: var(--admin-base-50);
+  --admin-text: var(--admin-base-800);
+  --admin-text-muted: var(--admin-base-650);
+  --admin-line: var(--admin-base-150);
+  --admin-input-line: var(--control-border);
+  --admin-link: var(--brand-strong);
+  --admin-focus: var(--brand);
+  --admin-header-bg: var(--deep-teal);
+  --admin-header-fg: var(--white);
+  --admin-header-line: var(--line-on-inverse-strong);
+  --admin-header-rule: var(--accent-orange);
+  --admin-nav-bg: var(--admin-base-0);
+  --admin-nav-head: var(--admin-base-650);
+  --admin-nav-fg: var(--admin-base-800);
+  --admin-nav-hover-bg: var(--admin-base-50);
+  --admin-nav-active-bg: var(--pale-blue-grey);
+  --admin-nav-active-fg: var(--brand-strong);
+  --admin-nav-active-rule: var(--accent-orange);
+  --admin-primary-bg: var(--brand-strong);
+  --admin-primary-bg-hover: var(--deep-teal);
+  --admin-primary-fg: var(--white);
+  --admin-secondary-line: var(--brand-strong);
+  --admin-secondary-fg: var(--brand-strong);
+  --admin-danger-bg: var(--alert-fg);
+  --admin-danger-bg-hover: #86301B;
+  --admin-danger-fg: var(--white);
+  --admin-icon-bg: var(--pale-blue-grey);
+  --admin-icon-fg: var(--brand-strong);
+  --admin-ok-bg: var(--ok-bg);
+  --admin-ok-fg: var(--ok-fg);
+  --admin-review-bg: var(--review-bg);
+  --admin-review-fg: var(--review-fg);
+  --admin-alert-bg: var(--alert-bg);
+  --admin-alert-fg: var(--alert-fg);
+  --admin-pending-bg: var(--pending-bg);
+  --admin-pending-fg: var(--pending-fg);
+  --admin-overlay: rgb(22 44 53 / 55%);
+  --admin-shadow-modal: 0 1.5rem 3rem rgb(7 18 22 / 28%);
+  --admin-shadow-card: var(--shadow-card);
+  --admin-graphic-filter: none;
+  --admin-motion-duration: 220ms;
+  --admin-motion-duration-fast: 150ms;
+  --admin-motion-ease: cubic-bezier(0.2, 0, 0, 1);
+  --admin-motion-distance: 0.5rem;
+  --admin-motion-scale: 0.96;
+  --admin-nav-w: 15.5rem;
+  --admin-logo-h: 1.75rem;
+  --admin-login-logo-w: 16rem;
+  --admin-icon-size: 1.625rem;
+  --admin-glyph-size: 2.25rem;
+  --admin-modal-max-w: 30rem;
+  --admin-shortcut-min: 14.375rem;
+  --admin-content-max-w: 72rem;
+  --admin-help-max-w: 46rem;
+  --admin-header-rule-w: 0.1875rem;
+  --admin-count-min-w: 2rem;
+  --admin-header-shadow: inset 0 -0.1875rem 0 var(--admin-header-rule);
+  --admin-secondary-ring: inset 0 0 0 1px var(--admin-secondary-line);
+  --admin-th-tracking: 0.04em;
+  --admin-press-scale: 0.98;
+  --admin-nav-active-shadow: inset 0.1875rem 0 0 var(--admin-nav-active-rule);
+}
+
+/* Admin dark theme: Payload sets data-theme="dark" on <html> (Account → Theme). */
+html[data-theme='dark'] {
+  --admin-bg: var(--admin-base-900);
+  --admin-surface: var(--admin-base-900);
+  --admin-surface-muted: var(--admin-base-850);
+  --admin-text: var(--admin-base-100);
+  --admin-text-muted: var(--admin-base-350);
+  --admin-line: var(--admin-base-750);
+  --admin-input-line: var(--admin-base-600);
+  --admin-link: var(--admin-success-300);
+  --admin-focus: var(--admin-success-300);
+  --admin-header-bg: var(--deep-teal);
+  --admin-nav-bg: var(--admin-base-950);
+  --admin-nav-head: var(--admin-base-350);
+  --admin-nav-fg: var(--admin-base-100);
+  --admin-nav-hover-bg: var(--admin-base-850);
+  --admin-nav-active-bg: var(--admin-success-800);
+  --admin-nav-active-fg: var(--admin-base-50);
+  --admin-primary-bg: var(--admin-success-300);
+  --admin-primary-bg-hover: var(--admin-success-200);
+  --admin-primary-fg: var(--admin-base-900);
+  --admin-secondary-line: var(--admin-success-300);
+  --admin-secondary-fg: var(--admin-success-300);
+  --admin-danger-bg: #E8806A;
+  --admin-danger-bg-hover: #F09C8A;
+  --admin-danger-fg: var(--admin-base-1000);
+  --admin-icon-bg: var(--admin-success-800);
+  --admin-icon-fg: var(--admin-success-200);
+  --admin-ok-bg: #173A28;
+  --admin-ok-fg: #9ED8B2;
+  --admin-review-bg: #4A2A12;
+  --admin-review-fg: #F6C49A;
+  --admin-alert-bg: #4A1E16;
+  --admin-alert-fg: #F5AE9E;
+  --admin-pending-bg: var(--admin-base-800);
+  --admin-pending-fg: var(--admin-base-200);
+  --admin-overlay: rgb(3 9 11 / 70%);
+  --admin-graphic-filter: brightness(0) invert(1);
 }

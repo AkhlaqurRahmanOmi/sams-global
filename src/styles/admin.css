@@ -1,0 +1,265 @@
+/*
+ * Admin adapter (spec 16). The ONLY file that names Payload's CSS variables or classes.
+ * Design values live in theme.css as --admin-* tokens; this file maps Payload onto them.
+ * Payload's CSS sits in @layer payload-default, so these unlayered rules win without !important.
+ *
+ * ## Upgrading Payload
+ * 1. Bump payload + every @payloadcms/* package together (exact versions).
+ * 2. Run `pnpm test:int` — admin-theme-vars.int.spec.ts names any Payload variable mapped here
+ *    that no longer exists (v4 renames --theme-* / --color-base-* to --color-*).
+ * 3. Remap the names in the "Payload variables" block below; the --admin-* tokens do not change.
+ * 4. Check every class in the list below still exists (same test prints them).
+ * 5. Run `pnpm test:admin-visual`, review each difference, update references only on purpose.
+ *
+ * ## Payload classes targeted (keep in sync with the test)
+ * app-header, app-header__bg, app-header__content, step-nav, nav, nav__wrap, nav__link,
+ * nav__controls, nav-group__toggle, template-default, template-default__wrap, template-minimal,
+ * login__brand, btn, btn--style-primary, btn--style-secondary, confirmation-modal,
+ * confirmation-modal__wrapper, confirmation-modal__content, confirmation-modal__controls,
+ * payload__modal-item--enterDone, payload-toast-item, table, pill, doc-controls,
+ * collection-list__header, render-title, list-header
+ */
+
+/* ---------- Payload variables ---------- */
+:root {
+  --color-base-0: var(--admin-base-0);
+  --color-base-50: var(--admin-base-50);
+  --color-base-100: var(--admin-base-100);
+  --color-base-150: var(--admin-base-150);
+  --color-base-200: var(--admin-base-200);
+  --color-base-250: var(--admin-base-250);
+  --color-base-300: var(--admin-base-300);
+  --color-base-350: var(--admin-base-350);
+  --color-base-400: var(--admin-base-400);
+  --color-base-450: var(--admin-base-450);
+  --color-base-500: var(--admin-base-500);
+  --color-base-550: var(--admin-base-550);
+  --color-base-600: var(--admin-base-600);
+  --color-base-650: var(--admin-base-650);
+  --color-base-700: var(--admin-base-700);
+  --color-base-750: var(--admin-base-750);
+  --color-base-800: var(--admin-base-800);
+  --color-base-850: var(--admin-base-850);
+  --color-base-900: var(--admin-base-900);
+  --color-base-950: var(--admin-base-950);
+  --color-base-1000: var(--admin-base-1000);
+  --color-success-50: var(--admin-success-50);
+  --color-success-100: var(--admin-success-100);
+  --color-success-150: var(--admin-success-150);
+  --color-success-200: var(--admin-success-200);
+  --color-success-250: var(--admin-success-250);
+  --color-success-300: var(--admin-success-300);
+  --color-success-350: var(--admin-success-350);
+  --color-success-400: var(--admin-success-400);
+  --color-success-450: var(--admin-success-450);
+  --color-success-500: var(--admin-success-500);
+  --color-success-550: var(--admin-success-550);
+  --color-success-600: var(--admin-success-600);
+  --color-success-650: var(--admin-success-650);
+  --color-success-700: var(--admin-success-700);
+  --color-success-750: var(--admin-success-750);
+  --color-success-800: var(--admin-success-800);
+  --color-success-850: var(--admin-success-850);
+  --color-success-900: var(--admin-success-900);
+  --color-success-950: var(--admin-success-950);
+  --font-body: var(--font-sans);
+  --style-radius-s: var(--radius-control);
+  --style-radius-m: var(--radius-md);
+  --style-radius-l: var(--radius-panel);
+  --theme-overlay: var(--admin-overlay);
+}
+
+/* Payload sets these on html[data-theme=dark] (layered); restate so ours win in both themes. */
+html[data-theme] {
+  --theme-bg: var(--admin-bg);
+  --theme-input-bg: var(--admin-surface);
+  --theme-text: var(--admin-text);
+  --theme-border-color: var(--admin-line);
+}
+
+html[data-theme] body {
+  font-family: var(--font-sans);
+  background: var(--admin-bg);
+  color: var(--admin-text);
+}
+
+:focus-visible {
+  outline-color: var(--admin-focus);
+}
+
+/* ---------- Header bar (admin-ui.css .adm-top: teal, orange rule) ---------- */
+.app-header__bg {
+  background: var(--admin-header-bg);
+  box-shadow: var(--admin-header-shadow);
+  opacity: 1;
+}
+
+.app-header__content {
+  color: var(--admin-header-fg);
+}
+
+.app-header .step-nav,
+.app-header .step-nav a,
+.app-header .step-nav span {
+  color: var(--admin-header-fg);
+}
+
+.app-header .step-nav a {
+  text-decoration: underline;
+  text-decoration-color: var(--admin-header-line);
+  text-underline-offset: var(--underline-offset);
+}
+
+.app-header .step-nav a:hover {
+  text-decoration-color: var(--admin-header-fg);
+}
+
+.app-header a:focus-visible,
+.app-header button:focus-visible {
+  outline: var(--border-width-thick) solid var(--admin-header-fg);
+  outline-offset: var(--space-0-5);
+}
+
+.app-header .c-admin-icon {
+  filter: brightness(0) invert(1);
+}
+
+/* ---------- Sidebar (AdminNav.dc.html) ---------- */
+.nav {
+  background: var(--admin-nav-bg);
+  border-right: var(--border-width-thin) solid var(--admin-line);
+}
+
+.nav__wrap {
+  font-size: var(--fs-caption);
+}
+
+.nav__link {
+  border-radius: var(--radius-control);
+}
+
+/* ---------- Buttons: pills ---------- */
+.btn {
+  border-radius: var(--radius-pill);
+  font-weight: var(--fw-semibold);
+  transition:
+    background-color var(--admin-motion-duration-fast) var(--admin-motion-ease),
+    color var(--admin-motion-duration-fast) var(--admin-motion-ease),
+    transform var(--admin-motion-duration-fast) var(--admin-motion-ease);
+}
+
+.btn:active:not(:disabled) {
+  transform: scale(var(--admin-press-scale));
+}
+
+.btn--style-primary {
+  background: var(--admin-primary-bg);
+  color: var(--admin-primary-fg);
+}
+
+.btn--style-primary:hover:not(:disabled) {
+  background: var(--admin-primary-bg-hover);
+  color: var(--admin-primary-fg);
+}
+
+.btn--style-secondary {
+  box-shadow: var(--admin-secondary-ring);
+  color: var(--admin-secondary-fg);
+}
+
+/* ---------- Tables and pills ---------- */
+.table th {
+  color: var(--admin-text-muted);
+  font-size: var(--fs-small);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--admin-th-tracking);
+  text-transform: uppercase;
+}
+
+.pill {
+  border-radius: var(--radius-pill);
+  font-weight: var(--fw-semibold);
+}
+
+/* ---------- Confirmation modals (Payload's: delete, unpublish) ---------- */
+.confirmation-modal {
+  background: var(--admin-overlay);
+}
+
+.confirmation-modal__wrapper {
+  background: var(--admin-surface);
+  border: var(--border-width-thin) solid var(--admin-line);
+  border-radius: var(--radius-panel);
+  box-shadow: var(--admin-shadow-modal);
+  max-width: var(--admin-modal-max-w);
+  padding: var(--space-6);
+}
+
+.payload__modal-item--enterDone .confirmation-modal__wrapper {
+  animation: admin-modal-in var(--admin-motion-duration) var(--admin-motion-ease) both;
+}
+
+.confirmation-modal__content h1 {
+  font-size: var(--fs-subtitle);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-snug);
+}
+
+.confirmation-modal__content p {
+  color: var(--admin-text-muted);
+}
+
+.confirmation-modal__controls .btn--style-primary {
+  background: var(--admin-danger-bg);
+  color: var(--admin-danger-fg);
+}
+
+.confirmation-modal__controls .btn--style-primary:hover {
+  background: var(--admin-danger-bg-hover);
+}
+
+/* ---------- Toasts ---------- */
+.payload-toast-item {
+  border-radius: var(--radius-md);
+  box-shadow: var(--admin-shadow-card);
+  font-family: var(--font-sans);
+  animation: admin-toast-in var(--admin-motion-duration) var(--admin-motion-ease) both;
+}
+
+/* ---------- Login ---------- */
+.login__brand {
+  margin-bottom: var(--space-8);
+}
+
+@keyframes admin-modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(var(--admin-motion-distance)) scale(var(--admin-motion-scale));
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes admin-toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(var(--admin-motion-distance));
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn,
+  .payload-toast-item,
+  .payload__modal-item--enterDone .confirmation-modal__wrapper {
+    animation: none;
+    transition: none;
+  }
+}

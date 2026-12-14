@@ -45,6 +45,8 @@ const nextConfig: NextConfig = {
     return webpackConfig
   },
   reactStrictMode: true,
+  // Dev-only Next.js indicator: default bottom-left overlaps the admin sidebar footer.
+  devIndicators: { position: 'bottom-right' },
   // Spec 14: two root layouts ((site), (payload)), so unmatched URLs need app/global-not-found.tsx.
   experimental: {
     globalNotFound: true,

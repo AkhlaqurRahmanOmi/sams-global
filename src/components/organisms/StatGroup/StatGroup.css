@@ -6,6 +6,13 @@
   list-style: none;
 }
 
+.c-stat-group__note {
+  margin: var(--space-6) var(--space-0) var(--space-0);
+  font-size: var(--fs-caption);
+  line-height: var(--lh-snug);
+  color: var(--text-muted);
+}
+
 .c-stat-group__item {
   padding-top: var(--space-4);
   border-top: var(--border-hairline);

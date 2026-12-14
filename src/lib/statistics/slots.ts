@@ -47,8 +47,7 @@ export function validateSlot(slot: SlotRule, stats: readonly SlotStat[]): string
     errors.push('A figure can be placed only once in a section.')
   for (const s of stats) {
     const name = s.label ? `"${s.label}"` : 'A figure'
-    if (s.illustrative) errors.push(`${name} is illustrative and can't be placed.`)
-    else if (s.archived) errors.push(`${name} is archived.`)
+    if (s.archived) errors.push(`${name} is archived.`)
     else if (s.status !== 'published') errors.push(`${name} isn't published yet.`)
     if (slot.productId && s.productId !== slot.productId) {
       errors.push(`${name} belongs to another product.`)

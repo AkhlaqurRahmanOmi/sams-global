@@ -1,1 +1,1 @@
-export { TrustedBy, type TrustedByProps } from './TrustedBy'
+export { PARTNERS_LINK, TrustedBy, type TrustedByProps } from './TrustedBy'

@@ -346,13 +346,17 @@ export function ContactForm({
       <div className="c-contact-form__actions">
         <Button
           className="c-contact-form__submit"
-          disabled={isPending}
+          loading={isPending}
+          loadingLabel="Sending…"
           size="lg"
           type="submit"
           variant="accent"
         >
           {copy.submitLabel}
         </Button>
+        <span className="sr-only" role="status">
+          {isPending ? 'Sending your details…' : ''}
+        </span>
         <span className="c-contact-form__privacy">{privacyNote}</span>
       </div>
     </form>

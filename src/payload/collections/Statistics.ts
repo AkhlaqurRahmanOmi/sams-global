@@ -1,5 +1,4 @@
 import {
-  APIError,
   type Access,
   type CollectionAfterChangeHook,
   type CollectionBeforeChangeHook,
@@ -17,26 +16,16 @@ import {
   revalidateStatisticsAfterDelete,
 } from '../hooks/revalidateTag'
 
-export const ILLUSTRATIVE_PUBLISH_ERROR = "Illustrative figures can't be published."
-
-/** What anyone may read without `homepage.edit`: published, real, not archived (FR-ST-5, FR-EV-5). */
+/**
+ * What anyone may read without `homepage.edit`: published, not archived (FR-EV-5). Published illustrative figures
+ * are public and render marked as illustrative (FR-ST-5 as changed by the human, 2026-12-14).
+ */
 export const PUBLIC_STATISTICS: Where = {
-  and: [
-    { _status: { equals: 'published' } },
-    { illustrative: { not_equals: true } },
-    { archived: { not_equals: true } },
-  ],
+  and: [{ _status: { equals: 'published' } }, { archived: { not_equals: true } }],
 }
 
 const read: Access = async ({ req }) =>
   can(await loadAccessUser(req), 'homepage.edit') ? true : PUBLIC_STATISTICS
-
-const refuseIllustrativePublish: CollectionBeforeChangeHook = ({ data, originalDoc }) => {
-  const status = data?._status ?? originalDoc?._status
-  const illustrative = data?.illustrative ?? originalDoc?.illustrative
-  if (status === 'published' && illustrative) throw new APIError(ILLUSTRATIVE_PUBLISH_ERROR, 400)
-  return data
-}
 
 /** Title shown in lists and pickers: "{display} {label}", e.g. "53,458 Commission claims recorded". */
 const setTitle: CollectionBeforeChangeHook = ({ data, originalDoc }) => {
@@ -158,7 +147,8 @@ export const Statistics: CollectionConfig = {
       defaultValue: false,
       admin: {
         position: 'sidebar',
-        description: 'A placeholder. Never shown on the live site and cannot be published.',
+        description:
+          'A placeholder figure. Once published and placed, it shows with a note that it is illustrative.',
       },
     },
     {
@@ -181,7 +171,7 @@ export const Statistics: CollectionConfig = {
     },
   ],
   hooks: {
-    beforeChange: [publishGuardHook(() => 'homepage'), refuseIllustrativePublish, setTitle],
+    beforeChange: [publishGuardHook(() => 'homepage'), setTitle],
     afterChange: [
       removeArchivedFromSlots,
       revalidateStatisticsAfterChange,

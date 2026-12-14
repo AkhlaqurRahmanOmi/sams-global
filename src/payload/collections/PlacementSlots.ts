@@ -18,7 +18,6 @@ const placeable: FilterOptions = ({ siblingData }) => {
   const and: Where[] = [
     { _status: { equals: 'published' } },
     { archived: { not_equals: true } },
-    { illustrative: { not_equals: true } },
   ]
   if (product) and.push({ product: { equals: product } })
   return { and }

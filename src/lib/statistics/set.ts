@@ -25,6 +25,8 @@ export type StatItemView = {
   product: string
   note: string
   showProduct: boolean
+  /** A placeholder figure; the set's `illustrativeNote` says so. */
+  illustrative: boolean
 }
 
 export type StatSetView = {
@@ -34,15 +36,29 @@ export type StatSetView = {
   sharedNote: string
   product: string | null
   items: StatItemView[]
+  /** Products whose figures are illustrative, in order of first appearance. */
+  illustrative: string[]
 }
 
 function unique<T>(list: T[]): T[] {
   return list.filter((v, i, a) => a.indexOf(v) === i)
 }
 
-/** Illustrative figures are always dropped (FR-ST-5): they never render on the live site. */
+/** "SAMS Manage and SAMS Planner figures are illustrative." (prototype `illustrativeNote`); '' when none. */
+export function illustrativeNote(products: readonly string[]): string {
+  const names = unique([...products])
+  if (names.length === 0) return ''
+  const list =
+    names.length > 1 ? `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}` : names[0]
+  return `${list} figures are illustrative.`
+}
+
+/**
+ * Illustrative figures render as placeholders, named in `illustrative` so the page can add
+ * `illustrativeNote` (FR-ST-5 as changed by the human, 2026-12-14, spec 16 T18).
+ */
 export function statSet(stats: readonly StatInput[]): StatSetView {
-  const items = stats.filter((s) => !s.illustrative)
+  const items = [...stats]
   const products = unique(items.map((s) => s.product))
   const notes = unique(items.map((s) => s.note ?? ''))
   const shared = products.length === 1 && notes.length === 1
@@ -56,10 +72,12 @@ export function statSet(stats: readonly StatInput[]): StatSetView {
       id: s.id,
       display: formatStat(s),
       label: s.label,
-      full: `${spokenStat(s)} ${s.label.toLowerCase()}`,
+      full: `${spokenStat(s)} ${s.label.toLowerCase()}${s.illustrative ? ' (illustrative figure)' : ''}`,
       product: s.product,
       note: shared ? '' : (s.note ?? ''),
       showProduct: !shared || products.length > 1,
+      illustrative: !!s.illustrative,
     })),
+    illustrative: unique(items.filter((s) => s.illustrative).map((s) => s.product)),
   }
 }

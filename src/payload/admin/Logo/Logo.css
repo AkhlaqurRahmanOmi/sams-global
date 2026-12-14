@@ -1,0 +1,7 @@
+.c-admin-logo {
+  display: block;
+  width: var(--admin-login-logo-w);
+  max-width: 100%;
+  height: auto;
+  filter: var(--admin-graphic-filter);
+}

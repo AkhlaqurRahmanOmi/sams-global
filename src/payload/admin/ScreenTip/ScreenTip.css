@@ -1,0 +1,50 @@
+.c-admin-tip {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-block: var(--space-2) var(--space-3);
+  font-family: var(--font-sans);
+  font-size: var(--fs-caption);
+  line-height: var(--lh-snug);
+}
+
+.c-admin-tip__own {
+  margin: 0;
+  color: var(--admin-text-muted);
+}
+
+.c-admin-tip__text {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  margin: 0;
+  padding: var(--space-2-5) var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--admin-surface-muted);
+  color: var(--admin-text);
+}
+
+.c-admin-tip__badge {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--space-5);
+  height: var(--space-5);
+  border-radius: var(--radius-round);
+  background: var(--admin-icon-bg);
+  color: var(--admin-icon-fg);
+  font-size: var(--fs-micro);
+  font-weight: var(--fw-bold);
+}
+
+.c-admin-tip__link {
+  color: var(--admin-link);
+  font-weight: var(--fw-semibold);
+  text-underline-offset: var(--underline-offset);
+}
+
+.c-admin-tip__link:focus-visible {
+  outline: var(--border-width-thick) solid var(--admin-focus);
+  outline-offset: var(--space-0-5);
+}

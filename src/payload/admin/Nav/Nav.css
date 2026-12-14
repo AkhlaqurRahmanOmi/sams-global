@@ -1,0 +1,111 @@
+.c-admin-nav {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  gap: var(--space-1);
+  width: 100%;
+  padding: var(--space-5) var(--space-3) var(--space-12);
+  font-family: var(--font-sans);
+  font-size: var(--fs-caption);
+  line-height: var(--lh-snug);
+}
+
+.c-admin-nav > * {
+  flex-shrink: 0;
+}
+
+.c-admin-nav__top,
+.c-admin-nav__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-0-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.c-admin-nav__list {
+  overflow: hidden;
+}
+
+.c-admin-nav__link {
+  display: block;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-control);
+  color: var(--admin-nav-fg);
+  text-decoration: none;
+  transition: background-color var(--admin-motion-duration-fast) var(--admin-motion-ease);
+}
+
+.c-admin-nav__link:hover {
+  background: var(--admin-nav-hover-bg);
+}
+
+.c-admin-nav__link[aria-current='page'] {
+  background: var(--admin-nav-active-bg);
+  box-shadow: var(--admin-nav-active-shadow);
+  color: var(--admin-nav-active-fg);
+  font-weight: var(--fw-semibold);
+}
+
+.c-admin-nav__group {
+  margin-top: var(--space-3);
+}
+
+.c-admin-nav__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  margin: 0 0 var(--space-1);
+  padding: var(--space-1) var(--space-3);
+  border: 0;
+  border-radius: var(--radius-control);
+  background: none;
+  color: var(--admin-nav-head);
+  font-family: var(--font-sans);
+  font-size: var(--fs-micro);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--admin-th-tracking);
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.c-admin-nav__chev {
+  display: inline-block;
+}
+
+.c-admin-nav__foot {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-top: auto;
+  padding: var(--space-4) var(--space-2) 0;
+  border-top: var(--border-width-thin) solid var(--admin-line);
+}
+
+.c-admin-nav__who {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  color: var(--admin-text-muted);
+  font-size: var(--fs-small);
+}
+
+.c-admin-nav__who-name {
+  color: var(--admin-text);
+  font-weight: var(--fw-semibold);
+}
+
+.c-admin-nav__site {
+  color: var(--admin-link);
+  font-weight: var(--fw-semibold);
+  text-underline-offset: var(--underline-offset);
+}
+
+.c-admin-nav__link:focus-visible,
+.c-admin-nav__head:focus-visible,
+.c-admin-nav__site:focus-visible {
+  outline: var(--border-width-thick) solid var(--admin-focus);
+  outline-offset: var(--space-0-5);
+}

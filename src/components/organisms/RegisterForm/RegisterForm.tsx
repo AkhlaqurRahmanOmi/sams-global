@@ -163,13 +163,17 @@ export function RegisterForm({ slug, source, submitLabel, action }: RegisterForm
 
       <Button
         className="c-register-form__submit"
-        disabled={isPending}
+        loading={isPending}
+        loadingLabel="Sending…"
         size="lg"
         type="submit"
         variant="accent"
       >
         {submitLabel}
       </Button>
+      <span className="sr-only" role="status">
+        {isPending ? 'Sending your details…' : ''}
+      </span>
 
       <p className="c-register-form__footnote">
         We’ll use these details to manage your place. Read our{' '}

@@ -122,12 +122,18 @@ html.is-nav-open {
   overflow: hidden;
 }
 
-@media (--bp-lg) {
+@media (--bp-nav) {
+  .c-site-header__bar {
+    flex-wrap: nowrap;
+    gap: var(--space-4);
+  }
+
   .c-main-nav__desktop {
     display: flex;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     align-items: center;
-    gap: var(--space-6);
+    gap: var(--space-5);
+    margin-inline-start: auto;
   }
 
   .c-main-nav__actions {

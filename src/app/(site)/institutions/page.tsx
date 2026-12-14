@@ -10,7 +10,7 @@ import { UsesGrid } from '@/components/organisms/UsesGrid'
 import { getInstitutionsContent } from '@/lib/audience'
 import { getPageHero } from '@/lib/hero'
 import { StatTiles } from '@/components/organisms/StatTiles'
-import { TrustedBy } from '@/components/organisms/TrustedBy'
+import { PARTNERS_LINK, TrustedBy } from '@/components/organisms/TrustedBy'
 import { PreviewCards } from '@/components/organisms/PreviewCards'
 import { breadcrumbList } from '@/lib/jsonld'
 import { getLogoStrip, getSlotSets } from '@/lib/statistics-data'
@@ -60,7 +60,12 @@ export default async function InstitutionsPage() {
           items={content.products.items}
         />
       ) : null}
-      <TrustedBy heading="Trusted by institutions" headingId="inst-trusted-title" logos={logos}>
+      <TrustedBy
+        heading="Trusted by institutions"
+        headingId="inst-trusted-title"
+        link={PARTNERS_LINK}
+        logos={logos}
+      >
         <StatTiles headingId="inst-nums" set={stats.institutions} variant="list" />
       </TrustedBy>
       {content && content.uses.items.length > 0 ? (

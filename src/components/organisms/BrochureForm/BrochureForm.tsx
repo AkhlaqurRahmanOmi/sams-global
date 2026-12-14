@@ -180,13 +180,17 @@ export function BrochureForm({ slug, productSlug, productName, copy, action }: B
 
       <Button
         className="c-brochure-form__submit"
-        disabled={isPending}
+        loading={isPending}
+        loadingLabel="Sending…"
         size="lg"
         type="submit"
         variant="primary"
       >
         {copy.submitLabel}
       </Button>
+      <span className="sr-only" role="status">
+        {isPending ? 'Sending your details…' : ''}
+      </span>
 
       <p className="c-brochure-form__privacy">
         {copy.privacyNote} Read our{' '}

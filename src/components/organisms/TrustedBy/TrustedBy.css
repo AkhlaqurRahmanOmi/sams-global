@@ -24,11 +24,30 @@
   background-color: var(--accent-orange);
 }
 
+.c-trusted-by__title-row {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3) var(--space-6);
+}
+
+.c-trusted-by__link {
+  white-space: nowrap;
+}
+
 .c-trusted-by__heading {
   margin: var(--space-0);
   font-size: var(--fs-section);
   font-weight: var(--fw-semibold);
   line-height: var(--lh-tight);
+}
+
+@media (--bp-md) {
+  .c-trusted-by__title-row {
+    flex-flow: row wrap;
+    align-items: center;
+    justify-content: space-between;
+  }
 }
 
 @media (--bp-lg) {

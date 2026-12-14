@@ -37,8 +37,11 @@ const eslintConfig = [
         { type: 'template', pattern: 'src/components/templates/*' },
         { type: 'lib', pattern: 'src/lib/**' },
         { type: 'content', pattern: 'src/content/**' },
+        // Spec 16: admin UI code. Only the Payload app may import it; the public site never loads it (or `motion`).
+        { type: 'admin', pattern: 'src/payload/admin/**' },
         { type: 'payload', pattern: 'src/payload/**' },
         { type: 'styles', pattern: 'src/styles/**' },
+        { type: 'payload-app', pattern: 'src/app/\\(payload\\)/**' },
         { type: 'app', pattern: 'src/app/**' },
       ],
       'boundaries/include': ['src/**/*'],
@@ -93,8 +96,18 @@ const eslintConfig = [
               },
             },
             {
+              from: { element: { type: 'payload-app' } },
+              allow: {
+                to: { element: { types: ['payload-app', 'lib', 'payload', 'admin', 'styles'] } },
+              },
+            },
+            {
               from: { element: { type: 'payload' } },
               allow: { to: { element: { types: ['lib', 'payload'] } } },
+            },
+            {
+              from: { element: { type: 'admin' } },
+              allow: { to: { element: { types: ['admin', 'lib', 'payload', 'styles'] } } },
             },
             {
               from: { element: { type: 'lib' } },

@@ -1,7 +1,7 @@
 import type { CSSProperties } from 'react'
 
 import { StatFigure } from '@/components/atoms/StatFigure'
-import type { StatSetView } from '@/lib/statistics/set'
+import { illustrativeNote, type StatSetView } from '@/lib/statistics/set'
 
 import './StatTiles.css'
 
@@ -18,7 +18,7 @@ export interface StatTilesProps {
   labelSuffix?: (product: string) => string
 }
 
-/** A set of figures as tiles. Renders nothing when the set is empty (FR-ST-5: illustrative figures are already gone). */
+/** A set of figures as tiles. Renders nothing when the set is empty; illustrative figures get a note (FR-ST-5). */
 export function StatTiles({ set, variant, headingId, labelSuffix }: StatTilesProps) {
   if (set.count === 0) return null
   const one = set.count === 1
@@ -58,6 +58,9 @@ export function StatTiles({ set, variant, headingId, labelSuffix }: StatTilesPro
         ))}
       </ul>
       {set.sharedNote ? <p className="c-stat-tiles__note">{set.sharedNote}</p> : null}
+      {set.illustrative.length ? (
+        <p className="c-stat-tiles__note">{illustrativeNote(set.illustrative)}</p>
+      ) : null}
     </div>
   )
 }

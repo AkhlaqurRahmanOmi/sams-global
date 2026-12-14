@@ -1,7 +1,7 @@
 /**
  * Public statistics and logo strip data (spec 13-statistics). Reads published slots and figures only, as an
- * anonymous visitor (`overrideAccess: false`), so drafts, illustrative and archived figures never appear (FR-ST-5,
- * FR-EV-5). One cached read serves every page; statistics, slots, products and organisations hooks revalidate it.
+ * anonymous visitor (`overrideAccess: false`), so drafts and archived figures never appear (FR-EV-5). Published
+ * illustrative figures appear, marked as illustrative (FR-ST-5 as changed by the human, 2026-12-14). One cached read serves every page; statistics, slots, products and organisations hooks revalidate it.
  */
 import { unstable_cache } from 'next/cache'
 
@@ -15,7 +15,7 @@ import { ORGANISATIONS_CACHE_TAG, STATISTICS_CACHE_TAG } from '@/payload/hooks/r
 
 function toInput(stat: Statistic | string | null | undefined): StatInput | null {
   if (!stat || typeof stat !== 'object') return null
-  if (stat._status !== 'published' || stat.illustrative || stat.archived) return null
+  if (stat._status !== 'published' || stat.archived) return null
   const product =
     stat.product && typeof stat.product === 'object' ? (stat.product as Product) : null
   if (!product) return null
@@ -25,7 +25,7 @@ function toInput(stat: Statistic | string | null | undefined): StatInput | null 
     format: stat.format,
     label: stat.label,
     note: stat.note ?? '',
-    illustrative: false,
+    illustrative: !!stat.illustrative,
     product: product.name,
   }
 }

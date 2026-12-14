@@ -1,5 +1,5 @@
 import { StatFigure } from '@/components/atoms/StatFigure'
-import type { StatSetView } from '@/lib/statistics/set'
+import { illustrativeNote, type StatSetView } from '@/lib/statistics/set'
 
 import './StatGroup.css'
 
@@ -18,13 +18,17 @@ export function StatGroup({ sets, label = 'SAMS in numbers' }: StatGroupProps) {
     })),
   )
   if (rows.length === 0) return null
+  const placeholderNote = illustrativeNote(sets.flatMap((set) => set.illustrative))
   return (
-    <ul aria-label={label} className="c-stat-group" role="list">
-      {rows.map(({ item, note }) => (
-        <li className="c-stat-group__item" key={item.id}>
-          <StatFigure item={item} note={note} showProduct />
-        </li>
-      ))}
-    </ul>
+    <div className="c-stat-group__wrap">
+      <ul aria-label={label} className="c-stat-group" role="list">
+        {rows.map(({ item, note }) => (
+          <li className="c-stat-group__item" key={item.id}>
+            <StatFigure item={item} note={note} showProduct />
+          </li>
+        ))}
+      </ul>
+      {placeholderNote ? <p className="c-stat-group__note">{placeholderNote}</p> : null}
+    </div>
   )
 }

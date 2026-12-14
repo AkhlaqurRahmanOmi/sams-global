@@ -1,0 +1,6 @@
+.c-admin-icon {
+  display: block;
+  width: var(--admin-icon-size);
+  height: var(--admin-icon-size);
+  filter: var(--admin-graphic-filter);
+}

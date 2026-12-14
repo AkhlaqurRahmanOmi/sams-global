@@ -21,6 +21,11 @@
   cursor: not-allowed;
 }
 
+.c-button--loading:disabled {
+  opacity: 1;
+  cursor: progress;
+}
+
 .c-button--md {
   min-height: var(--control-h-md);
   padding: var(--space-2-5) var(--space-5-5);

@@ -1017,7 +1017,7 @@ export interface Statistic {
    */
   note?: string | null;
   /**
-   * A placeholder. Never shown on the live site and cannot be published.
+   * A placeholder figure. Once published and placed, it shows with a note that it is illustrative.
    */
   illustrative?: boolean | null;
   /**

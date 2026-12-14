@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 
 import { formatStat, spokenStat } from '@/lib/statistics/format'
-import { statSet, type StatInput } from '@/lib/statistics/set'
+import { illustrativeNote, statSet, type StatInput } from '@/lib/statistics/set'
 import { productSlotKey, SLOT_FULL_MESSAGE, validateSlot } from '@/lib/statistics/slots'
 
 const NOTE =
@@ -76,21 +76,30 @@ describe('statSet (FR-ST-7, FR-ST-5)', () => {
     expect(set.items.map((i) => i.note)).toEqual([NOTE, 'Different'])
   })
 
-  it('drops illustrative figures', () => {
-    const set = statSet([
-      pay('a', 1, 'number', 'A'),
-      {
-        id: 'm',
-        value: 480,
-        format: 'number',
-        label: 'Agency records managed',
-        illustrative: true,
-        product: 'SAMS Manage',
-      },
-    ])
-    expect(set.count).toBe(1)
-    expect(set.items.map((i) => i.id)).toEqual(['a'])
-    expect(statSet([{ ...pay('x', 85, 'number', 'X'), illustrative: true }]).count).toBe(0)
+  it('keeps illustrative figures and names their products for the note', () => {
+    const manage = {
+      id: 'm',
+      value: 480,
+      format: 'number',
+      label: 'Agency records managed',
+      illustrative: true,
+      product: 'SAMS Manage',
+    }
+    const set = statSet([pay('a', 1, 'number', 'A'), manage])
+    expect(set.items.map((i) => i.id)).toEqual(['a', 'm'])
+    expect(set.illustrative).toEqual(['SAMS Manage'])
+    expect(set.items[1].illustrative).toBe(true)
+    expect(set.items[1].full).toMatch(/\(illustrative figure\)$/)
+    expect(statSet([pay('a', 1, 'number', 'A')]).illustrative).toEqual([])
+  })
+
+  it('words the illustrative note like the prototype', () => {
+    expect(illustrativeNote([])).toBe('')
+    expect(illustrativeNote(['SAMS Manage'])).toBe('SAMS Manage figures are illustrative.')
+    expect(illustrativeNote(['SAMS Manage', 'SAMS Planner', 'SAMS Manage'])).toBe(
+      'SAMS Manage and SAMS Planner figures are illustrative.',
+    )
+    expect(illustrativeNote(['A', 'B', 'C'])).toBe('A, B and C figures are illustrative.')
   })
 })
 
@@ -103,7 +112,7 @@ describe('validateSlot (FR-ST-4, FR-ST-5)', () => {
     const five = ['1', '2', '3', '4', '5'].map((id) => ({ ...ok, id }))
     expect(validateSlot({ maxItems: 4 }, five)).toContain(SLOT_FULL_MESSAGE)
   })
-  it('refuses another product, unpublished, archived, illustrative and duplicates', () => {
+  it('refuses another product, unpublished, archived and duplicates', () => {
     expect(
       validateSlot({ maxItems: 4, productId: 'pay' }, [{ ...ok, productId: 'crm' }])[0],
     ).toMatch(/another product/)
@@ -111,9 +120,7 @@ describe('validateSlot (FR-ST-4, FR-ST-5)', () => {
       /isn't published/,
     )
     expect(validateSlot({ maxItems: 4 }, [{ ...ok, archived: true }])[0]).toMatch(/archived/)
-    expect(validateSlot({ maxItems: 4 }, [{ ...ok, illustrative: true }])[0]).toMatch(
-      /illustrative/,
-    )
+    expect(validateSlot({ maxItems: 4 }, [{ ...ok, illustrative: true }])).toEqual([])
     expect(validateSlot({ maxItems: 4 }, [ok, ok])[0]).toMatch(/only once/)
   })
   it('maps product keys to slot keys', () => {

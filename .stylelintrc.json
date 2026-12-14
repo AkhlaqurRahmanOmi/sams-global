@@ -1,11 +1,29 @@
 {
-  "extends": ["stylelint-config-standard"],
+  "extends": [
+    "stylelint-config-standard"
+  ],
   "rules": {
     "color-no-hex": true,
     "color-named": "never",
-    "function-disallowed-list": ["rgb", "rgba", "hsl", "hsla", "hwb", "lab", "lch", "oklch"],
-    "unit-disallowed-list": ["px", "rem", "em"],
-    "media-feature-name-disallowed-list": ["max-width", "max-height"],
+    "function-disallowed-list": [
+      "rgb",
+      "rgba",
+      "hsl",
+      "hsla",
+      "hwb",
+      "lab",
+      "lch",
+      "oklch"
+    ],
+    "unit-disallowed-list": [
+      "px",
+      "rem",
+      "em"
+    ],
+    "media-feature-name-disallowed-list": [
+      "max-width",
+      "max-height"
+    ],
     "media-feature-range-notation": "prefix",
     "declaration-property-value-allowed-list": {
       "/^(font-family|font-size|font-weight|line-height|z-index|box-shadow|border-radius)$/": [
@@ -18,7 +36,9 @@
   },
   "overrides": [
     {
-      "files": ["src/styles/theme.css"],
+      "files": [
+        "src/styles/theme.css"
+      ],
       "rules": {
         "color-no-hex": null,
         "color-named": null,
@@ -33,9 +53,22 @@
       }
     },
     {
-      "files": ["src/styles/reset.css", "src/styles/base.css"],
+      "files": [
+        "src/styles/reset.css",
+        "src/styles/base.css"
+      ],
       "rules": {
         "selector-max-specificity": null
+      }
+    },
+    {
+      "files": [
+        "src/styles/admin.css"
+      ],
+      "rules": {
+        "selector-max-specificity": "0,3,2",
+        "selector-class-pattern": null,
+        "no-descending-specificity": null
       }
     }
   ]

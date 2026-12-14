@@ -1,0 +1,44 @@
+.c-spinner {
+  flex: none;
+  width: var(--spinner-size-md);
+  height: var(--spinner-size-md);
+  color: currentcolor;
+}
+
+.c-spinner--sm {
+  width: var(--spinner-size-sm);
+  height: var(--spinner-size-sm);
+}
+
+.c-spinner__outer,
+.c-spinner__inner {
+  stroke: currentcolor;
+  stroke-linecap: round;
+  stroke-width: var(--spinner-stroke);
+  transform-origin: center;
+  transform-box: fill-box;
+}
+
+.c-spinner__outer {
+  stroke-dasharray: 68 32;
+  animation: spinner-turn var(--spinner-period) linear infinite;
+}
+
+.c-spinner__inner {
+  opacity: 0.7;
+  stroke-dasharray: 55 45;
+  animation: spinner-turn var(--spinner-period-inner) linear infinite reverse;
+}
+
+@keyframes spinner-turn {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .c-spinner__outer,
+  .c-spinner__inner {
+    animation-duration: var(--spinner-period-reduced);
+  }
+}

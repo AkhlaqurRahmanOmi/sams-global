@@ -7,7 +7,7 @@ import { HomeExpander } from '@/components/organisms/HomeExpander'
 import { InAction } from '@/components/organisms/InAction'
 import { ProductsOverview } from '@/components/organisms/ProductsOverview'
 import { StatGroup } from '@/components/organisms/StatGroup'
-import { TrustedBy } from '@/components/organisms/TrustedBy'
+import { PARTNERS_LINK, TrustedBy } from '@/components/organisms/TrustedBy'
 import { PreviewCards } from '@/components/organisms/PreviewCards'
 import { getPageHero } from '@/lib/hero'
 import { getHomeContent } from '@/lib/home'
@@ -90,7 +90,7 @@ export default async function HomePage({ searchParams }: HomePageProps) {
             products={allProducts}
             selectedKey={selectedPreviewKey}
           />
-          <TrustedBy heading="Trusted by institutions" logos={logos}>
+          <TrustedBy heading="Trusted by institutions" link={PARTNERS_LINK} logos={logos}>
             <StatGroup sets={[stats.homePay, stats.homeManage, stats.homePlanner]} />
           </TrustedBy>
           <ProductsOverview

@@ -27,6 +27,8 @@ import { Testimonials } from './payload/collections/Testimonials'
 import { Users } from './payload/collections/Users'
 import { Navigation } from './payload/globals/Navigation'
 import { SiteSettings } from './payload/globals/SiteSettings'
+import { applyAdminUiToCollection, applyAdminUiToGlobal } from './payload/admin/applyAdminUi'
+import { ADMIN_TRANSLATIONS } from './payload/admin/translations'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -37,6 +39,30 @@ export default buildConfig({
       baseDir: path.resolve(dirname),
     },
     user: Users.slug,
+    // Spec 16: SAMS admin theme, sidebar, Overview, Help, confirmations.
+    components: {
+      providers: [
+        '/payload/admin/AdminFontProvider/AdminFontProvider#AdminFontProvider',
+        '/payload/admin/AdminMotionProvider/AdminMotionProvider#AdminMotionProvider',
+      ],
+      graphics: {
+        Logo: '/payload/admin/Logo/Logo#Logo',
+        Icon: '/payload/admin/Icon/Icon#Icon',
+      },
+      Nav: '/payload/admin/Nav/Nav#Nav',
+      views: {
+        dashboard: { Component: '/payload/admin/Overview/Overview#Overview' },
+        help: { Component: '/payload/admin/Help/Help#Help', path: '/help', exact: true },
+      },
+    },
+    meta: {
+      titleSuffix: '— SAMS Global',
+      icons: [
+        { rel: 'icon', type: 'image/x-icon', url: '/favicon.ico' },
+        { rel: 'icon', type: 'image/png', url: '/icon.png' },
+        { rel: 'apple-touch-icon', type: 'image/png', url: '/apple-touch-icon.png' },
+      ],
+    },
   },
   editor: lexicalEditor(),
   db: postgresAdapter({
@@ -51,6 +77,7 @@ export default buildConfig({
   }),
   // Spec 15 (#30): order and groups as AdminNav.dc.html — Homepage, Pages, Events & Insights,
   // Brochures, Enquiries, Media, Settings, Administration.
+  i18n: { translations: ADMIN_TRANSLATIONS },
   collections: [
     PreviewCards,
     Statistics,
@@ -69,8 +96,8 @@ export default buildConfig({
     Users,
     Roles,
     AuditLog,
-  ],
-  globals: [ProductPreviews, SiteSettings, Navigation],
+  ].map(applyAdminUiToCollection),
+  globals: [ProductPreviews, SiteSettings, Navigation].map(applyAdminUiToGlobal),
   upload: {
     limits: {
       fileSize: MAX_BROCHURE_PDF_BYTES,
