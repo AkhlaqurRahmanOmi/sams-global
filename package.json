@@ -43,6 +43,7 @@
   "devDependencies": {
     "@csstools/postcss-global-data": "^4.0.0",
     "@eslint/eslintrc": "^3.2.0",
+    "@payloadcms/translations": "3.95.0",
     "@playwright/test": "1.63.0",
     "@testing-library/react": "16.3.0",
     "@types/escape-html": "^1.0.2",
