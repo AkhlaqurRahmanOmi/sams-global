@@ -76,6 +76,16 @@
   margin: var(--space-0);
 }
 
+.c-site-footer__admin {
+  color: var(--text-muted-on-inverse);
+  text-decoration: underline;
+  text-underline-offset: var(--underline-offset);
+}
+
+.c-site-footer__admin:hover {
+  color: var(--text-on-inverse);
+}
+
 .c-site-footer__social {
   display: flex;
   flex-wrap: wrap;

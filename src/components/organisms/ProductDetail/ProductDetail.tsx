@@ -1,3 +1,4 @@
+import { Icon } from '@/components/atoms/Icon'
 import type { ProductPageContent } from '@/lib/product-page'
 
 import './ProductDetail.css'
@@ -5,9 +6,17 @@ import './ProductDetail.css'
 export interface ProductDetailProps {
   detail: ProductPageContent['detail']
   headingId?: string
+  /** Product name for the adoption note; the note shows only when `independent` is set (DP-3). */
+  productName?: string
+  independent?: boolean
 }
 
-export function ProductDetail({ detail, headingId = 'detail-title' }: ProductDetailProps) {
+export function ProductDetail({
+  detail,
+  headingId = 'detail-title',
+  productName,
+  independent = false,
+}: ProductDetailProps) {
   if (!detail.heading && !detail.intro && detail.points.length === 0) {
     return null
   }
@@ -32,6 +41,13 @@ export function ProductDetail({ detail, headingId = 'detail-title' }: ProductDet
                 </li>
               ))}
             </ul>
+          ) : null}
+
+          {independent && productName ? (
+            <p className="c-product-detail__independence">
+              <Icon className="c-product-detail__check" name="check-circle" size="md" />
+              <span>{productName} can be adopted on its own, with no integration required.</span>
+            </p>
           ) : null}
         </div>
       </div>

@@ -35,6 +35,7 @@ export function Hero({
   const classes = [
     'c-hero',
     hero.layout === 'narrow' ? 'c-hero--narrow' : '',
+    hero.key === 'home' ? 'c-hero--home' : '',
     hasImage ? '' : 'c-hero--noimg',
     className,
   ]

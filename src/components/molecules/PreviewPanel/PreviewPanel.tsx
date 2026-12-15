@@ -24,13 +24,24 @@ export interface PreviewPanelProps {
   live?: 'off' | 'polite'
   /** Pause / Replay controls (client only). */
   controls?: ReactNode
+  /** "Explore …" link to the product page; off on the product page itself (spec 17, DP-4). */
+  showLink?: boolean
 }
 
 /**
  * One product preview panel (spec 15). Pure markup from a `PreviewView`, so the server (final state)
  * and `PreviewCarousel` (each animation step) render the same thing. Every panel says "Sample data" (FR-ST-9).
  */
-export function PreviewPanel({ view, logo, id, role, labelledBy, live, controls }: PreviewPanelProps) {
+export function PreviewPanel({
+  view,
+  logo,
+  id,
+  role,
+  labelledBy,
+  live,
+  controls,
+  showLink = true,
+}: PreviewPanelProps) {
   return (
     <div
       aria-labelledby={labelledBy}
@@ -134,9 +145,11 @@ export function PreviewPanel({ view, logo, id, role, labelledBy, live, controls 
         ) : (
           <p className="c-preview-panel__footnote">{view.footnote}</p>
         )}
-        <Link className="c-preview-panel__link" href={view.href}>
-          {view.linkLabel} →
-        </Link>
+        {showLink ? (
+          <Link className="c-preview-panel__link" href={view.href}>
+            {view.linkLabel} →
+          </Link>
+        ) : null}
       </div>
 
       {controls ? <div className="c-preview-panel__controls">{controls}</div> : null}

@@ -49,6 +49,6 @@
 
 @media (--bp-md) {
   .c-type-tabs__link {
-    padding: var(--space-2-5) var(--space-5);
+    padding: var(--space-2-5) var(--space-4-5);
   }
 }

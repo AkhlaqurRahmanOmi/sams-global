@@ -41,9 +41,8 @@ export function renderPolicy(key: PolicyKey) {
         <div className="c-legal-band__in">
           <Breadcrumb
             items={[{ label: 'Home', href: '/' }, { label: 'Legal' }]}
-            variant="inverse"
           />
-          <Eyebrow>Legal</Eyebrow>
+          <Eyebrow variant="plain-dark">Legal</Eyebrow>
           <h1 className="c-legal-band__title" id="pol-title">
             {pageTitle}
           </h1>

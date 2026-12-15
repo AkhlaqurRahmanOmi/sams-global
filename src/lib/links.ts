@@ -9,3 +9,9 @@ export function isNonNextHref(href: string): boolean {
     href.startsWith('tel:')
   )
 }
+
+/** Compare two route paths, ignoring query, hash and a trailing slash (`trailingSlash: true`). */
+export function samePath(a: string, b: string): boolean {
+  const norm = (path: string) => (path.split(/[?#]/)[0] ?? '').replace(/\/+$/, '') || '/'
+  return norm(a) === norm(b)
+}

@@ -99,6 +99,7 @@
 
   --ls-heading: -0.02em;
   --ls-eyebrow: 0.12em;
+  --ls-eyebrow-tight: 0.08em;
 
   /* Spacing (4px base grid) */
   --space-0: 0;
@@ -110,9 +111,11 @@
   --space-3: 0.75rem;
   --space-3-5: 0.875rem;
   --space-4: 1rem;
+  --space-4-5: 1.125rem;
   --space-5: 1.25rem;
   --space-5-5: 1.375rem;
   --space-6: 1.5rem;
+  --space-6-5: 1.625rem;
   --space-7: 1.75rem;
   --space-8: 2rem;
   --space-9: 2.25rem;
@@ -238,6 +241,15 @@
   --hero-photo-min-h: 28.75rem;
   --hero-ratio-phone: 16 / 10;
   --hero-copy-max-w: 37.5rem;
+
+  /* Design .hero-in.tall: 300px content + 56px top + 60px bottom padding (content-box). */
+  --hero-tall-min-h: 26rem;
+  --hero-pad-bottom: 3.75rem;
+  --fs-hero-intro: 1.0625rem;
+  --lh-hero-home: 1.08;
+  --lh-hero-intro: 1.55;
+  --lh-hero-intro-home: 1.5;
+  --fs-hero-home-md: min(var(--fs-hero), max(2.5rem, 6.9vh));
   --hero-intro-max-w: 35rem;
   --error-state-max-w: 40rem;
   --fs-error-code: clamp(5rem, 9vw + 2rem, 11rem);
@@ -261,6 +273,10 @@
   --preview-card-ratio: 16 / 9;
   --preview-card-cols: minmax(0, 1fr) minmax(0, 1.2fr);
   --preview-card-media-min-h: 13.75rem;
+  --feature-copy-basis: 30rem;
+  --product-preview-max-w: 35rem;
+  --product-how-main-basis: 26.25rem;
+  --product-how-preview-basis: 27.5rem;
   --hero-blend-pad-y-top: 4rem;
   --hero-blend-pad-y-bottom: 4.25rem;
   --hero-blend-pad-right: 3rem;
@@ -293,6 +309,7 @@
   --audience-card-max-w: 32.5rem;
   --audience-prog-max-w: 35rem;
   --audience-demo-copy-min-w: 27.5rem;
+  --cta-copy-basis: 27.5rem; /* CtaBand copy flex-basis, 440px (ProductPage.dc.html:153) */
 
   /* Contact & form controls */
   --textarea-min-h: 6rem;
@@ -326,6 +343,9 @@
   --about-team-avatar-size: 3.25rem;
   --anchor-scroll-offset: 6.5rem;
   --legal-side-w: 17.5rem;
+  --fs-legal-title: clamp(2rem, 2.4vw + 0.875rem, 2.875rem);
+  --lh-legal-title: 1.12;
+  --legal-title-max-w: 56.25rem;
   --legal-body-max-w: 47.5rem;
   --legal-sticky-top: 5.5rem;
   --legal-toc-max-h: calc(100vh - 13.75rem);
@@ -336,7 +356,11 @@
   --date-tile-mon-pad: 0.3125rem 0.125rem;
   --status-upcoming-bg: #FCEBDD;
   --status-upcoming-fg: #8A4512;
+  --event-featured-edge: #C9671E;
   --tab-bar-border: #B9CCD4;
+  --tab-fg: #4A6470;
+  --tab-pad-bottom: 0.8125rem;
+  --radius-tab: 0.5rem;
   --tab-hover-bg: rgb(255 255 255 / 55%);
   --tab-active-bg: rgb(255 255 255 / 70%);
   --pill-on-dark-bg: rgb(255 255 255 / 15%);

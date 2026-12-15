@@ -6,7 +6,6 @@
 
 .c-event-tabs__nav {
   border-bottom: var(--border-width-thin) solid var(--tab-bar-border);
-  padding-bottom: var(--space-3);
 }
 
 .c-event-tabs__list {
@@ -14,12 +13,12 @@
   margin: var(--space-0);
   padding: var(--space-0);
   display: flex;
-  justify-content: space-between;
-  gap: var(--space-1);
+  justify-content: flex-start;
+  gap: var(--space-0);
 }
 
 .c-event-tabs__item {
-  flex: 1 1 auto;
+  flex: 1 1 0;
   min-width: 0;
   display: flex;
 }
@@ -31,14 +30,16 @@
   justify-content: center;
   text-align: center;
   white-space: nowrap;
-  min-height: var(--control-h-md);
-  padding: var(--space-2);
-  border-radius: var(--radius-pill);
-  font-size: var(--fs-small);
+  min-height: var(--control-h-lg);
+  margin-bottom: calc(var(--border-width-thin) * -1);
+  padding: var(--space-3) var(--space-0-5) var(--tab-pad-bottom);
+  border-bottom: var(--border-width-accent) solid transparent;
+  border-radius: var(--radius-tab) var(--radius-tab) 0 0;
+  font-size: var(--fs-caption);
   font-weight: var(--fw-semibold);
   line-height: var(--lh-tight);
   text-decoration: none;
-  color: var(--text-muted);
+  color: var(--tab-fg);
   background-color: transparent;
   transition:
     background-color var(--duration-fast) var(--ease-standard),
@@ -50,14 +51,11 @@
   background-color: var(--tab-hover-bg);
 }
 
-.c-event-tabs__link--active {
-  background-color: var(--brand-strong);
-  color: var(--text-on-inverse);
-}
-
+.c-event-tabs__link--active,
 .c-event-tabs__link--active:hover {
-  background-color: var(--deep-teal);
-  color: var(--text-on-inverse);
+  color: var(--brand-strong);
+  border-bottom-color: var(--brand-strong);
+  background-color: var(--tab-active-bg);
 }
 
 .c-event-tabs__full {
@@ -121,15 +119,11 @@
     display: none;
   }
 
-  .c-event-tabs__link {
-    font-size: var(--fs-ui);
-    padding: var(--space-2-5) var(--space-3);
-  }
 }
 
 @media (--bp-md) {
   .c-event-tabs__list {
-    gap: var(--space-2);
+    gap: var(--space-1);
   }
 
   .c-event-tabs__item {
@@ -138,7 +132,8 @@
 
   .c-event-tabs__link {
     width: auto;
-    padding: var(--space-2-5) var(--space-4);
+    padding: var(--space-3) var(--space-4-5) var(--tab-pad-bottom);
+    font-size: var(--fs-body);
   }
 
   .c-event-tabs__head-row {

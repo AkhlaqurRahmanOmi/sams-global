@@ -11,3 +11,19 @@
   letter-spacing: var(--ls-eyebrow);
   text-transform: uppercase;
 }
+
+.c-eyebrow--plain,
+.c-eyebrow--plain-dark {
+  padding: var(--space-0);
+  border: 0;
+}
+
+.c-eyebrow--plain {
+  color: var(--text-muted-on-inverse);
+  font-size: var(--fs-caption);
+  letter-spacing: var(--ls-eyebrow-tight);
+}
+
+.c-eyebrow--plain-dark {
+  color: var(--brand-strong);
+}

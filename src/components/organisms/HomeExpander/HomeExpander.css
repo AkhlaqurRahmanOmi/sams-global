@@ -56,10 +56,21 @@
 }
 
 .c-home-expander__cta .c-cta-band__panel {
-  background-color: var(--surface-brand);
   max-width: var(--cta-panel-max-w);
   margin-inline: auto;
   border-radius: var(--radius-2xl);
+}
+
+.c-home-expander__cta .c-cta-band__copy {
+  gap: var(--space-3-5);
+}
+
+.c-home-expander__cta .c-cta-band__heading {
+  font-size: var(--fs-section);
+}
+
+.c-home-expander__cta .c-cta-band__text {
+  font-size: var(--fs-lead);
 }
 
 @media (--bp-md) {

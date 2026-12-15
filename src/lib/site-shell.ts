@@ -121,7 +121,7 @@ function serializeProduct(doc: Product): ShellProduct {
     name: doc.name,
     audience: doc.audience,
     task: doc.task,
-    href: `/products/${doc.slug}`,
+    href: `/products/${doc.slug}/`,
     navOrder: doc.navOrder,
     footerOrder: doc.footerOrder ?? doc.navOrder,
     logo: serializeLogo(doc.logo, doc.name),

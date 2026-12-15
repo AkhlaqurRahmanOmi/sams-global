@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation'
 import { JsonLd } from '@/components/atoms/JsonLd'
 import { ProductPage } from '@/components/templates/ProductPage'
 import { PreviewCards } from '@/components/organisms/PreviewCards'
+import { getPublishedBrochures } from '@/lib/brochures-data'
 import { getPageHero, type HeroData } from '@/lib/hero'
 import { breadcrumbList } from '@/lib/jsonld'
 import { getProductPage, type ProductSummary } from '@/lib/product-page'
@@ -12,6 +13,11 @@ import { productSlotKey } from '@/lib/statistics/slots'
 import { SITE_PAGE_KEYS, type SitePageKey } from '@/payload/fields/hero'
 import { pageMetadata, toSeoImage } from '@/lib/page-metadata'
 import { getPreviewCards } from '@/lib/preview-cards-data'
+import { getProductPreviews } from '@/lib/previews-data'
+import { buildPreviewView } from '@/lib/previews/view'
+import { PREVIEW_KEYS, type PreviewKey } from '@/lib/previews/types'
+import { getSiteShell } from '@/lib/site-shell'
+import { productBrochureLink } from '@/lib/product-brochure'
 
 export const dynamicParams = true
 
@@ -79,11 +85,25 @@ export default async function ProductSlugPage({ params }: ProductRouteProps) {
   }
 
   const slotKey = productSlotKey(data.product.key)
-  const [hero, sets] = await Promise.all([
+  const [hero, sets, brochures, previews, shell] = await Promise.all([
     resolveHeroForProduct(data.product),
     slotKey ? getSlotSets([slotKey]) : Promise.resolve(null),
+    getPublishedBrochures(),
+    getProductPreviews(),
+    getSiteShell(),
   ])
   const numbers = slotKey && sets ? sets[slotKey] : undefined
+  const brochure = productBrochureLink(data.product, brochures)
+  const previewKey = (PREVIEW_KEYS as readonly string[]).includes(data.product.key)
+    ? (data.product.key as PreviewKey)
+    : null
+  const shellProduct = [
+    ...shell.productsByAudience.institutions,
+    ...shell.productsByAudience.agencies,
+  ].find((item) => item.key === data.product.key)
+  const preview = previewKey
+    ? { view: buildPreviewView(previewKey, previews), logo: shellProduct?.logo ?? null }
+    : null
   const audienceCrumb =
     data.product.audience === 'agencies'
       ? { name: 'For agencies', url: '/agencies/' }
@@ -98,7 +118,14 @@ export default async function ProductSlugPage({ params }: ProductRouteProps) {
   return (
     <>
       <JsonLd data={breadcrumbSchema} />
-      <ProductPage hero={hero} numbers={numbers} page={data.page} product={data.product} />
+      <ProductPage
+        brochure={brochure}
+        hero={hero}
+        numbers={numbers}
+        page={data.page}
+        preview={preview}
+        product={data.product}
+      />
       {isSitePageKey(data.product.key) ? (
         <PreviewCards cards={await getPreviewCards(data.product.key)} />
       ) : null}

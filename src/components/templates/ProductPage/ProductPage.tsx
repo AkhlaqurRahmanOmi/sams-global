@@ -1,13 +1,16 @@
 import type { CSSProperties } from 'react'
 
 import type { BreadcrumbItem } from '@/components/molecules/Breadcrumb'
+import type { PreviewPanelLogo } from '@/components/molecules/PreviewPanel'
 import { CtaBand } from '@/components/organisms/CtaBand'
 import { Hero } from '@/components/organisms/Hero'
 import { ProductDetail } from '@/components/organisms/ProductDetail'
 import { ProductHow } from '@/components/organisms/ProductHow'
 import { ProductStart } from '@/components/organisms/ProductStart'
 import type { HeroData } from '@/lib/hero'
+import type { ProductBrochureLink } from '@/lib/product-brochure'
 import type { ProductPageContent, ProductSummary } from '@/lib/product-page'
+import type { PreviewView } from '@/lib/previews/view'
 import type { StatSetView } from '@/lib/statistics/set'
 
 import './ProductPage.css'
@@ -17,6 +20,10 @@ export interface ProductPageProps {
   hero: HeroData
   page: ProductPageContent
   numbers?: StatSetView
+  /** Product brochure, else the SAMS Global brochure (QA-12/15, DP-5). */
+  brochure?: ProductBrochureLink | null
+  /** Static sample-data preview in its final state (DP-4). */
+  preview?: { view: PreviewView; logo: PreviewPanelLogo | null } | null
 }
 
 function formatDemoLabel(productName: string): string {
@@ -24,7 +31,14 @@ function formatDemoLabel(productName: string): string {
   return shortName ? `Book a ${shortName} demo` : 'Book a demo'
 }
 
-export function ProductPage({ product, hero, page, numbers }: ProductPageProps) {
+export function ProductPage({
+  product,
+  hero,
+  page,
+  numbers,
+  brochure,
+  preview,
+}: ProductPageProps) {
   const accentVars = {
     '--accent-main': product.accent.main,
     '--accent-text': product.accent.text,
@@ -55,15 +69,26 @@ export function ProductPage({ product, hero, page, numbers }: ProductPageProps) 
         demoHref={demoHref}
         demoLabel={demoLabel}
         example={page.example}
+        brochure={brochure?.own ? brochure : null}
         how={page.how}
         numbers={numbers}
+        preview={preview}
       />
-      <ProductDetail detail={page.detail} />
+      <ProductDetail
+        detail={page.detail}
+        independent={product.audience === 'institutions'}
+        productName={product.name}
+      />
       <ProductStart start={page.start} />
       <CtaBand
         button={{ href: demoHref, label: demoLabel }}
         heading={`See ${product.name} with your own process`}
-        text="A walkthrough tailored to your team."
+        secondaryButton={brochure ? { href: brochure.href, label: brochure.ctaLabel } : null}
+        text={
+          brochure
+            ? 'A walkthrough tailored to your team, or the brochure to share with colleagues.'
+            : 'A walkthrough tailored to your team.'
+        }
       />
     </div>
   )

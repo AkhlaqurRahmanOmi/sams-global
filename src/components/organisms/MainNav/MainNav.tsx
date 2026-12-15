@@ -15,6 +15,7 @@ import { Button } from '@/components/atoms/Button'
 import { ColourDot } from '@/components/atoms/ColourDot'
 import { Icon } from '@/components/atoms/Icon'
 import { NavItem } from '@/components/molecules/NavItem'
+import { samePath } from '@/lib/links'
 import type { ProductAudience, ShellNavItem, ShellProduct } from '@/lib/site-shell'
 
 import './MainNav.css'
@@ -40,11 +41,11 @@ function isRouteActive(
   if (itemPath === '/') {
     return pathname === '/'
   }
-  if (pathname === itemPath || pathname.startsWith(`${itemPath}/`)) {
+  if (samePath(pathname, itemPath) || pathname.startsWith(`${itemPath.replace(/\/$/, '')}/`)) {
     return true
   }
   if (item.productMenu !== 'none') {
-    return productsByAudience[item.productMenu].some((product) => pathname === product.href)
+    return productsByAudience[item.productMenu].some((product) => samePath(pathname, product.href))
   }
   return false
 }
@@ -205,7 +206,7 @@ export function MainNav({ logo, items, demoHref, productsByAudience }: MainNavPr
             )
           }
 
-          const isProductCurrent = products.some((product) => pathname === product.href)
+          const isProductCurrent = products.some((product) => samePath(pathname, product.href))
           const subOpen = item.id in mobileOpenMenus ? mobileOpenMenus[item.id] : isProductCurrent
           const subPanelId = `nav-mdd-${item.id}`
 
@@ -254,7 +255,7 @@ export function MainNav({ logo, items, demoHref, productsByAudience }: MainNavPr
                   id={subPanelId}
                 >
                   {products.map((product) => {
-                    const isProductActive = pathname === product.href
+                    const isProductActive = samePath(pathname, product.href)
                     return (
                       <li key={product.id}>
                         <Link

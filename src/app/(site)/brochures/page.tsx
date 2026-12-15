@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 
+import { Eyebrow } from '@/components/atoms/Eyebrow'
 import { JsonLd } from '@/components/atoms/JsonLd'
 import { BrochureGroup } from '@/components/organisms/BrochureGroup'
 import { FeaturedBrochure } from '@/components/organisms/FeaturedBrochure'
@@ -43,11 +44,6 @@ export default async function BrochuresPage() {
 
   const grouped = groupBrochures(brochures, shell.productsByAudience)
 
-  const heroWithEyebrow = {
-    ...hero,
-    eyebrow: hero.eyebrow ?? 'Brochures',
-  }
-
   const breadcrumbSchema = breadcrumbList([
     { name: 'Home', url: '/' },
     { name: hero.name, url: '/brochures/' },
@@ -56,7 +52,11 @@ export default async function BrochuresPage() {
   return (
     <>
       <JsonLd data={breadcrumbSchema} />
-      <Hero hero={heroWithEyebrow} titleId="brochures-hero-title" />
+      <Hero
+        badge={<Eyebrow variant="plain">{hero.eyebrow ?? 'Brochures'}</Eyebrow>}
+        hero={hero}
+        titleId="brochures-hero-title"
+      />
       {grouped.featured ? (
         <FeaturedBrochure brochure={grouped.featured} featuredLabel={content.featuredLabel} />
       ) : null}

@@ -3,6 +3,7 @@ import type { FocusEventHandler, KeyboardEventHandler } from 'react'
 
 import { ColourDot } from '@/components/atoms/ColourDot'
 import { Icon } from '@/components/atoms/Icon'
+import { samePath } from '@/lib/links'
 import type { ShellNavItem, ShellProduct } from '@/lib/site-shell'
 
 import './NavItem.css'
@@ -45,7 +46,7 @@ export function NavItem({
     )
   }
 
-  const isProductCurrent = products.some((product) => activePathname === product.href)
+  const isProductCurrent = products.some((product) => samePath(activePathname, product.href))
   const wrapperClassName = ['c-nav-item', isOpen ? 'c-nav-item--open' : '']
     .filter(Boolean)
     .join(' ')
@@ -73,7 +74,7 @@ export function NavItem({
         <div className="c-nav-item__panel-inner">
           <p className="c-nav-item__panel-heading">{item.menuHeading}</p>
           {products.map((product) => {
-            const isProductActive = activePathname === product.href
+            const isProductActive = samePath(activePathname, product.href)
             return (
               <Link
                 key={product.id}

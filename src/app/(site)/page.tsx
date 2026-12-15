@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 
 import { JsonLd } from '@/components/atoms/JsonLd'
 import { DoorCard, DoorCardGrid } from '@/components/molecules/DoorCard'
+import { FeatureLink } from '@/components/molecules/FeatureLink'
 import { Hero } from '@/components/organisms/Hero'
 import { HomeExpander } from '@/components/organisms/HomeExpander'
 import { InAction } from '@/components/organisms/InAction'
@@ -9,7 +10,11 @@ import { ProductsOverview } from '@/components/organisms/ProductsOverview'
 import { StatGroup } from '@/components/organisms/StatGroup'
 import { PARTNERS_LINK, TrustedBy } from '@/components/organisms/TrustedBy'
 import { PreviewCards } from '@/components/organisms/PreviewCards'
+import { getPublishedBrochures } from '@/lib/brochures-data'
+import { todayIn } from '@/lib/events/dates'
+import { getPublishedEvents } from '@/lib/events-data'
 import { getPageHero } from '@/lib/hero'
+import { pickFeatured } from '@/lib/home/featured'
 import { getHomeContent } from '@/lib/home'
 import { organization, website } from '@/lib/jsonld'
 import { pageMetadata, toSeoImage } from '@/lib/page-metadata'
@@ -36,7 +41,8 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function HomePage({ searchParams }: HomePageProps) {
-  const [{ preview }, hero, home, shell, stats, logos, previews, cards] = await Promise.all([
+  const [{ preview }, hero, home, shell, stats, logos, previews, cards, events, brochures] =
+    await Promise.all([
     searchParams,
     getPageHero('home'),
     getHomeContent(),
@@ -45,7 +51,10 @@ export default async function HomePage({ searchParams }: HomePageProps) {
     getLogoStrip(),
     getProductPreviews(),
     getPreviewCards('home'),
+    getPublishedEvents(),
+    getPublishedBrochures(),
   ])
+  const featured = pickFeatured(events, brochures, todayIn())
 
   const organizationSchema = organization(shell.settings)
   const websiteSchema = website(SITE_NAME)
@@ -92,6 +101,7 @@ export default async function HomePage({ searchParams }: HomePageProps) {
           />
           <TrustedBy heading="Trusted by institutions" link={PARTNERS_LINK} logos={logos}>
             <StatGroup sets={[stats.homePay, stats.homeManage, stats.homePlanner]} />
+            {featured ? <FeatureLink card={featured} /> : null}
           </TrustedBy>
           <ProductsOverview
             agencyProducts={shell.productsByAudience.agencies}

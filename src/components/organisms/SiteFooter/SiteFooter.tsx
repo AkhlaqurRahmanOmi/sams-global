@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import { Fragment } from 'react'
 
 import { Logo } from '@/components/atoms/Logo'
@@ -119,7 +120,12 @@ export function SiteFooter({ settings, columns, legal, productsByAudience }: Sit
       </div>
 
       <div className="c-site-footer__bottom">
-        <p className="c-site-footer__copyright">© {settings.companyName}</p>
+        <p className="c-site-footer__copyright">
+          © {settings.companyName} ·{' '}
+          <Link className="c-site-footer__admin" href="/admin" prefetch={false}>
+            Admin
+          </Link>
+        </p>
         <div className="c-site-footer__social">
           {settings.social.map((item) => (
             <TextLink
