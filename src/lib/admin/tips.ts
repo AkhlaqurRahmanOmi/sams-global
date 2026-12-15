@@ -21,6 +21,8 @@ export const TIPS: Record<string, Tip> = {
   media: { text: 'Photos and logos. Always add alt text.', guide: 'pages-hero-image' },
   users: { text: 'Who can sign in and what they can do.', guide: 'users-roles' },
   roles: { text: 'Roles set what people can edit and publish in each area.', guide: 'users-roles' },
+  'crm-pricing': { text: 'Prices and plans on the SAMS CRM pricing and free-trial pages. Changes stay a draft until you publish.', guide: 'pages-edit' },
+  'crm-trials': { text: 'Free-trial requests for SAMS CRM. Set up the account, then mark the request "Set up". Personal data: export only what you need.', guide: 'enquiries-export' },
   'product-previews': { text: 'The “See SAMS in action” samples on the homepage.', guide: 'previews' },
 }
 

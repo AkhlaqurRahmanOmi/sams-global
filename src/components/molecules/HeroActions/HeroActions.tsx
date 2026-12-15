@@ -7,6 +7,8 @@ import './HeroActions.css'
 export interface HeroActionsProps {
   primary: HeroButton | null
   secondary: HeroButton | null
+  /** More outline buttons after the secondary one (spec 18: CRM "See pricing", "Start a free trial"). */
+  extraButtons?: ReadonlyArray<HeroButton>
   className?: string
 }
 
@@ -24,8 +26,13 @@ function renderButtonLabel(button: HeroButton) {
   )
 }
 
-export function HeroActions({ primary, secondary, className }: HeroActionsProps) {
-  if (!primary && !secondary) {
+export function HeroActions({
+  primary,
+  secondary,
+  extraButtons = [],
+  className,
+}: HeroActionsProps) {
+  if (!primary && !secondary && extraButtons.length === 0) {
     return null
   }
 
@@ -43,6 +50,11 @@ export function HeroActions({ primary, secondary, className }: HeroActionsProps)
           {renderButtonLabel(secondary)}
         </Button>
       ) : null}
+      {extraButtons.map((button) => (
+        <Button href={button.href} key={button.href} size="lg" variant="outline-inverse">
+          {renderButtonLabel(button)}
+        </Button>
+      ))}
     </div>
   )
 }

@@ -33,6 +33,7 @@ async function allCollections(): Promise<CollectionConfig[]> {
     (await import('@/payload/collections/BrochureFiles')).BrochureFiles,
     (await import('@/payload/collections/BrochureRequests')).BrochureRequests,
     (await import('@/payload/collections/Submissions')).Submissions,
+    (await import('@/payload/collections/CrmTrials')).CrmTrials,
     (await import('@/payload/collections/Media')).Media,
     (await import('@/payload/collections/Users')).Users,
     (await import('@/payload/collections/Roles')).Roles,
@@ -43,6 +44,7 @@ async function allCollections(): Promise<CollectionConfig[]> {
 async function allGlobals(): Promise<GlobalConfig[]> {
   return [
     (await import('@/payload/globals/ProductPreviews')).ProductPreviews,
+    (await import('@/payload/globals/CrmPricing')).CrmPricing,
     (await import('@/payload/globals/SiteSettings')).SiteSettings,
     (await import('@/payload/globals/Navigation')).Navigation,
   ]

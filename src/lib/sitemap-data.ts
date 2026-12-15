@@ -1,5 +1,6 @@
 import type { MetadataRoute } from 'next'
 
+import { CRM_PRICING_PATH, CRM_SLUG, CRM_TRIAL_PATH } from './crm-pricing/routes'
 import { POLICIES } from './policies'
 import { getPayloadClient } from './payload'
 import { canonicalPath } from './seo'
@@ -26,7 +27,7 @@ export async function getSitemapRecords(): Promise<SitemapRecord[]> {
   const payload = await getPayloadClient()
   const published = { _status: { equals: 'published' } } as const
 
-  const [products, events, brochures] = await Promise.all([
+  const [products, events, brochures, crmPricing] = await Promise.all([
     payload.find({
       collection: 'products',
       depth: 0,
@@ -60,10 +61,22 @@ export async function getSitemapRecords(): Promise<SitemapRecord[]> {
       select: { slug: true, updatedAt: true },
       where: published,
     }),
+    payload.findGlobal({ slug: 'crm-pricing', depth: 0, draft: false }).catch(() => null),
   ])
+
+  // Spec 18 (CL-2): the CRM pricing and trial pages exist while the product and the pricing are published.
+  const crm = products.docs.find((doc) => doc.slug === CRM_SLUG)
+  const crmPages: SitemapRecord[] =
+    crm && crmPricing?.plans?.length
+      ? [
+          { path: CRM_PRICING_PATH, updatedAt: crmPricing.updatedAt ?? crm.updatedAt },
+          { path: CRM_TRIAL_PATH, updatedAt: crmPricing.updatedAt ?? crm.updatedAt },
+        ]
+      : []
 
   return [
     ...products.docs.map((doc) => ({ path: `/products/${doc.slug}/`, updatedAt: doc.updatedAt })),
+    ...crmPages,
     ...events.docs.map((doc) => ({
       path: `/events-and-insights/${doc.slug}/`,
       updatedAt: doc.updatedAt,

@@ -157,3 +157,24 @@ export const brochureRequestsExport = csvExportEndpoint({
     { header: 'Organisation', value: (r) => r.organisation },
   ],
 })
+
+export const crmTrialsExport = csvExportEndpoint({
+  collection: 'crm-trials',
+  permission: 'crmTrials.export',
+  columns: [
+    { header: 'Received', value: (r) => r.createdAt },
+    { header: 'Status', value: (r) => r.status },
+    { header: 'Agency', value: (r) => r.agency },
+    { header: 'City', value: (r) => r.city },
+    { header: 'Country', value: (r) => r.countryName },
+    { header: 'Staff', value: (r) => r.staffSize },
+    { header: 'Website', value: (r) => r.website },
+    { header: 'First name', value: (r) => r.firstName },
+    { header: 'Last name', value: (r) => r.lastName },
+    { header: 'Job title', value: (r) => r.jobTitle },
+    { header: 'Email', value: (r) => r.email },
+    { header: 'Phone', value: (r) => r.phone },
+    { header: 'Terms accepted', value: (r) => r.termsAcceptedAt },
+    { header: 'Source', value: (r) => r.source },
+  ],
+})

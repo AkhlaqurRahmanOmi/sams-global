@@ -8,6 +8,11 @@
   padding-block: var(--section-pad-y-sm);
 }
 
+/* Spec 18: after a tinted section the band needs its own top space (CrmPricing.dc.html:189, 56px / 72px). */
+.c-cta-band--spaced {
+  padding-top: var(--section-pad-y-sm);
+}
+
 .c-cta-band--teal {
   background-color: var(--section-teal-bg);
   color: var(--section-teal-fg);
@@ -114,6 +119,11 @@
 
   .c-cta-band--light {
     padding-block: var(--section-pad-y-md);
+  }
+
+  .c-cta-band--spaced {
+    padding-top: var(--section-pad-y-md);
+    padding-bottom: var(--space-18);
   }
 
   .c-cta-band__panel {

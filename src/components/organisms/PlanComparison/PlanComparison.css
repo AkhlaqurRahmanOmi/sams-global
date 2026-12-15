@@ -1,0 +1,109 @@
+.c-plan-comparison {
+  background-color: var(--section-white-bg);
+  color: var(--section-white-fg);
+}
+
+.c-plan-comparison__inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  padding-block: var(--section-pad-y-sm);
+}
+
+.c-plan-comparison__heading {
+  margin: var(--space-0);
+  font-weight: var(--fw-semibold);
+}
+
+.c-plan-comparison__scroll {
+  overflow-x: auto;
+  border-radius: var(--radius-lg);
+}
+
+.c-plan-comparison__table {
+  width: 100%;
+  min-width: var(--table-min-w);
+  border-collapse: collapse;
+  background-color: var(--surface-raised);
+  font-size: var(--fs-caption);
+}
+
+.c-plan-comparison__caption {
+  padding-bottom: var(--space-2-5);
+  background-color: var(--section-white-bg);
+  color: var(--text-muted);
+  font-size: var(--fs-caption);
+  text-align: left;
+}
+
+.c-plan-comparison__table th,
+.c-plan-comparison__table td {
+  padding: var(--table-cell-pad-y) var(--table-cell-pad-x);
+  border-bottom: var(--border-hairline);
+  text-align: left;
+  vertical-align: middle;
+}
+
+.c-plan-comparison__table thead th {
+  background-color: var(--deep-ink);
+  color: var(--text-on-inverse);
+  font-weight: var(--fw-semibold);
+}
+
+.c-plan-comparison__table .c-plan-comparison__plan-head,
+.c-plan-comparison__table .c-plan-comparison__cell {
+  width: var(--table-plan-col-w);
+  text-align: center;
+}
+
+.c-plan-comparison__plan-price {
+  color: var(--table-head-sub-fg);
+  font-size: var(--fs-small);
+  font-weight: var(--fw-regular);
+}
+
+.c-plan-comparison__table .c-plan-comparison__feature {
+  font-weight: var(--fw-regular);
+}
+
+.c-plan-comparison__table .c-plan-comparison__group {
+  background-color: var(--surface-muted);
+  color: var(--brand-strong);
+  font-size: var(--fs-small);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--ls-eyebrow-tight);
+  text-transform: uppercase;
+}
+
+.c-plan-comparison__yes {
+  vertical-align: middle;
+  color: var(--ok-fg);
+}
+
+.c-plan-comparison__no {
+  color: var(--table-no-fg);
+}
+
+.c-plan-comparison__value {
+  font-weight: var(--fw-semibold);
+}
+
+@media (--bp-md) {
+  .c-plan-comparison__inner {
+    padding-block: var(--section-pad-y-md);
+  }
+
+  .c-plan-comparison__table {
+    font-size: var(--fs-ui);
+  }
+
+  .c-plan-comparison__table th,
+  .c-plan-comparison__table td {
+    padding: var(--table-cell-pad-y-lg) var(--table-cell-pad-x-lg);
+  }
+
+  .c-plan-comparison__table .c-plan-comparison__plan-head,
+  .c-plan-comparison__table .c-plan-comparison__cell {
+    width: var(--table-plan-col-w-lg);
+  }
+}

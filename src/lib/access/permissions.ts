@@ -47,6 +47,14 @@ const DATA_PERMISSIONS: PermissionDef[] = [
   { key: 'brochureRequests.view', label: 'View brochure requests', group: 'data' },
   { key: 'brochureRequests.export', label: 'Export brochure requests', group: 'data' },
   { key: 'brochureRequests.delete', label: 'Delete brochure requests', group: 'data' },
+  {
+    key: 'crmTrials.view',
+    label: 'View SAMS CRM trial requests',
+    group: 'data',
+    help: 'Also lets them change a request’s status.',
+  },
+  { key: 'crmTrials.export', label: 'Export SAMS CRM trial requests', group: 'data' },
+  { key: 'crmTrials.delete', label: 'Delete SAMS CRM trial requests', group: 'data' },
 ]
 
 const ADMIN_PERMISSIONS: PermissionDef[] = [

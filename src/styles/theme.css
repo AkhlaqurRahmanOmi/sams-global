@@ -401,6 +401,47 @@
   --logo-strip-tile-max-w: 15.9375rem;
   --logo-strip-name-h: 4.75rem;
 
+  /* SAMS CRM pricing (spec 18, CrmPricing.dc.html). Phone values first (mobile-first, design 600px rule). */
+  --fs-plan-name: 1.5rem;
+  --fs-price: 2.375rem;
+  --fs-price-lg: 2.75rem;
+  --fs-price-custom: 2.125rem;
+  --fs-estimate: 2.5rem;
+  --plan-fit-min-h: 3.2em;
+  --plan-badge-offset: -0.8125rem;
+  --plan-check-size: 1.125rem;
+  --plan-check-nudge: 0.25rem;
+  --estimator-cols: minmax(0, 1.1fr) minmax(0, 1fr);
+  --stepper-size: 2.75rem;
+  --stepper-input-w: 5.625rem;
+  --fs-stepper: 1.375rem;
+  --table-cell-pad-y: 0.6875rem;
+  --table-cell-pad-x: 0.625rem;
+  --table-cell-pad-y-lg: 0.8125rem;
+  --table-cell-pad-x-lg: 1.125rem;
+  --table-plan-col-w: 24%;
+  --table-plan-col-w-lg: 22%;
+  --table-min-w: 20.5rem;
+  --table-check-size: 1.25rem;
+  --table-no-fg: #6B7C83;
+  --table-head-sub-fg: #D9E4E9;
+  --faq-max-w: 53.75rem;
+  --faq-answer-max-w: 70ch;
+  --plan-custom-muted: #D9E4E9;
+
+  /* SAMS CRM free trial (spec 18, CrmTrial.dc.html). */
+  --trial-cols: minmax(0, 1.35fr) minmax(0, 1fr);
+  --trial-card-pad: 1.375rem;
+  --trial-card-pad-lg: 2rem;
+  --trial-help-edge: inset 0 0.25rem 0 var(--accent-orange);
+  --trial-help-focus: #F6C89B;
+  --trial-step-badge: 2.25rem;
+  --trial-steps-small-badge: 1.875rem;
+  --trial-check-size: 1.25rem;
+  --trial-hero-max-w: 51.25rem;
+  --trial-hero-text-max-w: 42.5rem;
+  --trial-guide-intro-max-w: 47.5rem;
+
   /* Admin (spec 16). Design tokens for the Payload admin; src/styles/admin.css maps Payload's own
      variables onto these. Neutral ramp is teal-tinted (white → deep ink); Payload inverts it for dark. */
   --admin-base-0: #FFFFFF;

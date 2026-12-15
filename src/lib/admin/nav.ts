@@ -41,6 +41,7 @@ export const NAV_GROUPS: readonly { label: string; items: readonly string[] }[] 
       'collection:products',
       'collection:organisations',
       'collection:testimonials',
+      'global:crm-pricing',
     ],
   },
   {
@@ -51,7 +52,7 @@ export const NAV_GROUPS: readonly { label: string; items: readonly string[] }[] 
     label: 'Brochures',
     items: ['collection:brochures', 'collection:brochure-files', 'collection:brochure-requests'],
   },
-  { label: 'Enquiries', items: ['collection:submissions'] },
+  { label: 'Enquiries', items: ['collection:submissions', 'collection:crm-trials'] },
   { label: 'Media', items: ['collection:media'] },
   { label: 'Settings', items: ['global:site-settings', 'global:navigation'] },
   {

@@ -19,7 +19,11 @@ export interface CtaBandProps {
     label: string
     href: string
   } | null
+  /** More outline buttons after the secondary one (spec 18, CL-1: CRM "See pricing", "Start a free trial"). */
+  extraButtons?: ReadonlyArray<{ label: string; href: string }>
   variant?: 'brand' | 'light' | 'teal'
+  /** Adds top space, for a band that follows a tinted section (spec 18 pricing page). */
+  spaced?: boolean
   contact?: CtaBandContact | null
   id?: string
   headingId?: string
@@ -31,7 +35,9 @@ export function CtaBand({
   text,
   button,
   secondaryButton,
+  extraButtons = [],
   variant = 'brand',
+  spaced = false,
   contact,
   id,
   headingId = 'cta-band-title',
@@ -41,6 +47,7 @@ export function CtaBand({
     'c-cta-band',
     variant === 'light' ? 'c-cta-band--light' : '',
     variant === 'teal' ? 'c-cta-band--teal' : '',
+    spaced ? 'c-cta-band--spaced' : '',
     className,
   ]
     .filter(Boolean)
@@ -78,19 +85,22 @@ export function CtaBand({
                 ) : null}
               </p>
             </div>
-          ) : secondaryButton ? (
+          ) : secondaryButton || extraButtons.length ? (
             <div className="c-cta-band__buttons">
               <Button className="c-cta-band__btn" href={button.href} size="lg" variant="accent">
                 {button.label}
               </Button>
-              <Button
-                className="c-cta-band__btn"
-                href={secondaryButton.href}
-                size="lg"
-                variant={variant === 'light' ? 'outline' : 'outline-inverse'}
-              >
-                {secondaryButton.label}
-              </Button>
+              {[...(secondaryButton ? [secondaryButton] : []), ...extraButtons].map((item) => (
+                <Button
+                  className="c-cta-band__btn"
+                  href={item.href}
+                  key={item.href}
+                  size="lg"
+                  variant={variant === 'light' ? 'outline' : 'outline-inverse'}
+                >
+                  {item.label}
+                </Button>
+              ))}
             </div>
           ) : (
             <Button className="c-cta-band__btn" href={button.href} size="lg" variant="accent">

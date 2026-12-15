@@ -18,7 +18,7 @@ Make every public page match its design artboard at 1440px, with phone layouts d
 - **Out:**
   - Content an editor adds in the admin (list under "Content, not code").
   - The Agent Maturity Programme page (#11, blocked by Q-10). The footer link points to the external site for now.
-  - New CRM pricing and free-trial pages. The design has them, but no Task Breakdown row does. They need their own spec, and their buttons stay out until then.
+  - New CRM pricing and free-trial pages. The design has them, but no Task Breakdown row does. They need their own spec, and their buttons stay out until then. (Superseded 2026-12-15: spec 18 adds both pages and the buttons, CL-1.)
   - Page builder, email, video testimonials.
 
 ## Requirements
@@ -98,7 +98,7 @@ IDs `QA-n` are the QA sheet's "No" column. IDs `DP-n` are new findings from the 
 | --- | --- |
 | One spec for all QA parity fixes | Each fix is small and touches closed specs; one spec keeps the QA sheet traceable. |
 | Featured slot follows the design rule (next event, else brochure) | Matches `S.featuredCard`; no new admin field. |
-| CRM pricing and free-trial buttons stay out | Their target pages are not built; a dead button is worse than none. |
+| CRM pricing and free-trial buttons stay out | Their target pages are not built; a dead button is worse than none. Superseded by spec 18 (CL-1). |
 | Product adoption note is derived from the product name and audience | Same rule as the design; no schema change. The institutions note is the existing CMS field. |
 
 ## Open questions (flag, don't guess)

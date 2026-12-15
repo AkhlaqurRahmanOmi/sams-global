@@ -1,0 +1,213 @@
+.c-crm-trial-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6-5);
+}
+
+.c-crm-trial-form__req,
+.c-crm-trial-form__note {
+  margin: var(--space-0);
+  color: var(--text-muted);
+  font-size: var(--fs-caption);
+}
+
+.c-crm-trial-form__note {
+  font-size: var(--fs-small);
+}
+
+.c-crm-trial-form__summary {
+  padding: var(--space-3-5) var(--space-4-5);
+  border: var(--border-width-thick) solid var(--alert-fg);
+  border-radius: var(--radius-panel);
+  background-color: var(--alert-bg);
+}
+
+.c-crm-trial-form__summary:focus {
+  outline: none;
+}
+
+.c-crm-trial-form__summary:focus-visible {
+  outline: var(--border-width-thick) solid var(--focus-ring);
+  outline-offset: var(--space-1);
+}
+
+.c-crm-trial-form__summary-title {
+  margin: var(--space-0) var(--space-0) var(--space-1-5);
+  color: var(--alert-fg);
+  font-weight: var(--fw-semibold);
+}
+
+.c-crm-trial-form__summary-list {
+  margin: var(--space-0);
+  padding-left: var(--space-5);
+}
+
+.c-crm-trial-form__summary-link {
+  color: var(--alert-fg);
+  text-decoration: underline;
+  text-underline-offset: var(--underline-offset);
+}
+
+.c-crm-trial-form__group {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+  min-width: var(--space-0);
+  margin: var(--space-0);
+  padding: var(--space-0);
+  border: var(--space-0);
+}
+
+.c-crm-trial-form__legend {
+  margin-bottom: var(--space-3);
+  padding: var(--space-0);
+  font-size: var(--fs-lead);
+  font-weight: var(--fw-semibold);
+}
+
+.c-crm-trial-form__field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1-5);
+}
+
+.c-crm-trial-form__label {
+  font-size: var(--fs-ui);
+  font-weight: var(--fw-semibold);
+}
+
+.c-crm-trial-form__optional {
+  color: var(--text-muted);
+  font-weight: var(--fw-regular);
+}
+
+.c-crm-trial-form__hint {
+  color: var(--text-muted);
+  font-size: var(--fs-small);
+}
+
+.c-crm-trial-form__terms {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1-5);
+}
+
+.c-crm-trial-form__check {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+
+.c-crm-trial-form__checkbox {
+  flex: none;
+  width: var(--trial-check-size);
+  height: var(--trial-check-size);
+  margin: var(--space-0-5) var(--space-0) var(--space-0);
+  accent-color: var(--brand-strong);
+}
+
+/* CrmTrial.dc.html:28: an invalid field gets a 2px border. */
+.c-crm-trial-form__field [aria-invalid='true'] {
+  border-width: var(--border-width-thick);
+}
+
+.c-crm-trial-form__check-label {
+  font-size: var(--fs-ui);
+}
+
+.c-crm-trial-form__link {
+  color: var(--brand-strong);
+  text-decoration: underline;
+  text-underline-offset: var(--underline-offset);
+}
+
+.c-crm-trial-form__save-error {
+  margin: var(--space-0);
+  padding: var(--space-2-5) var(--space-3-5);
+  border-radius: var(--radius-md);
+  background-color: var(--alert-bg);
+  color: var(--alert-fg);
+  font-size: var(--fs-caption);
+  font-weight: var(--fw-semibold);
+}
+
+.c-crm-trial-form__submit {
+  width: 100%;
+}
+
+.c-crm-trial-form__done {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3-5);
+}
+
+.c-crm-trial-form__done:focus {
+  outline: none;
+}
+
+.c-crm-trial-form__done-title {
+  margin: var(--space-0);
+  color: var(--ok-fg);
+  font-size: var(--fs-title-sm);
+  line-height: var(--lh-tight);
+}
+
+.c-crm-trial-form__done-text {
+  margin: var(--space-0);
+}
+
+.c-crm-trial-form__steps {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  margin: var(--space-0);
+  padding: var(--space-0);
+  list-style: none;
+  counter-reset: ct-step;
+}
+
+.c-crm-trial-form__step {
+  position: relative;
+  padding-left: var(--space-11);
+  counter-increment: ct-step;
+}
+
+.c-crm-trial-form__step::before {
+  content: counter(ct-step);
+  position: absolute;
+  top: var(--space-0);
+  left: var(--space-0);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--trial-steps-small-badge);
+  height: var(--trial-steps-small-badge);
+  border-radius: var(--radius-round);
+  background-color: var(--surface-muted);
+  color: var(--deep-teal);
+  font-size: var(--fs-caption);
+  font-weight: var(--fw-bold);
+}
+
+.c-crm-trial-form__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+@media (--bp-sm) {
+  .c-crm-trial-form__submit {
+    width: auto;
+    align-self: flex-start;
+  }
+}
+
+@media (--bp-md) {
+  .c-crm-trial-form__group {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .c-crm-trial-form__field--full {
+    grid-column: 1 / -1;
+  }
+}

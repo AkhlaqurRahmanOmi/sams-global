@@ -26,3 +26,8 @@
 .c-text-link--inverse-muted:hover {
   color: var(--text-on-inverse);
 }
+
+.c-text-link--underline {
+  text-decoration: underline;
+  text-underline-offset: var(--underline-offset);
+}

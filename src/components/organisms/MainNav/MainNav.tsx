@@ -45,7 +45,11 @@ function isRouteActive(
     return true
   }
   if (item.productMenu !== 'none') {
-    return productsByAudience[item.productMenu].some((product) => samePath(pathname, product.href))
+    // A product's sub-pages (spec 18: /products/sams-crm/pricing/) keep the audience item active (CP-1).
+    return productsByAudience[item.productMenu].some((product) => {
+      const productPath = getItemPathname(product.href).replace(/\/$/, '')
+      return samePath(pathname, product.href) || pathname.startsWith(`${productPath}/`)
+    })
   }
   return false
 }

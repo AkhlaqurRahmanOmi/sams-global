@@ -13,6 +13,7 @@ import * as migration_20261211_105742_access from './20261211_105742_access';
 import * as migration_20261211_121612_statistics from './20261211_121612_statistics';
 import * as migration_20261213_052038_seo from './20261213_052038_seo';
 import * as migration_20261213_063300_cms_core from './20261213_063300_cms_core';
+import * as migration_20261215_124950_crm_pricing_trial from './20261215_124950_crm_pricing_trial';
 
 export const migrations = [
   {
@@ -88,6 +89,11 @@ export const migrations = [
   {
     up: migration_20261213_063300_cms_core.up,
     down: migration_20261213_063300_cms_core.down,
-    name: '20261213_063300_cms_core'
+    name: '20261213_063300_cms_core',
+  },
+  {
+    up: migration_20261215_124950_crm_pricing_trial.up,
+    down: migration_20261215_124950_crm_pricing_trial.down,
+    name: '20261215_124950_crm_pricing_trial'
   },
 ];

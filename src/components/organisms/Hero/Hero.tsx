@@ -5,7 +5,7 @@ import { Breadcrumb, type BreadcrumbItem } from '@/components/molecules/Breadcru
 import { HeroActions } from '@/components/molecules/HeroActions'
 import { HeroPicture } from '@/components/molecules/HeroPicture'
 import { MQ_MD } from '@/lib/breakpoints'
-import type { HeroData } from '@/lib/hero'
+import type { HeroButton, HeroData } from '@/lib/hero'
 
 import './Hero.css'
 
@@ -15,6 +15,8 @@ export interface HeroProps {
   badge?: ReactNode
   subtitle?: string | null
   titleId?: string
+  /** Outline buttons after the hero's own two (spec 18: CRM only). */
+  extraButtons?: ReadonlyArray<HeroButton>
   className?: string
   children?: ReactNode
 }
@@ -25,6 +27,7 @@ export function Hero({
   badge,
   subtitle,
   titleId = 'hero-title',
+  extraButtons,
   className,
   children,
 }: HeroProps) {
@@ -69,7 +72,11 @@ export function Hero({
           </h1>
           {subtitle ? <p className="c-hero__subtitle">{subtitle}</p> : null}
           {hero.intro ? <p className="c-hero__intro">{hero.intro}</p> : null}
-          <HeroActions primary={hero.primary} secondary={hero.secondary} />
+          <HeroActions
+            extraButtons={extraButtons}
+            primary={hero.primary}
+            secondary={hero.secondary}
+          />
           {hero.note ? <p className="c-hero__note">{hero.note}</p> : null}
           {children}
         </div>

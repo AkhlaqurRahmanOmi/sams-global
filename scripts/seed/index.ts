@@ -20,6 +20,7 @@ import { audienceContent } from './audience-content.js'
 import { brochures } from './brochures.js'
 import { cmsCore } from './cms-core.js'
 import { contact } from './contact.js'
+import { crmPricing } from './crm-pricing.js'
 import { events } from './events.js'
 import { footerOrder } from './footer-order.js'
 import { homeContent } from './home-content.js'
@@ -43,6 +44,7 @@ const steps: Step[] = [
   ['brochures', brochures],
   ['statistics', statistics],
   ['cms-core', cmsCore],
+  ['crm-pricing', crmPricing],
 ]
 
 async function main(): Promise<void> {

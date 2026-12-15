@@ -20,6 +20,8 @@ export interface ButtonProps {
   /** Shows the spinner and `loadingLabel`; the button is disabled while true. Announce via a role="status" text. */
   loading?: boolean
   loadingLabel?: string
+  /** Accessible name when the visible text needs context, e.g. "Start a free trial of Micro". */
+  ariaLabel?: string
   onClick?: MouseEventHandler<HTMLButtonElement | HTMLAnchorElement>
 }
 
@@ -35,6 +37,7 @@ export function Button({
   disabled = false,
   loading = false,
   loadingLabel,
+  ariaLabel,
   onClick,
 }: ButtonProps) {
   const classes = [
@@ -54,6 +57,7 @@ export function Button({
     if (isNonNextHref(href) || isExternal) {
       return (
         <a
+          aria-label={ariaLabel}
           className={classes}
           href={href}
           onClick={onClick}
@@ -66,7 +70,7 @@ export function Button({
     }
 
     return (
-      <Link className={classes} href={href} onClick={onClick}>
+      <Link aria-label={ariaLabel} className={classes} href={href} onClick={onClick}>
         {children}
       </Link>
     )
@@ -74,6 +78,7 @@ export function Button({
 
   return (
     <button
+      aria-label={ariaLabel}
       className={classes}
       disabled={disabled || loading}
       aria-busy={loading || undefined}

@@ -1,6 +1,6 @@
 import './Icon.css'
 
-export type IconName = 'chevron' | 'menu' | 'close' | 'arrow-right' | 'check-circle'
+export type IconName = 'chevron' | 'menu' | 'close' | 'arrow-right' | 'check-circle' | 'check'
 
 export interface IconProps {
   name: IconName
@@ -47,6 +47,20 @@ export function Icon({ name, size = 'sm', className }: IconProps) {
           strokeLinecap="round"
           strokeLinejoin="round"
           strokeWidth="2.5"
+        />
+      </svg>
+    )
+  }
+
+  if (name === 'check') {
+    return (
+      <svg aria-hidden="true" className={classes} fill="none" viewBox="0 0 24 24">
+        <path
+          d="M4 12.5l5 5L20 6.5"
+          stroke="currentColor"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          strokeWidth="3"
         />
       </svg>
     )

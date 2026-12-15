@@ -10,8 +10,10 @@ import { getServerSideURL } from './lib/getURL'
 import { AuditLog } from './payload/collections/AuditLog'
 import { PreviewCards } from './payload/collections/PreviewCards'
 import { ProductPreviews } from './payload/globals/ProductPreviews'
+import { CrmPricing } from './payload/globals/CrmPricing'
 import { BrochureFiles } from './payload/collections/BrochureFiles'
 import { BrochureRequests } from './payload/collections/BrochureRequests'
+import { CrmTrials } from './payload/collections/CrmTrials'
 import { Brochures } from './payload/collections/Brochures'
 import { Events } from './payload/collections/Events'
 import { Media } from './payload/collections/Media'
@@ -92,12 +94,13 @@ export default buildConfig({
     BrochureFiles,
     BrochureRequests,
     Submissions,
+    CrmTrials,
     Media,
     Users,
     Roles,
     AuditLog,
   ].map(applyAdminUiToCollection),
-  globals: [ProductPreviews, SiteSettings, Navigation].map(applyAdminUiToGlobal),
+  globals: [ProductPreviews, CrmPricing, SiteSettings, Navigation].map(applyAdminUiToGlobal),
   upload: {
     limits: {
       fileSize: MAX_BROCHURE_PDF_BYTES,

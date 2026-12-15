@@ -1,0 +1,46 @@
+.c-pricing-plans {
+  background-color: var(--section-white-bg);
+  color: var(--section-white-fg);
+}
+
+.c-pricing-plans__inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  padding-block: var(--section-pad-y-sm);
+}
+
+.c-pricing-plans__intro {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1-5);
+}
+
+.c-pricing-plans__heading {
+  margin: var(--space-0);
+  font-weight: var(--fw-semibold);
+}
+
+.c-pricing-plans__text {
+  margin: var(--space-0);
+  color: var(--section-white-muted);
+}
+
+.c-pricing-plans__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-6);
+  align-items: stretch;
+}
+
+@media (--bp-md) {
+  .c-pricing-plans__inner {
+    padding-block: var(--section-pad-y-md);
+  }
+}
+
+@media (--bp-lg) {
+  .c-pricing-plans__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

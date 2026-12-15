@@ -80,6 +80,7 @@ export interface Config {
     'brochure-files': BrochureFile;
     'brochure-requests': BrochureRequest;
     submissions: Submission;
+    'crm-trials': CrmTrial;
     media: Media;
     users: User;
     roles: Role;
@@ -104,6 +105,7 @@ export interface Config {
     'brochure-files': BrochureFilesSelect<false> | BrochureFilesSelect<true>;
     'brochure-requests': BrochureRequestsSelect<false> | BrochureRequestsSelect<true>;
     submissions: SubmissionsSelect<false> | SubmissionsSelect<true>;
+    'crm-trials': CrmTrialsSelect<false> | CrmTrialsSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
     roles: RolesSelect<false> | RolesSelect<true>;
@@ -119,11 +121,13 @@ export interface Config {
   fallbackLocale: null;
   globals: {
     'product-previews': ProductPreview;
+    'crm-pricing': CrmPricing;
     'site-settings': SiteSetting;
     navigation: Navigation;
   };
   globalsSelect: {
     'product-previews': ProductPreviewsSelect<false> | ProductPreviewsSelect<true>;
+    'crm-pricing': CrmPricingSelect<false> | CrmPricingSelect<true>;
     'site-settings': SiteSettingsSelect<false> | SiteSettingsSelect<true>;
     navigation: NavigationSelect<false> | NavigationSelect<true>;
   };
@@ -1130,6 +1134,36 @@ export interface Submission {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "crm-trials".
+ */
+export interface CrmTrial {
+  id: string;
+  /**
+   * Change to "Set up" once the account exists in SAMS CRM.
+   */
+  status: 'new' | 'set-up' | 'declined';
+  agency: string;
+  city: string;
+  country: string;
+  countryName: string;
+  staffSize: '1-10' | '11-20' | '21-40' | '40+';
+  website?: string | null;
+  firstName: string;
+  lastName: string;
+  jobTitle: string;
+  email: string;
+  phone: string;
+  termsAcceptedAt: string;
+  /**
+   * The ?src= value of the link, if any.
+   */
+  source?: string | null;
+  ipHash?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "users".
  */
 export interface User {
@@ -1286,6 +1320,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'submissions';
         value: string | Submission;
+      } | null)
+    | ({
+        relationTo: 'crm-trials';
+        value: string | CrmTrial;
       } | null)
     | ({
         relationTo: 'media';
@@ -2162,6 +2200,29 @@ export interface SubmissionsSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "crm-trials_select".
+ */
+export interface CrmTrialsSelect<T extends boolean = true> {
+  status?: T;
+  agency?: T;
+  city?: T;
+  country?: T;
+  countryName?: T;
+  staffSize?: T;
+  website?: T;
+  firstName?: T;
+  lastName?: T;
+  jobTitle?: T;
+  email?: T;
+  phone?: T;
+  termsAcceptedAt?: T;
+  source?: T;
+  ipHash?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "media_select".
  */
 export interface MediaSelect<T extends boolean = true> {
@@ -2443,6 +2504,103 @@ export interface ProductPreview {
   createdAt?: string | null;
 }
 /**
+ * Prices, plans, the comparison table and FAQs on the SAMS CRM pricing and free-trial pages. Changes stay a draft until you publish.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "crm-pricing".
+ */
+export interface CrmPricing {
+  id: string;
+  currency: string;
+  /**
+   * Shown above the plans, e.g. "Prices per user, per month, billed annually."
+   */
+  billingLine: string;
+  /**
+   * Type {from} where the lowest plan price should appear; it updates when a price changes.
+   */
+  heroIntro: string;
+  /**
+   * Usually /products/sams-crm/free-trial/.
+   */
+  trialUrl: string;
+  loginUrl: string;
+  plans: {
+    /**
+     * Lower case, e.g. micro. The comparison table uses it.
+     */
+    key: string;
+    name: string;
+    price: number;
+    minUsers: number;
+    emailsPerUser?: number | null;
+    /**
+     * Badge, bold border and the estimator default.
+     */
+    featured?: boolean | null;
+    badge?: string | null;
+    fit: string;
+    /**
+     * The ticked list on the plan card.
+     */
+    points?:
+      | {
+          text: string;
+          id?: string | null;
+        }[]
+      | null;
+    id?: string | null;
+  }[];
+  customCard: {
+    heading: string;
+    text: string;
+    priceLabel: string;
+    /**
+     * The ticked list on the card.
+     */
+    points?:
+      | {
+          text: string;
+          id?: string | null;
+        }[]
+      | null;
+    buttonLabel: string;
+  };
+  groups?:
+    | {
+        name: string;
+        rows?:
+          | {
+              feature: string;
+              /**
+               * One line per plan key. Fill "Value" to show text (e.g. 500) instead of a tick. A plan with no line shows a dash.
+               */
+              cells?:
+                | {
+                    plan: string;
+                    included?: boolean | null;
+                    value?: string | null;
+                    id?: string | null;
+                  }[]
+                | null;
+              id?: string | null;
+            }[]
+          | null;
+        id?: string | null;
+      }[]
+    | null;
+  faqs?:
+    | {
+        question: string;
+        answer: string;
+        id?: string | null;
+      }[]
+    | null;
+  _status?: ('draft' | 'published') | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "site-settings".
  */
@@ -2611,6 +2769,81 @@ export interface ProductPreviewsSelect<T extends boolean = true> {
               stage?: T;
               id?: T;
             };
+      };
+  _status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "crm-pricing_select".
+ */
+export interface CrmPricingSelect<T extends boolean = true> {
+  currency?: T;
+  billingLine?: T;
+  heroIntro?: T;
+  trialUrl?: T;
+  loginUrl?: T;
+  plans?:
+    | T
+    | {
+        key?: T;
+        name?: T;
+        price?: T;
+        minUsers?: T;
+        emailsPerUser?: T;
+        featured?: T;
+        badge?: T;
+        fit?: T;
+        points?:
+          | T
+          | {
+              text?: T;
+              id?: T;
+            };
+        id?: T;
+      };
+  customCard?:
+    | T
+    | {
+        heading?: T;
+        text?: T;
+        priceLabel?: T;
+        points?:
+          | T
+          | {
+              text?: T;
+              id?: T;
+            };
+        buttonLabel?: T;
+      };
+  groups?:
+    | T
+    | {
+        name?: T;
+        rows?:
+          | T
+          | {
+              feature?: T;
+              cells?:
+                | T
+                | {
+                    plan?: T;
+                    included?: T;
+                    value?: T;
+                    id?: T;
+                  };
+              id?: T;
+            };
+        id?: T;
+      };
+  faqs?:
+    | T
+    | {
+        question?: T;
+        answer?: T;
+        id?: T;
       };
   _status?: T;
   updatedAt?: T;

@@ -10,6 +10,8 @@ export interface TextLinkProps {
   children: ReactNode
   variant?: 'default' | 'inverse' | 'inverse-muted'
   external?: boolean
+  /** Underline for a link inside running text, so colour is not the only cue (spec 18). */
+  underline?: boolean
   className?: string
   ariaCurrent?: 'page'
 }
@@ -19,10 +21,16 @@ export function TextLink({
   children,
   variant = 'default',
   external,
+  underline = false,
   className,
   ariaCurrent,
 }: TextLinkProps) {
-  const classes = ['c-text-link', variant !== 'default' ? `c-text-link--${variant}` : '', className]
+  const classes = [
+    'c-text-link',
+    variant !== 'default' ? `c-text-link--${variant}` : '',
+    underline ? 'c-text-link--underline' : '',
+    className,
+  ]
     .filter(Boolean)
     .join(' ')
 
