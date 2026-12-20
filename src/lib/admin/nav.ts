@@ -1,8 +1,9 @@
+import { type AccessUser, can } from '@/lib/access/can'
+
 /**
- * Admin sidebar model (spec 16, R3). Pure: no Payload imports. The Nav server component feeds it the
- * configured entities, the ones the signed-in user can read (Payload's `visibleEntities` + read
- * permissions) and the current screen; it returns the groups to render.
- * Groups and order follow AdminNav.dc.html and spec 15 (#30).
+ * Admin sidebar model (spec 19, AD-S2, AD-S3, P-7). Pure: no Payload imports.
+ * Matches AdminNav.dc.html and P-7 placement while ensuring every collection and global is
+ * accounted for (tested in admin-ui.int.spec.ts).
  */
 
 export type NavEntityKind = 'collection' | 'global'
@@ -13,9 +14,13 @@ export type NavEntity = {
   label: string
 }
 
-export type NavItem = NavEntity & {
+export type NavItem = {
+  key: string
+  label: string
   href: string
   current: boolean
+  sub?: boolean
+  isPages?: boolean
 }
 
 export type NavGroupModel = {
@@ -23,41 +28,108 @@ export type NavGroupModel = {
   items: NavItem[]
 }
 
-/** `kind:slug` in display order, per group. Every configured collection/global must appear (tested). */
-export const NAV_GROUPS: readonly { label: string; items: readonly string[] }[] = [
+export type NavEntrySpec = {
+  /** Primary entity key (`collection:slug` or `global:slug`) or custom route key (`custom:slug`). */
+  key: string
+  label: string
+  /** Custom admin path relative to `adminRoute` (defaults to entityHref). */
+  path?: string
+  sub?: boolean
+  isPages?: boolean
+  /** Embedded collection/global keys that live inside this screen (do not get their own row, P-7). */
+  alsoCovers?: readonly string[]
+}
+
+export const NAV_GROUPS: readonly { label: string; items: readonly NavEntrySpec[] }[] = [
   {
-    label: 'Homepage',
+    label: 'Website content',
     items: [
-      'global:product-previews',
-      'collection:preview-cards',
-      'collection:statistics',
-      'collection:placement-slots',
+      {
+        key: 'global:homepage-feature',
+        label: 'Homepage',
+        path: '/homepage-feature',
+      },
+      {
+        key: 'global:product-previews',
+        label: 'Product previews',
+        sub: true,
+      },
+      {
+        key: 'collection:preview-cards',
+        label: 'Preview cards',
+        sub: true,
+      },
+      {
+        key: 'collection:statistics',
+        label: 'Website statistics',
+        sub: true,
+        alsoCovers: ['collection:placement-slots'],
+      },
+      {
+        key: 'collection:site-pages',
+        label: 'Pages',
+        path: '/collections/pages',
+        isPages: true,
+        alsoCovers: ['collection:pages', 'collection:products', 'global:crm-pricing'],
+      },
+      {
+        key: 'collection:organisations',
+        label: 'About › Our partners',
+        path: '/about-partners',
+        sub: true,
+      },
+      {
+        key: 'collection:testimonials',
+        label: 'Testimonials',
+        alsoCovers: ['global:testimonial-order'],
+      },
+      {
+        key: 'collection:events',
+        label: 'Events & Insights',
+        alsoCovers: [
+          'collection:registrations',
+          'collection:email-log',
+          'collection:email-reminders',
+        ],
+      },
+      {
+        key: 'collection:brochures',
+        label: 'Brochures',
+        alsoCovers: [
+          'collection:brochure-files',
+          'collection:brochure-versions',
+          'collection:brochure-requests',
+        ],
+      },
+      {
+        key: 'collection:calculator-enquiries',
+        label: 'Calculator Enquiries',
+        path: '/calculator-enquiries',
+        alsoCovers: ['global:calculator-settings', 'collection:calculator-codes'],
+      },
     ],
   },
   {
-    label: 'Pages',
+    label: 'Enquiries',
     items: [
-      'collection:site-pages',
-      'collection:products',
-      'collection:organisations',
-      'collection:testimonials',
-      'global:crm-pricing',
+      { key: 'collection:submissions', label: 'Contact submissions' },
+      { key: 'collection:crm-trials', label: 'SAMS CRM trials' },
     ],
   },
-  {
-    label: 'Events & Insights',
-    items: ['collection:events', 'collection:registrations'],
-  },
-  {
-    label: 'Brochures',
-    items: ['collection:brochures', 'collection:brochure-files', 'collection:brochure-requests'],
-  },
-  { label: 'Enquiries', items: ['collection:submissions', 'collection:crm-trials'] },
-  { label: 'Media', items: ['collection:media'] },
-  { label: 'Settings', items: ['global:site-settings', 'global:navigation'] },
   {
     label: 'Administration',
-    items: ['collection:users', 'collection:roles', 'collection:audit-log'],
+    items: [
+      { key: 'collection:users', label: 'Users & access' },
+      { key: 'collection:roles', label: 'Roles' },
+      { key: 'collection:media', label: 'Media' },
+      { key: 'global:site-settings', label: 'Site settings' },
+      { key: 'global:navigation', label: 'Navigation' },
+      { key: 'collection:audit-log', label: 'Audit log' },
+    ],
+  },
+  {
+    label: 'Support',
+    items: [{ key: 'custom:help', label: 'Help & Support', path: '/help' }],
   },
 ]
 
@@ -73,9 +145,17 @@ export function entityHref(e: { kind: NavEntityKind; slug: string }, adminRoute 
     : `${adminRoute}/collections/${e.slug}`
 }
 
+function keyToHref(key: string, customPath: string | undefined, adminRoute: string): string {
+  if (customPath) return `${adminRoute}${customPath}`
+  const [kind, slug] = key.split(':')
+  if (kind === 'global') return `${adminRoute}/globals/${slug}`
+  if (kind === 'collection') return `${adminRoute}/collections/${slug}`
+  return adminRoute
+}
+
 export type BuildNavInput = {
   entities: readonly NavEntity[]
-  /** Keys (`kind:slug`) the user may read and that are not hidden. */
+  /** Keys (`kind:slug` or `custom:...`) the user may read and that are not hidden. */
   readable: ReadonlySet<string>
   /** Key of the screen being shown, if any. */
   currentKey?: string | null
@@ -83,8 +163,8 @@ export type BuildNavInput = {
 }
 
 /**
- * Groups in NAV_GROUPS order; empty groups dropped; entities not listed in NAV_GROUPS go to "Other"
- * so nothing readable is ever lost.
+ * Groups in NAV_GROUPS order; empty groups dropped; entities not listed in NAV_GROUPS (or
+ * `alsoCovers`) go to "Other" so nothing readable is ever lost.
  */
 export function buildNav({
   entities,
@@ -94,29 +174,100 @@ export function buildNav({
 }: BuildNavInput): NavGroupModel[] {
   const byKey = new Map(entities.map((e) => [entityKey(e), e]))
   const placed = new Set<string>()
-  const toItem = (e: NavEntity): NavItem => ({
-    ...e,
-    href: entityHref(e, adminRoute),
-    current: entityKey(e) === currentKey,
-  })
-
   const groups: NavGroupModel[] = []
+
   for (const g of NAV_GROUPS) {
     const items: NavItem[] = []
-    for (const key of g.items) {
-      placed.add(key)
-      const e = byKey.get(key)
-      if (e && readable.has(key)) items.push(toItem(e))
+    for (const spec of g.items) {
+      placed.add(spec.key)
+      for (const covered of spec.alsoCovers ?? []) placed.add(covered)
+
+      const isCustom = spec.key.startsWith('custom:')
+      const exists = isCustom || byKey.has(spec.key)
+      const isReadable =
+        readable.has(spec.key) || (spec.alsoCovers ?? []).some((k) => readable.has(k))
+      if (!exists || !isReadable) continue
+
+      const coveredMatch = (spec.alsoCovers ?? []).includes(currentKey ?? '')
+      items.push({
+        key: spec.key,
+        label: spec.label,
+        href: keyToHref(spec.key, spec.path, adminRoute),
+        current: spec.key === currentKey || coveredMatch,
+        sub: spec.sub,
+        isPages: spec.isPages,
+      })
     }
     if (items.length) groups.push({ label: g.label, items })
   }
 
   const rest = entities.filter((e) => !placed.has(entityKey(e)) && readable.has(entityKey(e)))
-  if (rest.length) groups.push({ label: OTHER_GROUP_LABEL, items: rest.map(toItem) })
+  if (rest.length) {
+    groups.push({
+      label: OTHER_GROUP_LABEL,
+      items: rest.map((e) => ({
+        key: entityKey(e),
+        label: e.label,
+        href: entityHref(e, adminRoute),
+        current: entityKey(e) === currentKey,
+      })),
+    })
+  }
   return groups
 }
 
-/** Every `kind:slug` named in NAV_GROUPS (for the completeness test). */
+/** Every `collection:*` and `global:*` key accounted for in NAV_GROUPS (for the completeness test). */
 export function listedKeys(): string[] {
-  return NAV_GROUPS.flatMap((g) => [...g.items])
+  return NAV_GROUPS.flatMap((g) =>
+    g.items.flatMap((item) => [
+      ...(item.key.startsWith('custom:') ? [] : [item.key]),
+      ...(item.alsoCovers ?? []),
+    ]),
+  )
+}
+
+const READ_PERM_BY_KEY: Record<string, readonly string[]> = {
+  'global:homepage-feature': ['homepage.edit'],
+  'global:product-previews': ['homepage.edit'],
+  'collection:preview-cards': ['homepage.edit'],
+  'collection:statistics': ['homepage.edit'],
+  'collection:placement-slots': ['homepage.edit', 'pages.edit'],
+  'collection:site-pages': ['homepage.edit', 'pages.edit'],
+  'collection:pages': ['pages.edit'],
+  'collection:products': ['pages.edit'],
+  'global:crm-pricing': ['pages.edit'],
+  'collection:organisations': ['pages.edit'],
+  'collection:testimonials': ['pages.edit'],
+  'global:testimonial-order': ['pages.edit'],
+  'collection:events': ['events.edit'],
+  'collection:registrations': ['registrations.view'],
+  'collection:email-log': ['registrations.email'],
+  'collection:email-reminders': ['registrations.email'],
+  'collection:brochures': ['brochures.edit'],
+  'collection:brochure-files': ['brochures.edit'],
+  'collection:brochure-versions': ['brochures.edit'],
+  'collection:brochure-requests': ['brochureRequests.view'],
+  'collection:calculator-enquiries': ['calculatorEnquiries.view', 'settings.manage'],
+  'collection:calculator-codes': ['settings.manage'],
+  'global:calculator-settings': ['settings.manage', 'calculatorEnquiries.view'],
+  'collection:submissions': ['submissions.view'],
+  'collection:crm-trials': ['submissions.view'],
+  'collection:users': ['users.manage'],
+  'collection:roles': ['users.manage'],
+  'collection:media': ['homepage.edit', 'pages.edit', 'brochures.edit', 'events.edit'],
+  'global:site-settings': ['settings.manage'],
+  'global:navigation': ['settings.manage'],
+  'collection:audit-log': ['audit.view'],
+}
+
+/**
+ * Pure read-permission check for every sidebar key (used when computing the "View as" preview
+ * sidebar from a chosen role, AD-S3 / Q-AD-1).
+ */
+export function canReadNavKey(user: AccessUser | null | undefined, key: string): boolean {
+  if (!user || user.accountStatus !== 'active') return false
+  if (key === 'custom:help') return true
+  const perms = READ_PERM_BY_KEY[key]
+  if (!perms) return false
+  return perms.some((p) => can(user, p))
 }

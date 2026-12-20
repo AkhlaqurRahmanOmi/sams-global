@@ -1,0 +1,269 @@
+/* Admin Preview cards manager screen (spec 19, AD-3, Task C3). */
+
+.c-adm-pcards {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  max-width: var(--admin-content-max-w);
+  padding-block: var(--space-7) var(--space-24);
+  font-family: var(--font-sans);
+  color: var(--admin-text);
+}
+
+@media (--bp-md) {
+  .c-adm-pcards {
+    padding-bottom: var(--space-12);
+  }
+}
+
+.c-adm-pcards__flash {
+  margin: 0;
+  padding: var(--space-2-5) var(--space-3-5);
+  border-radius: var(--radius-md);
+  background: var(--admin-ok-bg);
+  color: var(--admin-ok-fg);
+  font-size: var(--fs-small);
+  font-weight: var(--fw-semibold);
+}
+
+.c-adm-pcards__error {
+  margin: 0;
+  padding: var(--space-2-5) var(--space-3-5);
+  border: var(--border-width-thin) solid var(--admin-alert-border);
+  border-radius: var(--radius-md);
+  background: var(--admin-alert-bg);
+  color: var(--admin-alert-fg);
+  font-size: var(--fs-small);
+  font-weight: var(--fw-semibold);
+}
+
+.c-adm-pcards__warn {
+  margin: 0;
+  padding: var(--space-2-5) var(--space-3-5);
+  border-radius: var(--radius-md);
+  background: var(--admin-review-bg);
+  color: var(--admin-review-fg);
+  font-size: var(--fs-small);
+}
+
+.c-adm-pcards__split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5);
+  align-items: start;
+}
+
+@media (--bp-lg) {
+  .c-adm-pcards__split {
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.5fr);
+  }
+}
+
+.c-adm-pcards__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.c-adm-pcards__item {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-1);
+  width: 100%;
+  padding: var(--space-2-5) var(--space-3);
+  border: var(--border-width-thin) solid var(--admin-card-border);
+  border-radius: var(--radius-md);
+  background: var(--admin-card-bg);
+  color: inherit;
+  font-family: var(--font-sans);
+  font-size: var(--fs-small);
+  text-align: left;
+  cursor: pointer;
+}
+
+.c-adm-pcards__item--selected {
+  border-color: var(--admin-row-active-border);
+  background: var(--admin-row-active-bg);
+}
+
+.c-adm-pcards__item-name {
+  font-weight: var(--fw-semibold);
+}
+
+.c-adm-pcards__hint {
+  margin: 0;
+  color: var(--admin-text-muted);
+  font-size: var(--fs-micro);
+}
+
+.c-adm-pcards__editor {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.c-adm-pcards__grid2 {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3);
+}
+
+@media (--bp-md) {
+  .c-adm-pcards__grid2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.c-adm-pcards__full {
+  grid-column: 1 / -1;
+}
+
+.c-adm-pcards__field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1-5);
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.c-adm-pcards__label {
+  padding: 0;
+  font-size: var(--fs-small);
+  font-weight: var(--fw-semibold);
+}
+
+.c-adm-pcards__input,
+.c-adm-pcards__select,
+.c-adm-pcards__textarea {
+  width: 100%;
+  min-width: 0;
+  padding: var(--space-2) var(--space-3);
+  border: var(--border-width-thin) solid var(--admin-input-border);
+  border-radius: var(--radius-control);
+  background: var(--admin-input-bg);
+  color: var(--admin-text);
+  font-family: var(--font-sans);
+  font-size: var(--fs-small);
+}
+
+.c-adm-pcards__textarea {
+  resize: vertical;
+  line-height: var(--lh-body);
+}
+
+.c-adm-pcards__photo-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+  align-items: start;
+}
+
+@media (--bp-md) {
+  .c-adm-pcards__photo-grid {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.9fr);
+  }
+}
+
+.c-adm-pcards__photo-controls {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.c-adm-pcards__radios {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.c-adm-pcards__pages-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}
+
+@media (--bp-sm) {
+  .c-adm-pcards__pages-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.c-adm-pcards__check {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1-5);
+  font-size: var(--fs-small);
+  cursor: pointer;
+}
+
+.c-adm-pcards__form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.c-adm-pcards__fieldset {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2-5);
+  min-width: 0;
+  margin: 0;
+  padding: var(--space-3-5);
+  border: var(--border-width-thin) solid var(--admin-card-border);
+  border-radius: var(--radius-md);
+}
+
+.c-adm-pcards__legend {
+  padding: 0 var(--space-1);
+  font-size: var(--fs-small);
+  font-weight: var(--fw-semibold);
+}
+
+.c-adm-pcards__opt {
+  color: var(--admin-text-muted);
+  font-weight: var(--fw-regular);
+}
+
+.c-adm-pcards__file {
+  font-family: var(--font-sans);
+  font-size: var(--fs-small);
+}
+
+.c-adm-pcards__note {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--admin-review-bg);
+  color: var(--admin-review-fg);
+  font-size: var(--fs-small);
+}
+
+.c-adm-pcards__note p {
+  margin: 0;
+}
+
+.c-adm-pcards__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  align-items: center;
+}
+
+.c-adm-pcards__preview-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  align-items: center;
+  justify-content: space-between;
+  margin-top: var(--space-4);
+}

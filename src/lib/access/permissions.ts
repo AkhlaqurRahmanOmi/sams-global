@@ -55,6 +55,8 @@ const DATA_PERMISSIONS: PermissionDef[] = [
   },
   { key: 'crmTrials.export', label: 'Export SAMS CRM trial requests', group: 'data' },
   { key: 'crmTrials.delete', label: 'Delete SAMS CRM trial requests', group: 'data' },
+  { key: 'calculatorEnquiries.view', label: 'View calculator enquiries', group: 'data' },
+  { key: 'calculatorEnquiries.export', label: 'Export calculator enquiries', group: 'data' },
 ]
 
 const ADMIN_PERMISSIONS: PermissionDef[] = [

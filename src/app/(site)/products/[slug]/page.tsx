@@ -5,6 +5,7 @@ import { JsonLd } from '@/components/atoms/JsonLd'
 import { ProductPage } from '@/components/templates/ProductPage'
 import { PreviewCards } from '@/components/organisms/PreviewCards'
 import { getPublishedBrochures } from '@/lib/brochures-data'
+import { isEmailSenderConfigured } from '@/lib/email/adapter'
 import { getPageHero, type HeroData } from '@/lib/hero'
 import { breadcrumbList } from '@/lib/jsonld'
 import { getProductPage, type ProductSummary } from '@/lib/product-page'
@@ -120,6 +121,7 @@ export default async function ProductSlugPage({ params }: ProductRouteProps) {
       <JsonLd data={breadcrumbSchema} />
       <ProductPage
         brochure={brochure}
+        calculatorEnabled={isEmailSenderConfigured()}
         hero={hero}
         numbers={numbers}
         page={data.page}

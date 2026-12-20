@@ -28,6 +28,7 @@ export interface ContactFormProps {
   privacyNote: string
   productOptions: ReadonlyArray<ContactProductOption>
   initialProduct: string | null
+  initialValues?: Partial<ContactFormValues>
   resetHref: string
   action: (prevState: ContactActionState, formData: FormData) => Promise<ContactActionState>
 }
@@ -37,20 +38,21 @@ const INITIAL_ACTION_STATE: ContactActionState = { status: 'idle' }
 function buildInitialValues(
   initialProduct: string | null,
   state: ContactActionState,
+  initialValues?: Partial<ContactFormValues>,
 ): ContactFormValues {
   if (state.status === 'invalid' || state.status === 'limited' || state.status === 'error') {
     return state.values
   }
 
   return {
-    name: '',
-    email: '',
-    organisation: '',
+    name: initialValues?.name ?? '',
+    email: initialValues?.email ?? '',
+    organisation: initialValues?.organisation ?? '',
     orgType: initialProduct === 'crm' ? 'agency' : '',
     role: '',
     products: initialProduct ? [initialProduct] : [],
     product: initialProduct ?? '',
-    message: '',
+    message: initialValues?.message ?? '',
   }
 }
 
@@ -77,12 +79,13 @@ export function ContactForm({
   privacyNote,
   productOptions,
   initialProduct,
+  initialValues,
   resetHref,
   action,
 }: ContactFormProps) {
   const [state, formAction, isPending] = useActionState(action, INITIAL_ACTION_STATE)
   const [values, setValues] = useState<ContactFormValues>(() =>
-    buildInitialValues(initialProduct, state),
+    buildInitialValues(initialProduct, state, initialValues),
   )
   const [dismissedSent, setDismissedSent] = useState<ContactActionState | null>(null)
 

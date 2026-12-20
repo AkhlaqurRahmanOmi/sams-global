@@ -7,6 +7,7 @@ import { Hero } from '@/components/organisms/Hero'
 import { ProductDetail } from '@/components/organisms/ProductDetail'
 import { ProductHow } from '@/components/organisms/ProductHow'
 import { ProductStart } from '@/components/organisms/ProductStart'
+import { SAMS_CALCULATOR_PATH } from '@/lib/calculator/formulas'
 import { CRM_PRICING_PATH, CRM_TRIAL_PATH } from '@/lib/crm-pricing/routes'
 import type { HeroData } from '@/lib/hero'
 import type { ProductBrochureLink } from '@/lib/product-brochure'
@@ -25,6 +26,7 @@ export interface ProductPageProps {
   brochure?: ProductBrochureLink | null
   /** Static sample-data preview in its final state (DP-4). */
   preview?: { view: PreviewView; logo: PreviewPanelLogo | null } | null
+  calculatorEnabled?: boolean
 }
 
 function formatDemoLabel(productName: string): string {
@@ -39,6 +41,7 @@ export function ProductPage({
   numbers,
   brochure,
   preview,
+  calculatorEnabled = false,
 }: ProductPageProps) {
   const accentVars = {
     '--accent-main': product.accent.main,
@@ -60,14 +63,16 @@ export function ProductPage({
     eyebrow: hero.eyebrow ?? product.name,
   }
 
-  // Spec 18, CL-1: CRM only (ProductPage.dc.html `isCrm`, hero and CTA band).
-  const crmLinks =
+  // Spec 18, CL-1: CRM only; Spec 19 E10: SAMS Pay calculator link only when email sender configured.
+  const extraLinks =
     product.key === 'crm'
       ? [
           { label: 'See pricing', href: CRM_PRICING_PATH },
           { label: 'Start a free trial', href: CRM_TRIAL_PATH },
         ]
-      : undefined
+      : product.key === 'pay' && calculatorEnabled
+        ? [{ label: 'Savings calculator', href: SAMS_CALCULATOR_PATH }]
+        : undefined
 
   const demoHref = `/contact/?type=demo&product=${product.slug}`
   const demoLabel = formatDemoLabel(product.name)
@@ -76,7 +81,7 @@ export function ProductPage({
     <div className="t-product-page" style={accentVars}>
       <Hero
         breadcrumb={breadcrumb}
-        extraButtons={crmLinks}
+        extraButtons={extraLinks}
         hero={heroWithEyebrow}
         titleId="product-hero-title"
       />
@@ -99,7 +104,7 @@ export function ProductPage({
         button={{ href: demoHref, label: demoLabel }}
         heading={`See ${product.name} with your own process`}
         secondaryButton={brochure ? { href: brochure.href, label: brochure.ctaLabel } : null}
-        extraButtons={crmLinks}
+        extraButtons={extraLinks}
         text={
           brochure
             ? 'A walkthrough tailored to your team, or the brochure to share with colleagues.'

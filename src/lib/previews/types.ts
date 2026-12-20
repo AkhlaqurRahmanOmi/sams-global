@@ -22,7 +22,14 @@ export interface PreviewFigure {
   label: string
 }
 
+export interface HomepageProductIntro {
+  heading: string
+  introduction: string
+  example: string
+}
+
 export interface PreviewCommon {
+  homepageIntro?: HomepageProductIntro
   title: string
   text: string
   linkLabel: string

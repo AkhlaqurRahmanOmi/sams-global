@@ -34,6 +34,10 @@ export function InAction({
   const slides: PreviewSlide[] = PREVIEW_ORDER.flatMap((key) => {
     const product = products.find((item) => item.key === key)
     if (!product) return []
+    const introOverride = previews[key].homepageIntro
+    const introHeading = introOverride?.heading || product.preview.heading
+    const introText = introOverride?.introduction || product.preview.text
+    const introExample = introOverride?.example || product.preview.example
 
     return [
       {
@@ -50,17 +54,17 @@ export function InAction({
         intro: (
           <div className="c-in-action__copy">
             <span className="c-in-action__product-name">{product.name}</span>
-            {product.preview.heading ? (
-              <h3 className="c-in-action__subheading">{product.preview.heading}</h3>
+            {introHeading ? (
+              <h3 className="c-in-action__subheading">{introHeading}</h3>
             ) : null}
-            {product.preview.text ? <p className="c-in-action__text">{product.preview.text}</p> : null}
+            {introText ? <p className="c-in-action__text">{introText}</p> : null}
           </div>
         ),
         example: (
           <>
             <p className="c-in-action__example-kicker">In practice</p>
-            {product.preview.example ? (
-              <p className="c-in-action__example-text">{product.preview.example}</p>
+            {introExample ? (
+              <p className="c-in-action__example-text">{introExample}</p>
             ) : null}
             <ProductIllustration className="c-in-action__illus" productKey={key} />
           </>

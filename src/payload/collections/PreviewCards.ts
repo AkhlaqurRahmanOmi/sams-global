@@ -1,19 +1,12 @@
 import {
-  BoldFeature,
-  ItalicFeature,
-  LinkFeature,
-  OrderedListFeature,
-  ParagraphFeature,
-  UnorderedListFeature,
-  lexicalEditor,
-} from '@payloadcms/richtext-lexical'
-import {
   APIError,
   type CollectionBeforeChangeHook,
   type CollectionBeforeValidateHook,
   type CollectionConfig,
   type Field,
 } from 'payload'
+
+import { richTextField } from '../fields/richText'
 
 import {
   CARD_TARGET_COLLECTIONS,
@@ -162,6 +155,15 @@ const cropField: Field = {
           defaultValue: 50,
           validate: (value: unknown) => validateCropNumber(value, 0, 100, 'Crop Y'),
         },
+        {
+          name: 'zoom',
+          label: 'Zoom',
+          type: 'number',
+          min: 1,
+          max: 1.8,
+          defaultValue: 1,
+          validate: (value: unknown) => validateCropNumber(value, 1, 1.8, 'Crop zoom'),
+        },
       ],
     },
   ],
@@ -178,6 +180,18 @@ export const PreviewCards: CollectionConfig = {
     defaultColumns: ['name', 'title', 'showOnHome', 'sortOrder', '_status'],
     description:
       'Cards with a photo, text and one button. They appear near the end of the page, above the footer, on the places you choose.',
+    components: {
+      views: {
+        list: {
+          Component: '/payload/admin/views/PreviewCardsView#PreviewCardsView',
+        },
+        edit: {
+          root: {
+            Component: '/payload/admin/views/PreviewCardsView#PreviewCardsView',
+          },
+        },
+      },
+    },
   },
   defaultSort: 'sortOrder',
   fields: [
@@ -190,24 +204,19 @@ export const PreviewCards: CollectionConfig = {
     { name: 'eyebrow', type: 'text' },
     { name: 'title', type: 'text', required: true },
     {
+      name: 'subtitle',
+      type: 'textarea',
+      admin: { description: 'Optional short line under the heading.' },
+    },
+    {
       name: 'details',
       type: 'textarea',
       admin: { description: 'One line per row, e.g. the date and the venue.' },
     },
-    {
+    richTextField({
       name: 'body',
-      type: 'richText',
-      editor: lexicalEditor({
-        features: () => [
-          ParagraphFeature(),
-          BoldFeature(),
-          ItalicFeature(),
-          UnorderedListFeature(),
-          OrderedListFeature(),
-          LinkFeature({ enabledCollections: [...CARD_TARGET_COLLECTIONS] }),
-        ],
-      }),
-    },
+      enabledCollections: [...CARD_TARGET_COLLECTIONS],
+    }),
     {
       name: 'image',
       label: 'Photo',
@@ -275,6 +284,15 @@ export const PreviewCards: CollectionConfig = {
           required: true,
         },
       ],
+    },
+    {
+      name: 'archived',
+      type: 'checkbox',
+      defaultValue: false,
+      admin: {
+        position: 'sidebar',
+        description: 'Archived cards do not appear on any page.',
+      },
     },
   ],
   hooks: {

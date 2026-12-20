@@ -71,21 +71,28 @@ export interface Config {
     statistics: Statistic;
     'placement-slots': PlacementSlot;
     'site-pages': SitePage;
+    pages: Page;
     products: Product;
     organisations: Organisation;
     testimonials: Testimonial;
     events: Event;
     registrations: Registration;
+    'email-log': EmailLog;
+    'email-reminders': EmailReminder;
     brochures: Brochure;
     'brochure-files': BrochureFile;
+    'brochure-versions': BrochureVersion;
     'brochure-requests': BrochureRequest;
     submissions: Submission;
     'crm-trials': CrmTrial;
+    'calculator-codes': CalculatorCode;
+    'calculator-enquiries': CalculatorEnquiry;
     media: Media;
     users: User;
     roles: Role;
     'audit-log': AuditLog;
     'payload-kv': PayloadKv;
+    'payload-jobs': PayloadJob;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
     'payload-migrations': PayloadMigration;
@@ -96,21 +103,28 @@ export interface Config {
     statistics: StatisticsSelect<false> | StatisticsSelect<true>;
     'placement-slots': PlacementSlotsSelect<false> | PlacementSlotsSelect<true>;
     'site-pages': SitePagesSelect<false> | SitePagesSelect<true>;
+    pages: PagesSelect<false> | PagesSelect<true>;
     products: ProductsSelect<false> | ProductsSelect<true>;
     organisations: OrganisationsSelect<false> | OrganisationsSelect<true>;
     testimonials: TestimonialsSelect<false> | TestimonialsSelect<true>;
     events: EventsSelect<false> | EventsSelect<true>;
     registrations: RegistrationsSelect<false> | RegistrationsSelect<true>;
+    'email-log': EmailLogSelect<false> | EmailLogSelect<true>;
+    'email-reminders': EmailRemindersSelect<false> | EmailRemindersSelect<true>;
     brochures: BrochuresSelect<false> | BrochuresSelect<true>;
     'brochure-files': BrochureFilesSelect<false> | BrochureFilesSelect<true>;
+    'brochure-versions': BrochureVersionsSelect<false> | BrochureVersionsSelect<true>;
     'brochure-requests': BrochureRequestsSelect<false> | BrochureRequestsSelect<true>;
     submissions: SubmissionsSelect<false> | SubmissionsSelect<true>;
     'crm-trials': CrmTrialsSelect<false> | CrmTrialsSelect<true>;
+    'calculator-codes': CalculatorCodesSelect<false> | CalculatorCodesSelect<true>;
+    'calculator-enquiries': CalculatorEnquiriesSelect<false> | CalculatorEnquiriesSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
     roles: RolesSelect<false> | RolesSelect<true>;
     'audit-log': AuditLogSelect<false> | AuditLogSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
+    'payload-jobs': PayloadJobsSelect<false> | PayloadJobsSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
     'payload-migrations': PayloadMigrationsSelect<false> | PayloadMigrationsSelect<true>;
@@ -121,15 +135,23 @@ export interface Config {
   fallbackLocale: null;
   globals: {
     'product-previews': ProductPreview;
+    'homepage-feature': HomepageFeature;
+    'testimonial-order': TestimonialOrder;
     'crm-pricing': CrmPricing;
+    'calculator-settings': CalculatorSetting;
     'site-settings': SiteSetting;
     navigation: Navigation;
+    'payload-jobs-stats': PayloadJobsStat;
   };
   globalsSelect: {
     'product-previews': ProductPreviewsSelect<false> | ProductPreviewsSelect<true>;
+    'homepage-feature': HomepageFeatureSelect<false> | HomepageFeatureSelect<true>;
+    'testimonial-order': TestimonialOrderSelect<false> | TestimonialOrderSelect<true>;
     'crm-pricing': CrmPricingSelect<false> | CrmPricingSelect<true>;
+    'calculator-settings': CalculatorSettingsSelect<false> | CalculatorSettingsSelect<true>;
     'site-settings': SiteSettingsSelect<false> | SiteSettingsSelect<true>;
     navigation: NavigationSelect<false> | NavigationSelect<true>;
+    'payload-jobs-stats': PayloadJobsStatsSelect<false> | PayloadJobsStatsSelect<true>;
   };
   locale: null;
   widgets: {
@@ -137,7 +159,13 @@ export interface Config {
   };
   user: User;
   jobs: {
-    tasks: unknown;
+    tasks: {
+      sendDueReminders: TaskSendDueReminders;
+      inline: {
+        input: unknown;
+        output: unknown;
+      };
+    };
     workflows: unknown;
   };
 }
@@ -171,6 +199,10 @@ export interface PreviewCard {
   eyebrow?: string | null;
   title: string;
   /**
+   * Optional short line under the heading.
+   */
+  subtitle?: string | null;
+  /**
    * One line per row, e.g. the date and the venue.
    */
   details?: string | null;
@@ -196,6 +228,7 @@ export interface PreviewCard {
   crop?: {
     x?: number | null;
     y?: number | null;
+    zoom?: number | null;
   };
   buttonLabel: string;
   link?: {
@@ -239,6 +272,10 @@ export interface PreviewCard {
       )[]
     | null;
   sortOrder: number;
+  /**
+   * Archived cards do not appear on any page.
+   */
+  archived?: boolean | null;
   updatedAt: string;
   createdAt: string;
   _status?: ('draft' | 'published') | null;
@@ -812,6 +849,10 @@ export interface Organisation {
    */
   inLogoStrip?: boolean | null;
   stripOrder?: number | null;
+  /**
+   * Display order in the Our partners section on About.
+   */
+  partnerOrder?: number | null;
   updatedAt: string;
   createdAt: string;
   _status?: ('draft' | 'published') | null;
@@ -865,6 +906,10 @@ export interface Event {
    * Venue/city for events, or publisher name for articles.
    */
   location?: string | null;
+  /**
+   * Restricted to editors with events.edit and sent only to registered attendees.
+   */
+  meetLink?: string | null;
   registration?: ('form' | 'external' | 'interest' | 'invite' | 'none') | null;
   registerUrl?: string | null;
   summary: string;
@@ -910,6 +955,46 @@ export interface Event {
   recordingUrl?: string | null;
   articleUrl?: string | null;
   slidesUrl?: string | null;
+  email?: {
+    /**
+     * Supports {first_name} and {event}.
+     */
+    confirmationSubject?: string | null;
+    /**
+     * Supports {first_name} and {event}. Event details and invite.ics are appended.
+     */
+    confirmationBody?: {
+      root: {
+        type: string;
+        children: {
+          type: any;
+          version: number;
+          [k: string]: unknown;
+        }[];
+        direction: ('ltr' | 'rtl') | null;
+        format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+        indent: number;
+        version: number;
+      };
+      [k: string]: unknown;
+    } | null;
+    reminderOffsets?: ('1w' | '3d' | '1d' | '3h' | '1h' | '15m')[] | null;
+    /**
+     * Supports {first_name} and {event}.
+     */
+    reminderSubject?: string | null;
+    /**
+     * Supports {first_name} and {event}.
+     */
+    reminderBody?: string | null;
+  };
+  trackingLinks?:
+    | {
+        key: string;
+        label: string;
+        id?: string | null;
+      }[]
+    | null;
   seo?: {
     /**
      * Leave blank to use the page heading. " — SAMS Global" is added for you.
@@ -955,6 +1040,8 @@ export interface Brochure {
       }[]
     | null;
   cover?: (string | null) | Media;
+  useCoverFromPdf?: boolean | null;
+  pageOneCover?: (string | null) | Media;
   file?: (string | null) | BrochureFile;
   pageCount?: number | null;
   /**
@@ -988,6 +1075,8 @@ export interface Brochure {
 export interface BrochureFile {
   id: string;
   title?: string | null;
+  pageCount?: number | null;
+  pageOneCover?: (string | null) | Media;
   updatedAt: string;
   createdAt: string;
   url?: string | null;
@@ -1058,6 +1147,265 @@ export interface PlacementSlot {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "pages".
+ */
+export interface Page {
+  id: string;
+  title: string;
+  slug: string;
+  starter: 'blank' | 'event' | 'launch' | 'programme';
+  archived?: boolean | null;
+  archivedAt?: string | null;
+  everPublished?: boolean | null;
+  replacementOf?: (string | null) | Page;
+  inNav?: boolean | null;
+  navLabel?: string | null;
+  hero?: {
+    headline?: string | null;
+    subtitle?: string | null;
+    details?: string | null;
+    primaryLabel?: string | null;
+    primaryHref?: string | null;
+    secondaryLabel?: string | null;
+    secondaryHref?: string | null;
+    useOwnPhoto?: boolean | null;
+    media?: (string | null) | Media;
+    imageSrc?: string | null;
+    imageAlt?: string | null;
+    focalX?: number | null;
+    focalY?: number | null;
+    zoom?: number | null;
+  };
+  sections?:
+    | {
+        layout: 'full' | 'halves' | 'main-side' | 'side-main';
+        bg: 'white' | 'pale' | 'teal';
+        heading?: string | null;
+        hidden?: boolean | null;
+        splitAt?: number | null;
+        leftBlocks?:
+          | (
+              | {
+                  md?: string | null;
+                  ph?: boolean | null;
+                  id?: string | null;
+                  blockName?: string | null;
+                  blockType: 'text';
+                }
+              | {
+                  media?: (string | null) | Media;
+                  src?: string | null;
+                  alt?: string | null;
+                  decorative?: boolean | null;
+                  x?: number | null;
+                  y?: number | null;
+                  zoom?: number | null;
+                  ratio?: ('16:9' | '3:2' | '4:3' | '1:1' | 'auto') | null;
+                  caption?: string | null;
+                  ph?: boolean | null;
+                  id?: string | null;
+                  blockName?: string | null;
+                  blockType: 'image';
+                }
+              | {
+                  label?: string | null;
+                  href?: string | null;
+                  style?: ('primary' | 'secondary') | null;
+                  ph?: boolean | null;
+                  id?: string | null;
+                  blockName?: string | null;
+                  blockType: 'button';
+                }
+              | {
+                  source?: ('brochure' | 'file') | null;
+                  brochure?: (string | null) | Brochure;
+                  brochureSlug?: string | null;
+                  title?: string | null;
+                  description?: string | null;
+                  url?: string | null;
+                  fileName?: string | null;
+                  fileSize?: string | null;
+                  ph?: boolean | null;
+                  id?: string | null;
+                  blockName?: string | null;
+                  blockType: 'download';
+                }
+              | {
+                  title?: string | null;
+                  days?:
+                    | {
+                        label?: string | null;
+                        items?:
+                          | {
+                              time?: string | null;
+                              title?: string | null;
+                              detail?: string | null;
+                              id?: string | null;
+                            }[]
+                          | null;
+                        id?: string | null;
+                      }[]
+                    | null;
+                  ph?: boolean | null;
+                  id?: string | null;
+                  blockName?: string | null;
+                  blockType: 'agenda';
+                }
+              | {
+                  title?: string | null;
+                  people?:
+                    | {
+                        name?: string | null;
+                        role?: string | null;
+                        organisation?: string | null;
+                        bio?: string | null;
+                        photo?: (string | null) | Media;
+                        photoSrc?: string | null;
+                        photoX?: number | null;
+                        photoY?: number | null;
+                        id?: string | null;
+                      }[]
+                    | null;
+                  ph?: boolean | null;
+                  id?: string | null;
+                  blockName?: string | null;
+                  blockType: 'speakers';
+                }
+              | {
+                  statistic?: (string | null) | Statistic;
+                  value?: string | null;
+                  label?: string | null;
+                  note?: string | null;
+                  ph?: boolean | null;
+                  id?: string | null;
+                  blockName?: string | null;
+                  blockType: 'statistic';
+                }
+            )[]
+          | null;
+        rightBlocks?:
+          | (
+              | {
+                  md?: string | null;
+                  ph?: boolean | null;
+                  id?: string | null;
+                  blockName?: string | null;
+                  blockType: 'text';
+                }
+              | {
+                  media?: (string | null) | Media;
+                  src?: string | null;
+                  alt?: string | null;
+                  decorative?: boolean | null;
+                  x?: number | null;
+                  y?: number | null;
+                  zoom?: number | null;
+                  ratio?: ('16:9' | '3:2' | '4:3' | '1:1' | 'auto') | null;
+                  caption?: string | null;
+                  ph?: boolean | null;
+                  id?: string | null;
+                  blockName?: string | null;
+                  blockType: 'image';
+                }
+              | {
+                  label?: string | null;
+                  href?: string | null;
+                  style?: ('primary' | 'secondary') | null;
+                  ph?: boolean | null;
+                  id?: string | null;
+                  blockName?: string | null;
+                  blockType: 'button';
+                }
+              | {
+                  source?: ('brochure' | 'file') | null;
+                  brochure?: (string | null) | Brochure;
+                  brochureSlug?: string | null;
+                  title?: string | null;
+                  description?: string | null;
+                  url?: string | null;
+                  fileName?: string | null;
+                  fileSize?: string | null;
+                  ph?: boolean | null;
+                  id?: string | null;
+                  blockName?: string | null;
+                  blockType: 'download';
+                }
+              | {
+                  title?: string | null;
+                  days?:
+                    | {
+                        label?: string | null;
+                        items?:
+                          | {
+                              time?: string | null;
+                              title?: string | null;
+                              detail?: string | null;
+                              id?: string | null;
+                            }[]
+                          | null;
+                        id?: string | null;
+                      }[]
+                    | null;
+                  ph?: boolean | null;
+                  id?: string | null;
+                  blockName?: string | null;
+                  blockType: 'agenda';
+                }
+              | {
+                  title?: string | null;
+                  people?:
+                    | {
+                        name?: string | null;
+                        role?: string | null;
+                        organisation?: string | null;
+                        bio?: string | null;
+                        photo?: (string | null) | Media;
+                        photoSrc?: string | null;
+                        photoX?: number | null;
+                        photoY?: number | null;
+                        id?: string | null;
+                      }[]
+                    | null;
+                  ph?: boolean | null;
+                  id?: string | null;
+                  blockName?: string | null;
+                  blockType: 'speakers';
+                }
+              | {
+                  statistic?: (string | null) | Statistic;
+                  value?: string | null;
+                  label?: string | null;
+                  note?: string | null;
+                  ph?: boolean | null;
+                  id?: string | null;
+                  blockName?: string | null;
+                  blockType: 'statistic';
+                }
+            )[]
+          | null;
+        id?: string | null;
+      }[]
+    | null;
+  seo?: {
+    /**
+     * Leave blank to use the page heading. " — SAMS Global" is added for you.
+     */
+    title?: string | null;
+    /**
+     * About 150 characters. Leave blank to use the introduction.
+     */
+    description?: string | null;
+    /**
+     * 1200 × 630. Leave blank to use the page's own image or the site default.
+     */
+    image?: (string | null) | Media;
+  };
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "testimonials".
  */
 export interface Testimonial {
@@ -1094,6 +1442,109 @@ export interface Registration {
   organisation: string;
   source?: string | null;
   ipHash?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "email-log".
+ */
+export interface EmailLog {
+  id: string;
+  to: string;
+  subject: string;
+  kind: 'confirmation' | 'reminder' | 'joining-link' | 'update' | 'invitation' | 'code' | 'reset';
+  event?: (string | null) | Event;
+  registration?: (string | null) | Registration;
+  meetLink?: string | null;
+  status: 'logged' | 'sent' | 'failed';
+  error?: string | null;
+  sentAt: string;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "email-reminders".
+ */
+export interface EmailReminder {
+  id: string;
+  event: string | Event;
+  registration: string | Registration;
+  offset: '1w' | '3d' | '1d' | '3h' | '1h' | '15m';
+  sendAt: string;
+  status: 'pending' | 'claimed' | 'sent' | 'failed';
+  claimedAt?: string | null;
+  sentAt?: string | null;
+  error?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "brochure-versions".
+ */
+export interface BrochureVersion {
+  id: string;
+  brochure: string | Brochure;
+  version: number;
+  file: string | BrochureFile;
+  pageCount?: number | null;
+  sizeBytes?: number | null;
+  publishedAt: string;
+  publishedBy?: (string | null) | User;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "users".
+ */
+export interface User {
+  id: string;
+  name?: string | null;
+  role: string | Role;
+  /**
+   * A suspended person cannot sign in, and any open session ends.
+   */
+  accountStatus: 'active' | 'invited' | 'suspended';
+  /**
+   * Added to the role for this person only.
+   */
+  extraPermissions?: string[] | null;
+  updatedAt: string;
+  createdAt: string;
+  email: string;
+  resetPasswordToken?: string | null;
+  resetPasswordExpiration?: string | null;
+  salt?: string | null;
+  hash?: string | null;
+  resetPasswordRequestedAt?: string | null;
+  loginAttempts?: number | null;
+  lockUntil?: string | null;
+  sessions?:
+    | {
+        id: string;
+        createdAt?: string | null;
+        expiresAt: string;
+      }[]
+    | null;
+  password?: string | null;
+  collection: 'users';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "roles".
+ */
+export interface Role {
+  id: string;
+  name: string;
+  description?: string | null;
+  /**
+   * Everything, including users, site settings, contact data and the audit log. Permissions below are ignored.
+   */
+  fullAccess?: boolean | null;
+  permissions?: string[] | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -1164,53 +1615,72 @@ export interface CrmTrial {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "users".
+ * via the `definition` "calculator-codes".
  */
-export interface User {
+export interface CalculatorCode {
   id: string;
-  name?: string | null;
-  role: string | Role;
-  /**
-   * A suspended person cannot sign in, and any open session ends.
-   */
-  accountStatus: 'active' | 'suspended';
-  /**
-   * Added to the role for this person only.
-   */
-  extraPermissions?: string[] | null;
+  email: string;
+  codeHash: string;
+  details:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  expiresAt: string;
+  attemptsLeft: number;
+  resendAfter: string;
+  verifiedAt?: string | null;
+  ipHash?: string | null;
   updatedAt: string;
   createdAt: string;
-  email: string;
-  resetPasswordToken?: string | null;
-  resetPasswordExpiration?: string | null;
-  salt?: string | null;
-  hash?: string | null;
-  resetPasswordRequestedAt?: string | null;
-  loginAttempts?: number | null;
-  lockUntil?: string | null;
-  sessions?:
-    | {
-        id: string;
-        createdAt?: string | null;
-        expiresAt: string;
-      }[]
-    | null;
-  password?: string | null;
-  collection: 'users';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "roles".
+ * via the `definition` "calculator-enquiries".
  */
-export interface Role {
+export interface CalculatorEnquiry {
   id: string;
   name: string;
-  description?: string | null;
-  /**
-   * Everything, including users, site settings, contact data and the audit log. Permissions below are ignored.
-   */
-  fullAccess?: boolean | null;
-  permissions?: string[] | null;
+  email: string;
+  emailVerified: boolean;
+  verifiedAt?: string | null;
+  institution: string;
+  jobTitle: string;
+  country: string;
+  currency: string;
+  inputs:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  results:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  settingsSnapshot:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  askedFor: 'none' | 'business-case' | 'demo';
+  ipHash?: string | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -1237,7 +1707,10 @@ export interface AuditLog {
     | 'user.delete'
     | 'role.create'
     | 'role.update'
-    | 'role.delete';
+    | 'role.delete'
+    | 'email.send'
+    | 'settings.update'
+    | 'page.replace';
   entityType: string;
   entityId?: string | null;
   entityLabel?: string | null;
@@ -1264,6 +1737,107 @@ export interface PayloadKv {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "payload-jobs".
+ */
+export interface PayloadJob {
+  id: string;
+  /**
+   * Input data provided to the job
+   */
+  input?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  taskStatus?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  completedAt?: string | null;
+  totalTried?: number | null;
+  /**
+   * If hasError is true this job will not be retried
+   */
+  hasError?: boolean | null;
+  /**
+   * If hasError is true, this is the error that caused it
+   */
+  error?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  /**
+   * Task execution log
+   */
+  log?:
+    | {
+        executedAt: string;
+        completedAt: string;
+        taskSlug: 'inline' | 'sendDueReminders';
+        taskID: string;
+        input?:
+          | {
+              [k: string]: unknown;
+            }
+          | unknown[]
+          | string
+          | number
+          | boolean
+          | null;
+        output?:
+          | {
+              [k: string]: unknown;
+            }
+          | unknown[]
+          | string
+          | number
+          | boolean
+          | null;
+        state: 'failed' | 'succeeded';
+        error?:
+          | {
+              [k: string]: unknown;
+            }
+          | unknown[]
+          | string
+          | number
+          | boolean
+          | null;
+        id?: string | null;
+      }[]
+    | null;
+  taskSlug?: ('inline' | 'sendDueReminders') | null;
+  queue?: string | null;
+  waitUntil?: string | null;
+  processing?: boolean | null;
+  meta?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-locked-documents".
  */
 export interface PayloadLockedDocument {
@@ -1286,6 +1860,10 @@ export interface PayloadLockedDocument {
         value: string | SitePage;
       } | null)
     | ({
+        relationTo: 'pages';
+        value: string | Page;
+      } | null)
+    | ({
         relationTo: 'products';
         value: string | Product;
       } | null)
@@ -1306,12 +1884,24 @@ export interface PayloadLockedDocument {
         value: string | Registration;
       } | null)
     | ({
+        relationTo: 'email-log';
+        value: string | EmailLog;
+      } | null)
+    | ({
+        relationTo: 'email-reminders';
+        value: string | EmailReminder;
+      } | null)
+    | ({
         relationTo: 'brochures';
         value: string | Brochure;
       } | null)
     | ({
         relationTo: 'brochure-files';
         value: string | BrochureFile;
+      } | null)
+    | ({
+        relationTo: 'brochure-versions';
+        value: string | BrochureVersion;
       } | null)
     | ({
         relationTo: 'brochure-requests';
@@ -1324,6 +1914,14 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'crm-trials';
         value: string | CrmTrial;
+      } | null)
+    | ({
+        relationTo: 'calculator-codes';
+        value: string | CalculatorCode;
+      } | null)
+    | ({
+        relationTo: 'calculator-enquiries';
+        value: string | CalculatorEnquiry;
       } | null)
     | ({
         relationTo: 'media';
@@ -1391,6 +1989,7 @@ export interface PreviewCardsSelect<T extends boolean = true> {
   name?: T;
   eyebrow?: T;
   title?: T;
+  subtitle?: T;
   details?: T;
   body?: T;
   image?: T;
@@ -1399,6 +1998,7 @@ export interface PreviewCardsSelect<T extends boolean = true> {
     | {
         x?: T;
         y?: T;
+        zoom?: T;
       };
   buttonLabel?: T;
   link?:
@@ -1411,6 +2011,7 @@ export interface PreviewCardsSelect<T extends boolean = true> {
   showOnHome?: T;
   showOnPages?: T;
   sortOrder?: T;
+  archived?: T;
   updatedAt?: T;
   createdAt?: T;
   _status?: T;
@@ -1908,6 +2509,273 @@ export interface SitePagesSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "pages_select".
+ */
+export interface PagesSelect<T extends boolean = true> {
+  title?: T;
+  slug?: T;
+  starter?: T;
+  archived?: T;
+  archivedAt?: T;
+  everPublished?: T;
+  replacementOf?: T;
+  inNav?: T;
+  navLabel?: T;
+  hero?:
+    | T
+    | {
+        headline?: T;
+        subtitle?: T;
+        details?: T;
+        primaryLabel?: T;
+        primaryHref?: T;
+        secondaryLabel?: T;
+        secondaryHref?: T;
+        useOwnPhoto?: T;
+        media?: T;
+        imageSrc?: T;
+        imageAlt?: T;
+        focalX?: T;
+        focalY?: T;
+        zoom?: T;
+      };
+  sections?:
+    | T
+    | {
+        layout?: T;
+        bg?: T;
+        heading?: T;
+        hidden?: T;
+        splitAt?: T;
+        leftBlocks?:
+          | T
+          | {
+              text?:
+                | T
+                | {
+                    md?: T;
+                    ph?: T;
+                    id?: T;
+                    blockName?: T;
+                  };
+              image?:
+                | T
+                | {
+                    media?: T;
+                    src?: T;
+                    alt?: T;
+                    decorative?: T;
+                    x?: T;
+                    y?: T;
+                    zoom?: T;
+                    ratio?: T;
+                    caption?: T;
+                    ph?: T;
+                    id?: T;
+                    blockName?: T;
+                  };
+              button?:
+                | T
+                | {
+                    label?: T;
+                    href?: T;
+                    style?: T;
+                    ph?: T;
+                    id?: T;
+                    blockName?: T;
+                  };
+              download?:
+                | T
+                | {
+                    source?: T;
+                    brochure?: T;
+                    brochureSlug?: T;
+                    title?: T;
+                    description?: T;
+                    url?: T;
+                    fileName?: T;
+                    fileSize?: T;
+                    ph?: T;
+                    id?: T;
+                    blockName?: T;
+                  };
+              agenda?:
+                | T
+                | {
+                    title?: T;
+                    days?:
+                      | T
+                      | {
+                          label?: T;
+                          items?:
+                            | T
+                            | {
+                                time?: T;
+                                title?: T;
+                                detail?: T;
+                                id?: T;
+                              };
+                          id?: T;
+                        };
+                    ph?: T;
+                    id?: T;
+                    blockName?: T;
+                  };
+              speakers?:
+                | T
+                | {
+                    title?: T;
+                    people?:
+                      | T
+                      | {
+                          name?: T;
+                          role?: T;
+                          organisation?: T;
+                          bio?: T;
+                          photo?: T;
+                          photoSrc?: T;
+                          photoX?: T;
+                          photoY?: T;
+                          id?: T;
+                        };
+                    ph?: T;
+                    id?: T;
+                    blockName?: T;
+                  };
+              statistic?:
+                | T
+                | {
+                    statistic?: T;
+                    value?: T;
+                    label?: T;
+                    note?: T;
+                    ph?: T;
+                    id?: T;
+                    blockName?: T;
+                  };
+            };
+        rightBlocks?:
+          | T
+          | {
+              text?:
+                | T
+                | {
+                    md?: T;
+                    ph?: T;
+                    id?: T;
+                    blockName?: T;
+                  };
+              image?:
+                | T
+                | {
+                    media?: T;
+                    src?: T;
+                    alt?: T;
+                    decorative?: T;
+                    x?: T;
+                    y?: T;
+                    zoom?: T;
+                    ratio?: T;
+                    caption?: T;
+                    ph?: T;
+                    id?: T;
+                    blockName?: T;
+                  };
+              button?:
+                | T
+                | {
+                    label?: T;
+                    href?: T;
+                    style?: T;
+                    ph?: T;
+                    id?: T;
+                    blockName?: T;
+                  };
+              download?:
+                | T
+                | {
+                    source?: T;
+                    brochure?: T;
+                    brochureSlug?: T;
+                    title?: T;
+                    description?: T;
+                    url?: T;
+                    fileName?: T;
+                    fileSize?: T;
+                    ph?: T;
+                    id?: T;
+                    blockName?: T;
+                  };
+              agenda?:
+                | T
+                | {
+                    title?: T;
+                    days?:
+                      | T
+                      | {
+                          label?: T;
+                          items?:
+                            | T
+                            | {
+                                time?: T;
+                                title?: T;
+                                detail?: T;
+                                id?: T;
+                              };
+                          id?: T;
+                        };
+                    ph?: T;
+                    id?: T;
+                    blockName?: T;
+                  };
+              speakers?:
+                | T
+                | {
+                    title?: T;
+                    people?:
+                      | T
+                      | {
+                          name?: T;
+                          role?: T;
+                          organisation?: T;
+                          bio?: T;
+                          photo?: T;
+                          photoSrc?: T;
+                          photoX?: T;
+                          photoY?: T;
+                          id?: T;
+                        };
+                    ph?: T;
+                    id?: T;
+                    blockName?: T;
+                  };
+              statistic?:
+                | T
+                | {
+                    statistic?: T;
+                    value?: T;
+                    label?: T;
+                    note?: T;
+                    ph?: T;
+                    id?: T;
+                    blockName?: T;
+                  };
+            };
+        id?: T;
+      };
+  seo?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        image?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "products_select".
  */
 export interface ProductsSelect<T extends boolean = true> {
@@ -2015,6 +2883,7 @@ export interface OrganisationsSelect<T extends boolean = true> {
   description?: T;
   inLogoStrip?: T;
   stripOrder?: T;
+  partnerOrder?: T;
   updatedAt?: T;
   createdAt?: T;
   _status?: T;
@@ -2056,6 +2925,7 @@ export interface EventsSelect<T extends boolean = true> {
   endTime?: T;
   timeZone?: T;
   location?: T;
+  meetLink?: T;
   registration?: T;
   registerUrl?: T;
   summary?: T;
@@ -2089,6 +2959,22 @@ export interface EventsSelect<T extends boolean = true> {
   recordingUrl?: T;
   articleUrl?: T;
   slidesUrl?: T;
+  email?:
+    | T
+    | {
+        confirmationSubject?: T;
+        confirmationBody?: T;
+        reminderOffsets?: T;
+        reminderSubject?: T;
+        reminderBody?: T;
+      };
+  trackingLinks?:
+    | T
+    | {
+        key?: T;
+        label?: T;
+        id?: T;
+      };
   seo?:
     | T
     | {
@@ -2116,6 +3002,39 @@ export interface RegistrationsSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "email-log_select".
+ */
+export interface EmailLogSelect<T extends boolean = true> {
+  to?: T;
+  subject?: T;
+  kind?: T;
+  event?: T;
+  registration?: T;
+  meetLink?: T;
+  status?: T;
+  error?: T;
+  sentAt?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "email-reminders_select".
+ */
+export interface EmailRemindersSelect<T extends boolean = true> {
+  event?: T;
+  registration?: T;
+  offset?: T;
+  sendAt?: T;
+  status?: T;
+  claimedAt?: T;
+  sentAt?: T;
+  error?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "brochures_select".
  */
 export interface BrochuresSelect<T extends boolean = true> {
@@ -2131,6 +3050,8 @@ export interface BrochuresSelect<T extends boolean = true> {
         id?: T;
       };
   cover?: T;
+  useCoverFromPdf?: T;
+  pageOneCover?: T;
   file?: T;
   pageCount?: T;
   edition?: T;
@@ -2153,6 +3074,8 @@ export interface BrochuresSelect<T extends boolean = true> {
  */
 export interface BrochureFilesSelect<T extends boolean = true> {
   title?: T;
+  pageCount?: T;
+  pageOneCover?: T;
   updatedAt?: T;
   createdAt?: T;
   url?: T;
@@ -2164,6 +3087,21 @@ export interface BrochureFilesSelect<T extends boolean = true> {
   height?: T;
   focalX?: T;
   focalY?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "brochure-versions_select".
+ */
+export interface BrochureVersionsSelect<T extends boolean = true> {
+  brochure?: T;
+  version?: T;
+  file?: T;
+  pageCount?: T;
+  sizeBytes?: T;
+  publishedAt?: T;
+  publishedBy?: T;
+  updatedAt?: T;
+  createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -2217,6 +3155,43 @@ export interface CrmTrialsSelect<T extends boolean = true> {
   phone?: T;
   termsAcceptedAt?: T;
   source?: T;
+  ipHash?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "calculator-codes_select".
+ */
+export interface CalculatorCodesSelect<T extends boolean = true> {
+  email?: T;
+  codeHash?: T;
+  details?: T;
+  expiresAt?: T;
+  attemptsLeft?: T;
+  resendAfter?: T;
+  verifiedAt?: T;
+  ipHash?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "calculator-enquiries_select".
+ */
+export interface CalculatorEnquiriesSelect<T extends boolean = true> {
+  name?: T;
+  email?: T;
+  emailVerified?: T;
+  verifiedAt?: T;
+  institution?: T;
+  jobTitle?: T;
+  country?: T;
+  currency?: T;
+  inputs?: T;
+  results?: T;
+  settingsSnapshot?: T;
+  askedFor?: T;
   ipHash?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -2347,6 +3322,38 @@ export interface PayloadKvSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "payload-jobs_select".
+ */
+export interface PayloadJobsSelect<T extends boolean = true> {
+  input?: T;
+  taskStatus?: T;
+  completedAt?: T;
+  totalTried?: T;
+  hasError?: T;
+  error?: T;
+  log?:
+    | T
+    | {
+        executedAt?: T;
+        completedAt?: T;
+        taskSlug?: T;
+        taskID?: T;
+        input?: T;
+        output?: T;
+        state?: T;
+        error?: T;
+        id?: T;
+      };
+  taskSlug?: T;
+  queue?: T;
+  waitUntil?: T;
+  processing?: T;
+  meta?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-locked-documents_select".
  */
 export interface PayloadLockedDocumentsSelect<T extends boolean = true> {
@@ -2386,6 +3393,11 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
 export interface ProductPreview {
   id: string;
   pay: {
+    homepageIntro?: {
+      heading?: string | null;
+      introduction?: string | null;
+      example?: string | null;
+    };
     title: string;
     text: string;
     /**
@@ -2406,6 +3418,11 @@ export interface ProductPreview {
       | null;
   };
   manage: {
+    homepageIntro?: {
+      heading?: string | null;
+      introduction?: string | null;
+      example?: string | null;
+    };
     title: string;
     text: string;
     /**
@@ -2436,6 +3453,11 @@ export interface ProductPreview {
       | null;
   };
   planner: {
+    homepageIntro?: {
+      heading?: string | null;
+      introduction?: string | null;
+      example?: string | null;
+    };
     title: string;
     text: string;
     /**
@@ -2471,6 +3493,11 @@ export interface ProductPreview {
       | null;
   };
   crm: {
+    homepageIntro?: {
+      heading?: string | null;
+      introduction?: string | null;
+      example?: string | null;
+    };
     title: string;
     text: string;
     /**
@@ -2499,6 +3526,36 @@ export interface ProductPreview {
         }[]
       | null;
   };
+  _status?: ('draft' | 'published') | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "homepage-feature".
+ */
+export interface HomepageFeature {
+  id: string;
+  /**
+   * Shown on the homepage when no upcoming published event is marked featured.
+   */
+  fallbackKind: 'brochure' | 'event' | 'article';
+  fallbackEvent?: (string | null) | Event;
+  /**
+   * Defaults to SAMS Global Business Brochure when left blank.
+   */
+  fallbackBrochure?: (string | null) | Brochure;
+  _status?: ('draft' | 'published') | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "testimonial-order".
+ */
+export interface TestimonialOrder {
+  id: string;
+  order?: (string | Testimonial)[] | null;
   _status?: ('draft' | 'published') | null;
   updatedAt?: string | null;
   createdAt?: string | null;
@@ -2602,6 +3659,63 @@ export interface CrmPricing {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "calculator-settings".
+ */
+export interface CalculatorSetting {
+  id: string;
+  /**
+   * Share of commission claims turned green immediately after verification across SAMS Pay.
+   */
+  benchmarkRatePct: number;
+  /**
+   * Displayed in the benchmark box ("X of Y lifetime SAMS Pay commission claims…").
+   */
+  lifetimeClaims: number;
+  /**
+   * Displayed in the benchmark box alongside lifetime claims.
+   */
+  instantClaims: number;
+  /**
+   * Used to express released hours in working days ("a working day is taken as 7.5 hours").
+   */
+  workingDayHours: number;
+  /**
+   * Illustrative employment cost per productive hour in GBP.
+   */
+  ukStaffCost: number;
+  defaultNewStudents: number;
+  minNewStudents: number;
+  maxNewStudents: number;
+  defaultAgentPct: number;
+  minAgentPct: number;
+  maxAgentPct: number;
+  defaultAdditionalClaims: number;
+  minAdditionalClaims: number;
+  maxAdditionalClaims: number;
+  defaultMinutesPerClaim: number;
+  minMinutesPerClaim: number;
+  maxMinutesPerClaim: number;
+  /**
+   * Slider min, max and illustration cost per currency. Any currency without a row uses 1–10,000.
+   */
+  staffCostRanges?:
+    | {
+        currency: string;
+        min: number;
+        max: number;
+        illustration?: number | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * One domain per line. Exact domains and all subdomains are blocked in Step 1.
+   */
+  blockedDomains?: string | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "site-settings".
  */
 export interface SiteSetting {
@@ -2676,12 +3790,37 @@ export interface Navigation {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "payload-jobs-stats".
+ */
+export interface PayloadJobsStat {
+  id: string;
+  stats?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "product-previews_select".
  */
 export interface ProductPreviewsSelect<T extends boolean = true> {
   pay?:
     | T
     | {
+        homepageIntro?:
+          | T
+          | {
+              heading?: T;
+              introduction?: T;
+              example?: T;
+            };
         title?: T;
         text?: T;
         linkLabel?: T;
@@ -2698,6 +3837,13 @@ export interface ProductPreviewsSelect<T extends boolean = true> {
   manage?:
     | T
     | {
+        homepageIntro?:
+          | T
+          | {
+              heading?: T;
+              introduction?: T;
+              example?: T;
+            };
         title?: T;
         text?: T;
         linkLabel?: T;
@@ -2721,6 +3867,13 @@ export interface ProductPreviewsSelect<T extends boolean = true> {
   planner?:
     | T
     | {
+        homepageIntro?:
+          | T
+          | {
+              heading?: T;
+              introduction?: T;
+              example?: T;
+            };
         title?: T;
         text?: T;
         linkLabel?: T;
@@ -2751,6 +3904,13 @@ export interface ProductPreviewsSelect<T extends boolean = true> {
   crm?:
     | T
     | {
+        homepageIntro?:
+          | T
+          | {
+              heading?: T;
+              introduction?: T;
+              example?: T;
+            };
         title?: T;
         text?: T;
         linkLabel?: T;
@@ -2770,6 +3930,30 @@ export interface ProductPreviewsSelect<T extends boolean = true> {
               id?: T;
             };
       };
+  _status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "homepage-feature_select".
+ */
+export interface HomepageFeatureSelect<T extends boolean = true> {
+  fallbackKind?: T;
+  fallbackEvent?: T;
+  fallbackBrochure?: T;
+  _status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "testimonial-order_select".
+ */
+export interface TestimonialOrderSelect<T extends boolean = true> {
+  order?: T;
   _status?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -2852,6 +4036,42 @@ export interface CrmPricingSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "calculator-settings_select".
+ */
+export interface CalculatorSettingsSelect<T extends boolean = true> {
+  benchmarkRatePct?: T;
+  lifetimeClaims?: T;
+  instantClaims?: T;
+  workingDayHours?: T;
+  ukStaffCost?: T;
+  defaultNewStudents?: T;
+  minNewStudents?: T;
+  maxNewStudents?: T;
+  defaultAgentPct?: T;
+  minAgentPct?: T;
+  maxAgentPct?: T;
+  defaultAdditionalClaims?: T;
+  minAdditionalClaims?: T;
+  maxAdditionalClaims?: T;
+  defaultMinutesPerClaim?: T;
+  minMinutesPerClaim?: T;
+  maxMinutesPerClaim?: T;
+  staffCostRanges?:
+    | T
+    | {
+        currency?: T;
+        min?: T;
+        max?: T;
+        illustration?: T;
+        id?: T;
+      };
+  blockedDomains?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "site-settings_select".
  */
 export interface SiteSettingsSelect<T extends boolean = true> {
@@ -2922,6 +4142,16 @@ export interface NavigationSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "payload-jobs-stats_select".
+ */
+export interface PayloadJobsStatsSelect<T extends boolean = true> {
+  stats?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "collections_widget".
  */
 export interface CollectionsWidget {
@@ -2929,6 +4159,18 @@ export interface CollectionsWidget {
     [k: string]: unknown;
   };
   width: 'full';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "TaskSendDueReminders".
+ */
+export interface TaskSendDueReminders {
+  input?: unknown;
+  output: {
+    claimed: number;
+    sent: number;
+    failed: number;
+  };
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

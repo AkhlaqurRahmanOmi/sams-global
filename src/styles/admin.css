@@ -13,12 +13,30 @@
  *
  * ## Payload classes targeted (keep in sync with the test)
  * app-header, app-header__bg, app-header__content, step-nav, nav, nav__wrap, nav__link,
- * nav__controls, nav-group__toggle, template-default, template-default__wrap, template-minimal,
+ * nav__header, nav__scroll, nav__controls, nav-group__toggle, template-default,
+ * template-default__wrap, template-default__nav-toggler-wrapper, template-minimal,
  * login__brand, btn, btn--style-primary, btn--style-secondary, confirmation-modal,
  * confirmation-modal__wrapper, confirmation-modal__content, confirmation-modal__controls,
  * payload__modal-item--enterDone, payload-toast-item, table, pill, doc-controls,
  * collection-list__header, render-title, list-header
  */
+
+@import "./admin/atoms.css";
+@import "./admin/molecules.css";
+@import "./admin/shell.css";
+@import "./admin/overview.css";
+@import "./admin/homepage-feature.css";
+@import "./admin/events.css";
+@import "./admin/brochures.css";
+@import "./admin/testimonials.css";
+@import "./admin/partners.css";
+@import "./admin/users-access.css";
+@import "./admin/preview-editor.css";
+@import "./admin/product-previews.css";
+@import "./admin/preview-cards.css";
+@import "./admin/statistics.css";
+@import "./admin/calculator.css";
+@import "./admin/pages.css";
 
 /* ---------- Payload variables ---------- */
 :root {
@@ -87,6 +105,16 @@ html[data-theme] body {
   outline-color: var(--admin-focus);
 }
 
+/* ---------- Custom top header replaces Payload's internal .app-header and floating toggler ---------- */
+.app-header,
+.template-default__nav-toggler-wrapper {
+  display: none;
+}
+
+.template-default__wrap {
+  background: var(--admin-canvas-bg);
+}
+
 /* ---------- Header bar (admin-ui.css .adm-top: teal, orange rule) ---------- */
 .app-header__bg {
   background: var(--admin-header-bg);
@@ -126,6 +154,8 @@ html[data-theme] body {
 
 /* ---------- Sidebar (AdminNav.dc.html) ---------- */
 .nav {
+  --nav-padding-block-start: var(--space-10);
+
   background: var(--admin-nav-bg);
   border-right: var(--border-width-thin) solid var(--admin-line);
 }
@@ -136,6 +166,36 @@ html[data-theme] body {
 
 .nav__link {
   border-radius: var(--radius-control);
+}
+
+/* Desktop (>= 1024px): fixed sidebar column, always visible regardless of navOpen preference. */
+@media (--bp-lg) {
+  .template-default {
+    grid-template-columns: var(--admin-nav-w) minmax(0, 1fr);
+  }
+
+  .nav {
+    --nav-padding-block-start: var(--space-0);
+
+    position: static;
+    display: flex;
+    flex-direction: column;
+    width: var(--admin-nav-w);
+    height: auto;
+    min-height: 100%;
+    overflow: visible;
+    opacity: 1;
+  }
+
+  .nav__header {
+    display: none;
+  }
+
+  .nav__scroll {
+    flex: 1;
+    height: auto;
+    min-height: 100%;
+  }
 }
 
 /* ---------- Buttons: pills ---------- */

@@ -24,6 +24,7 @@
     "test:int": "cross-env NODE_OPTIONS=--no-deprecation vitest run --config ./vitest.config.mts"
   },
   "dependencies": {
+    "@napi-rs/canvas": "1.2.1",
     "@payloadcms/db-postgres": "3.95.0",
     "@payloadcms/next": "3.95.0",
     "@payloadcms/plugin-redirects": "3.95.0",
@@ -36,6 +37,7 @@
     "motion": "15.0.2",
     "next": "16.4.6",
     "payload": "3.95.0",
+    "pdfjs-dist": "6.5.438",
     "react": "19.2.9",
     "react-dom": "19.2.9",
     "sharp": "0.35.4"

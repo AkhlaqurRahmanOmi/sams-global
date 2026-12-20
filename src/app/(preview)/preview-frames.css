@@ -1,0 +1,75 @@
+/* Minimal preview frame layout styling (spec 19, Task C1). */
+
+.c-pv-frame {
+  padding: var(--space-4);
+}
+
+.c-pv-frame--teal {
+  background: var(--deep-teal);
+  color: var(--white);
+}
+
+.c-pv-frame--white {
+  background: var(--surface-page);
+  color: var(--text-primary);
+}
+
+.c-pv-frame__stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.c-pv-frame__intro {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  border-radius: var(--radius-panel);
+  background: var(--surface-raised);
+  color: var(--text-primary);
+}
+
+.c-pv-frame__eyebrow {
+  margin: 0;
+  color: var(--brand-strong);
+  font-size: var(--fs-micro);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--ls-eyebrow);
+  text-transform: uppercase;
+}
+
+.c-pv-frame__heading {
+  margin: 0;
+  font-size: var(--fs-lead);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-snug);
+}
+
+.c-pv-frame__copy {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: var(--fs-small);
+}
+
+.c-pv-frame__example {
+  margin: 0;
+  font-size: var(--fs-small);
+}
+
+.c-pv-frame__slot {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.c-pv-frame__note {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: var(--fs-small);
+}
+
+.c-pv-frame__band {
+  padding: var(--space-4);
+  border-radius: var(--radius-panel);
+}

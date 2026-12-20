@@ -3,7 +3,12 @@
  * request (and transaction), so a failed audit write fails the action. Draft saves are not logged.
  * System writes without a signed-in user (migrations, seeds) are not logged.
  */
-import type { CollectionAfterChangeHook, CollectionAfterDeleteHook, PayloadRequest } from 'payload'
+import type {
+  CollectionAfterChangeHook,
+  CollectionAfterDeleteHook,
+  GlobalAfterChangeHook,
+  PayloadRequest,
+} from 'payload'
 
 import { liveStatusBefore } from '../access/guards'
 
@@ -20,6 +25,9 @@ export const AUDIT_ACTIONS = [
   'role.create',
   'role.update',
   'role.delete',
+  'email.send',
+  'settings.update',
+  'page.replace',
 ] as const
 
 export type AuditAction = (typeof AUDIT_ACTIONS)[number]
@@ -125,4 +133,23 @@ export const auditContentAfterDelete: CollectionAfterDeleteHook = async ({
 function isDraftSave(req: PayloadRequest): boolean {
   const draft = (req.query as Record<string, unknown> | undefined)?.draft
   return draft === true || draft === 'true'
+}
+
+/** Records global publishes (e.g. `global:homepage-feature`) in the audit log. */
+export function auditGlobalAfterChange(label: string): GlobalAfterChangeHook {
+  return async ({ doc, global, previousDoc, req }) => {
+    if (!req.user || req.context?.skipAudit || isDraftSave(req)) return doc
+    const nextStatus = (doc as { _status?: string } | undefined)?._status
+    const prevStatus = (previousDoc as { _status?: string } | undefined)?._status
+    if (nextStatus === 'published') {
+      await writeAudit(req, {
+        action: 'publish',
+        entityType: `global:${global.slug}`,
+        entityId: global.slug,
+        entityLabel: label,
+        detail: prevStatus === 'published' ? 'republished' : null,
+      })
+    }
+    return doc
+  }
 }

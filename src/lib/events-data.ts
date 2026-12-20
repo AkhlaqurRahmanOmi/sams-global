@@ -79,7 +79,7 @@ function serializeEvent(doc: Event): PublicEvent {
   }
 }
 
-async function fetchPublishedEvents(): Promise<PublicEvent[]> {
+export async function fetchPublishedEvents(): Promise<PublicEvent[]> {
   const payload = await getPayloadClient()
 
   const result = await payload.find({

@@ -16,6 +16,16 @@ const figures = (rows: Array<{ value?: string | null; label?: string | null }> |
     .map((f) => ({ value: str(f.value), label: str(f.label) }))
     .filter((f) => f.value && f.label)
 
+function serializeIntro(raw: unknown) {
+  if (!raw || typeof raw !== 'object') return undefined
+  const r = raw as { heading?: string | null; introduction?: string | null; example?: string | null }
+  const heading = str(r.heading)
+  const introduction = str(r.introduction)
+  const example = str(r.example)
+  if (!heading && !introduction && !example) return undefined
+  return { heading, introduction, example }
+}
+
 /** Stored global → view data. `InAction` points each link at the live product page. */
 export function serializePreviews(doc: ProductPreview | null | undefined): ProductPreviewsData {
   // Before the first publish the global is empty: show the prototype content, as the migration seeds it.
@@ -25,6 +35,7 @@ export function serializePreviews(doc: ProductPreview | null | undefined): Produ
 
   return {
     pay: {
+      homepageIntro: serializeIntro((doc.pay as unknown as Record<string, unknown>)?.homepageIntro),
       title: str(doc.pay.title),
       text: str(doc.pay.text),
       linkLabel: str(doc.pay.linkLabel),
@@ -37,6 +48,7 @@ export function serializePreviews(doc: ProductPreview | null | undefined): Produ
       })),
     },
     manage: {
+      homepageIntro: serializeIntro((doc.manage as unknown as Record<string, unknown>)?.homepageIntro),
       title: str(doc.manage?.title),
       text: str(doc.manage?.text),
       linkLabel: str(doc.manage?.linkLabel),
@@ -50,6 +62,7 @@ export function serializePreviews(doc: ProductPreview | null | undefined): Produ
       })),
     },
     planner: {
+      homepageIntro: serializeIntro((doc.planner as unknown as Record<string, unknown>)?.homepageIntro),
       title: str(doc.planner?.title),
       text: str(doc.planner?.text),
       linkLabel: str(doc.planner?.linkLabel),
@@ -68,6 +81,7 @@ export function serializePreviews(doc: ProductPreview | null | undefined): Produ
       })),
     },
     crm: {
+      homepageIntro: serializeIntro((doc.crm as unknown as Record<string, unknown>)?.homepageIntro),
       title: str(doc.crm?.title),
       text: str(doc.crm?.text),
       linkLabel: str(doc.crm?.linkLabel),

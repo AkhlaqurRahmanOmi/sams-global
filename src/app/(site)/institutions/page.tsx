@@ -8,6 +8,8 @@ import { HeroBlend } from '@/components/organisms/HeroBlend'
 import { ProgrammeCallout } from '@/components/organisms/ProgrammeCallout'
 import { UsesGrid } from '@/components/organisms/UsesGrid'
 import { getInstitutionsContent } from '@/lib/audience'
+import { SAMS_CALCULATOR_PATH } from '@/lib/calculator/formulas'
+import { isEmailSenderConfigured } from '@/lib/email/adapter'
 import { getPageHero } from '@/lib/hero'
 import { StatTiles } from '@/components/organisms/StatTiles'
 import { PARTNERS_LINK, TrustedBy } from '@/components/organisms/TrustedBy'
@@ -55,6 +57,11 @@ export default async function InstitutionsPage() {
       <HeroBlend hero={hero} titleId="institutions-hero-title" />
       {content && content.products.items.length > 0 ? (
         <AudienceProducts
+          action={
+            isEmailSenderConfigured()
+              ? { label: 'SAMS Pay savings calculator', href: SAMS_CALCULATOR_PATH }
+              : null
+          }
           heading={content.products.heading}
           independence={content.products.independence}
           items={content.products.items}

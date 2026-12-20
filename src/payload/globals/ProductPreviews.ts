@@ -51,6 +51,16 @@ const text = (name: string, label: string, required = true, description?: string
 })
 
 const common: Field[] = [
+  {
+    name: 'homepageIntro',
+    label: 'Homepage introduction',
+    type: 'group',
+    fields: [
+      text('heading', 'Heading', false),
+      { name: 'introduction', label: 'Introduction', type: 'textarea', required: false },
+      { name: 'example', label: 'In practice example', type: 'textarea', required: false },
+    ],
+  },
   text('title', 'Panel title'),
   { name: 'text', label: 'Panel text', type: 'textarea', required: true },
   text('linkLabel', 'Link label', true, 'The link always goes to the product page.'),
@@ -99,6 +109,15 @@ export const ProductPreviews: GlobalConfig = {
     group: 'Homepage',
     description:
       'The "See SAMS in action" panels on the homepage. Sample data only: every panel is labelled "Sample data" and none of it comes from Website statistics.',
+    components: {
+      views: {
+        edit: {
+          root: {
+            Component: '/payload/admin/views/ProductPreviewsView#ProductPreviewsView',
+          },
+        },
+      },
+    },
   },
   fields: [
     {

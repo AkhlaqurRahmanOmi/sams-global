@@ -32,6 +32,7 @@ export function PreviewCard({ card }: PreviewCardProps) {
   const cropVars = {
     '--crop-x': `${card.crop.x}%`,
     '--crop-y': `${card.crop.y}%`,
+    '--crop-zoom': String(card.crop.zoom && card.crop.zoom > 1 ? card.crop.zoom : 1),
   } as CSSProperties
 
   return (
@@ -57,6 +58,7 @@ export function PreviewCard({ card }: PreviewCardProps) {
         <h2 className="c-preview-card__title" id={headingId}>
           {card.title}
         </h2>
+        {card.subtitle ? <p className="c-preview-card__subtitle">{card.subtitle}</p> : null}
         {card.details.length > 0 ? (
           <div className="c-preview-card__details">
             {card.details.map((line, index) => (

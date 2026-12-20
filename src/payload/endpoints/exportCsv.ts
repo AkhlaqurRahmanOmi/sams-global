@@ -156,6 +156,25 @@ export const brochureRequestsExport = csvExportEndpoint({
     { header: 'Email', value: (r) => r.email },
     { header: 'Organisation', value: (r) => r.organisation },
   ],
+  filters: async (req) => {
+    const brochure = req.searchParams.get('brochure')
+    if (!brochure) return { where: [], detail: [] }
+    if (!UUID.test(brochure)) throw new APIError('Unknown brochure.', 400)
+    const doc = await req.payload
+      .findByID({
+        collection: 'brochures',
+        id: brochure,
+        depth: 0,
+        draft: true,
+        overrideAccess: true,
+        req,
+      })
+      .catch(() => null)
+    return {
+      where: [{ brochure: { equals: brochure } }],
+      detail: [`brochure ${doc?.title ?? brochure}`],
+    }
+  },
 })
 
 export const crmTrialsExport = csvExportEndpoint({

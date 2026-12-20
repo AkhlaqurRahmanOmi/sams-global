@@ -91,6 +91,20 @@ export const GUIDES: readonly Guide[] = [
     screen: { label: 'Product previews', href: '/admin/globals/product-previews' },
   },
   {
+    id: 'homepage-feature',
+    area: 'homepage',
+    title: 'Update the homepage feature card',
+    summary: 'Choose which upcoming event is featured on the homepage and what shows when none is scheduled.',
+    start: 'Sidebar → Website content → Homepage.',
+    steps: [
+      'Toggle “Featured on homepage” on the upcoming events you want to highlight.',
+      'Choose the fallback item (a brochure, event or article) shown when no featured event is upcoming.',
+      'Save draft or Publish to update the homepage card.',
+    ],
+    check: 'Check the live card preview on the right or view the homepage.',
+    screen: { label: 'Homepage feature', href: '/admin/homepage-feature' },
+  },
+  {
     id: 'stats',
     area: 'homepage',
     title: 'Manage website statistics',

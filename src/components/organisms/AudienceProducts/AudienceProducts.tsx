@@ -1,3 +1,4 @@
+import { Button } from '@/components/atoms/Button'
 import { Icon } from '@/components/atoms/Icon'
 import { AudienceProductCard } from '@/components/molecules/AudienceProductCard'
 import type { InstitutionsProductItem } from '@/lib/audience'
@@ -8,6 +9,7 @@ export interface AudienceProductsProps {
   heading: string
   items: InstitutionsProductItem[]
   independence?: string | null
+  action?: { label: string; href: string } | null
   headingId?: string
   className?: string
 }
@@ -16,6 +18,7 @@ export function AudienceProducts({
   heading,
   items,
   independence,
+  action,
   headingId = 'audience-products-title',
   className,
 }: AudienceProductsProps) {
@@ -41,6 +44,13 @@ export function AudienceProducts({
             <Icon className="c-audience-products__check" name="check-circle" size="md" />
             <span>{independence}</span>
           </p>
+        ) : null}
+        {action ? (
+          <div className="c-audience-products__action">
+            <Button href={action.href} variant="outline">
+              {action.label}
+            </Button>
+          </div>
         ) : null}
       </div>
     </section>

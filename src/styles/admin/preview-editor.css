@@ -1,0 +1,105 @@
+/* EditorWithPreview + PreviewBridge layout (spec 19, Task C1). */
+
+.c-adm-ed-preview {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5);
+  align-items: start;
+}
+
+@media (--bp-lg) {
+  .c-adm-ed-preview {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.95fr);
+  }
+
+  .c-adm-ed-preview--single {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.c-adm-ed-preview__form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.c-adm-ed-preview__aside {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--admin-card-pad);
+  border: var(--border-width-thin) solid var(--admin-card-border);
+  border-radius: var(--admin-card-radius);
+  background: var(--admin-card-bg);
+}
+
+.c-adm-ed-preview__aside--brand {
+  border-color: var(--admin-card-accent);
+  background: var(--brand);
+  color: var(--white);
+}
+
+@media (--bp-lg) {
+  .c-adm-ed-preview__aside {
+    position: sticky;
+    top: var(--space-4);
+  }
+}
+
+.c-adm-ed-preview__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.c-adm-ed-preview__titles {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-0-5);
+}
+
+.c-adm-ed-preview__heading {
+  margin: 0;
+  font-size: var(--fs-ui);
+  font-weight: var(--fw-semibold);
+}
+
+.c-adm-ed-preview__sub {
+  font-size: var(--fs-micro);
+  color: var(--admin-text-muted);
+}
+
+.c-adm-ed-preview__aside--brand .c-adm-ed-preview__sub {
+  color: var(--muted-on-dark);
+}
+
+.c-adm-ed-preview__dev-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1-5);
+}
+
+.c-adm-ed-preview__body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  overflow: hidden;
+}
+
+.c-adm-preview-frame {
+  display: block;
+  width: 100%;
+  min-height: var(--admin-preview-card-h);
+  border: var(--border-width-thin) solid var(--admin-line);
+  border-radius: var(--radius-md);
+  background: var(--surface-page);
+}
+
+.c-adm-preview-frame--mobile {
+  max-width: var(--audience-action-max-w);
+}

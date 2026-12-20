@@ -128,6 +128,17 @@ export async function ContactRouteView({
   }
   const resetHref = `${basePath}?${resetQuery.toString()}`
 
+  const strParam = (val: string | string[] | undefined, maxLen: number) => {
+    const raw = Array.isArray(val) ? val[0] : val
+    return typeof raw === 'string' && raw.trim() ? raw.trim().slice(0, maxLen) : ''
+  }
+  const initialValues = {
+    name: strParam(searchParams.name, 120),
+    email: strParam(searchParams.email, 254),
+    organisation: strParam(searchParams.organisation, 160),
+    message: strParam(searchParams.message, 2000),
+  }
+
   const breadcrumbSchema = breadcrumbList([
     { name: 'Home', url: '/' },
     { name: hero.name, url: basePath },
@@ -141,6 +152,7 @@ export async function ContactRouteView({
         content={content}
         hero={heroForType}
         initialProduct={selectedProduct?.key ?? null}
+        initialValues={initialValues}
         page={route}
         productOptions={productOptions}
         resetHref={resetHref}

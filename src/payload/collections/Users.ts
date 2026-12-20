@@ -3,6 +3,7 @@ import {
   type Access,
   type CollectionAfterChangeHook,
   type CollectionAfterDeleteHook,
+  type CollectionAfterLoginHook,
   type CollectionBeforeChangeHook,
   type CollectionBeforeDeleteHook,
   type CollectionBeforeLoginHook,
@@ -14,6 +15,7 @@ import { can } from '@/lib/access/can'
 import { validatePermissionKeys } from '@/lib/access/permissions'
 
 import { activeAccount, fieldAccess, hiddenUnless, loadAccessUser } from '../access/guards'
+import { usersInviteEndpoints } from '../endpoints/usersInvite'
 import { writeAudit } from '../hooks/audit'
 
 export const SUSPENDED_MESSAGE = 'This account is suspended.'
@@ -118,9 +120,44 @@ const protectLastAdminDelete: CollectionBeforeDeleteHook = async ({ id, req }) =
 }
 
 const refuseSuspendedLogin: CollectionBeforeLoginHook = ({ user }) => {
-  if (user?.accountStatus !== 'active') {
+  if (user?.accountStatus !== 'active' && user?.accountStatus !== 'invited') {
     throw new APIError(SUSPENDED_MESSAGE, 403)
   }
+  return user
+}
+
+const activateInvitedOnLogin: CollectionAfterLoginHook = async ({ req, user }) => {
+  if (user?.accountStatus !== 'invited') {
+    return user
+  }
+
+  await req.payload.update({
+    collection: 'users',
+    id: user.id,
+    data: { accountStatus: 'active' },
+    context: { ...req.context, activatingInvite: true },
+    overrideAccess: true,
+    req,
+  })
+
+  await req.payload
+    .create({
+      collection: 'audit-log',
+      data: {
+        user: user.id,
+        userEmail: user.email,
+        action: 'user.update',
+        entityType: 'users',
+        entityId: String(user.id),
+        entityLabel: user.email,
+        detail: 'accepted invitation (invited → active)',
+      },
+      overrideAccess: true,
+      req,
+    })
+    .catch(() => null)
+
+  user.accountStatus = 'active'
   return user
 }
 
@@ -220,7 +257,20 @@ export const Users: CollectionConfig = {
     group: 'Administration',
     hidden: hiddenUnless('users.manage'),
     useAsTitle: 'name',
+    components: {
+      views: {
+        list: {
+          Component: '/payload/admin/views/UsersAccessView#UsersAccessView',
+        },
+        edit: {
+          root: {
+            Component: '/payload/admin/views/UsersAccessView#UsersAccessView',
+          },
+        },
+      },
+    },
   },
+  endpoints: usersInviteEndpoints,
   auth: {
     // `role` is populated on `req.user` for every request, so the guards read the stored role each time.
     depth: 1,
@@ -246,6 +296,7 @@ export const Users: CollectionConfig = {
       required: true,
       options: [
         { label: 'Active', value: 'active' },
+        { label: 'Invited', value: 'invited' },
         { label: 'Suspended', value: 'suspended' },
       ],
       access: { create: managersOnly, update: managersOnly },
@@ -281,6 +332,7 @@ export const Users: CollectionConfig = {
     beforeChange: [protectAccess],
     beforeDelete: [protectLastAdminDelete],
     beforeLogin: [refuseSuspendedLogin],
+    afterLogin: [activateInvitedOnLogin],
     afterChange: [auditUserChange],
     afterDelete: [auditUserDelete],
   },

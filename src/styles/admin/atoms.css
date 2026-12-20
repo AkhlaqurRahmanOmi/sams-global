@@ -1,0 +1,195 @@
+/* Shared admin atoms: Pill, Button, StatusDot (spec 19, Task A3). */
+
+.c-adm-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-0-5) var(--space-2-5);
+  border-radius: var(--radius-pill);
+  font-family: var(--font-sans);
+  font-size: var(--fs-micro);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-snug);
+  white-space: nowrap;
+}
+
+.c-adm-pill--published {
+  background: var(--admin-ok-bg);
+  color: var(--admin-ok-fg);
+}
+
+.c-adm-pill--draft {
+  background: var(--admin-draft-bg);
+  color: var(--admin-draft-fg);
+}
+
+.c-adm-pill--review {
+  background: var(--admin-review-bg);
+  color: var(--admin-review-fg);
+}
+
+.c-adm-pill--scheduled {
+  background: var(--admin-scheduled-bg);
+  color: var(--admin-scheduled-fg);
+}
+
+.c-adm-pill--archived {
+  background: var(--admin-archived-bg);
+  color: var(--admin-archived-fg);
+}
+
+.c-adm-pill--alert {
+  background: var(--admin-alert-bg);
+  color: var(--admin-alert-fg);
+}
+
+.c-adm-pill--pending {
+  background: var(--admin-pending-bg);
+  color: var(--admin-pending-fg);
+}
+
+.c-adm-pill--info {
+  background: var(--admin-icon-bg);
+  color: var(--admin-icon-fg);
+}
+
+.c-adm-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1-5);
+  min-height: var(--space-10);
+  padding: var(--space-2) var(--space-4-5);
+  border: var(--border-width-thin) solid transparent;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-sans);
+  font-size: var(--fs-caption);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-snug);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color var(--admin-motion-duration-fast) var(--admin-motion-ease),
+    border-color var(--admin-motion-duration-fast) var(--admin-motion-ease),
+    color var(--admin-motion-duration-fast) var(--admin-motion-ease),
+    transform var(--admin-motion-duration-fast) var(--admin-motion-ease);
+}
+
+.c-adm-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.c-adm-btn:focus-visible {
+  outline: var(--border-width-thick) solid var(--admin-focus);
+  outline-offset: var(--space-0-5);
+}
+
+.c-adm-btn:active:where(:not(:disabled)) {
+  transform: scale(var(--admin-press-scale));
+}
+
+.c-adm-btn--sm {
+  min-height: var(--control-h-sm);
+  padding: var(--space-1-5) var(--space-3-5);
+  font-size: var(--fs-small);
+}
+
+.c-adm-btn--primary {
+  border-color: var(--admin-primary-bg);
+  background: var(--admin-primary-bg);
+  color: var(--admin-primary-fg);
+}
+
+.c-adm-btn--primary:hover:where(:not(:disabled)) {
+  border-color: var(--admin-primary-bg-hover);
+  background: var(--admin-primary-bg-hover);
+  color: var(--admin-primary-fg);
+}
+
+.c-adm-btn--secondary {
+  border-color: var(--admin-secondary-line);
+  background: var(--admin-surface);
+  color: var(--admin-secondary-fg);
+}
+
+.c-adm-btn--secondary:hover:where(:not(:disabled)) {
+  background: var(--admin-nav-active-bg);
+}
+
+.c-adm-btn--danger {
+  border-color: var(--admin-danger-bg);
+  background: var(--admin-danger-bg);
+  color: var(--admin-danger-fg);
+}
+
+.c-adm-btn--danger:hover:where(:not(:disabled)) {
+  border-color: var(--admin-danger-bg-hover);
+  background: var(--admin-danger-bg-hover);
+}
+
+.c-adm-btn--quiet {
+  border-color: transparent;
+  background: transparent;
+  color: var(--admin-text-muted);
+}
+
+.c-adm-btn--quiet:hover:where(:not(:disabled)) {
+  background: var(--admin-surface-muted);
+  color: var(--admin-text);
+}
+
+.c-adm-btn--link {
+  min-height: auto;
+  padding: var(--space-1) 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--admin-link);
+  text-decoration: underline;
+  text-underline-offset: var(--underline-offset);
+}
+
+.c-adm-btn--link:hover:where(:not(:disabled)) {
+  color: var(--admin-text);
+}
+
+.c-adm-dot {
+  flex: none;
+  display: inline-block;
+  width: var(--admin-dot-size);
+  height: var(--admin-dot-size);
+  border-radius: var(--radius-pill);
+  border: var(--admin-dot-ring-w) solid transparent;
+}
+
+.c-adm-dot--ok {
+  border-color: var(--admin-ok-fg);
+  background: var(--admin-ok-bg);
+}
+
+.c-adm-dot--review {
+  border-color: var(--admin-review-fg);
+  background: var(--admin-review-bg);
+}
+
+.c-adm-dot--info {
+  border-color: var(--admin-icon-fg);
+  background: var(--admin-icon-bg);
+}
+
+.c-adm-dot--neutral {
+  border-color: var(--admin-pending-fg);
+  background: var(--admin-pending-bg);
+}
+
+.c-adm-dot--alert {
+  border-color: var(--admin-alert-fg);
+  background: var(--admin-alert-bg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .c-adm-btn {
+    transition: none;
+  }
+}

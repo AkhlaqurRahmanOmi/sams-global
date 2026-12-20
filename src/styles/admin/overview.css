@@ -1,0 +1,156 @@
+/* Admin Overview screen (spec 19, AD-1, Q-AD-3, Q-AD-7, Task A8). */
+
+.c-adm-overview {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  max-width: var(--admin-content-max-w);
+  padding-block: var(--space-7) var(--space-12);
+  font-family: var(--font-sans);
+  color: var(--admin-text);
+}
+
+.c-adm-overview__shortcuts {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--admin-shortcut-min)), 1fr));
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.c-adm-overview__shortcut-item {
+  display: flex;
+}
+
+.c-adm-overview__shortcut {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-height: var(--admin-shortcut-min-h);
+  padding: var(--admin-card-pad);
+  border: var(--border-width-thin) solid var(--admin-card-border);
+  border-radius: var(--admin-card-radius);
+  background: var(--admin-card-bg);
+  color: var(--admin-text);
+  text-decoration: none;
+  transition:
+    border-color var(--admin-motion-duration-fast) var(--admin-motion-ease),
+    box-shadow var(--admin-motion-duration) var(--admin-motion-ease),
+    transform var(--admin-motion-duration) var(--admin-motion-ease);
+}
+
+.c-adm-overview__shortcut:hover {
+  border-color: var(--admin-card-border-hover);
+  box-shadow: var(--admin-card-shadow-hover);
+  transform: translateY(calc(-1 * var(--space-0-5)));
+}
+
+.c-adm-overview__shortcut:active {
+  transform: scale(var(--admin-press-scale));
+}
+
+.c-adm-overview__shortcut-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.c-adm-overview__glyph {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--admin-glyph-size);
+  height: var(--admin-glyph-size);
+  border-radius: var(--radius-md);
+  background: var(--admin-icon-bg);
+  color: var(--admin-icon-fg);
+  font-size: var(--fs-lead);
+}
+
+.c-adm-overview__shortcut-title {
+  font-size: var(--fs-body);
+  font-weight: var(--fw-semibold);
+}
+
+.c-adm-overview__shortcut-text,
+.c-adm-overview__empty,
+.c-adm-overview__help {
+  margin: 0;
+  color: var(--admin-text-muted);
+  font-size: var(--fs-small);
+}
+
+.c-adm-overview__empty {
+  padding: 0 var(--space-2-5) var(--space-3);
+}
+
+.c-adm-overview__rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.c-adm-overview__row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2-5);
+  border-radius: var(--radius-control);
+  color: var(--admin-text);
+  text-decoration: none;
+  transition: background-color var(--admin-motion-duration-fast) var(--admin-motion-ease);
+}
+
+.c-adm-overview__row:hover {
+  background: var(--admin-table-row-hover-bg);
+}
+
+.c-adm-overview__row-label {
+  flex: 1;
+}
+
+.c-adm-overview__row-go {
+  color: var(--admin-link);
+}
+
+.c-adm-overview__shared {
+  max-width: var(--admin-shared-max-w);
+}
+
+.c-adm-overview__shared-lead {
+  margin: 0;
+  font-size: var(--fs-caption);
+}
+
+.c-adm-overview__notice {
+  margin: 0;
+  padding: var(--space-2-5) var(--space-3-5);
+  border: var(--border-width-thin) solid var(--admin-banner-demo-border);
+  border-radius: var(--radius-md);
+  background: var(--admin-banner-demo-bg);
+  color: var(--admin-banner-demo-fg);
+  font-size: var(--fs-small);
+}
+
+.c-adm-overview__link,
+.c-adm-overview__help a {
+  color: var(--admin-link);
+  font-weight: var(--fw-semibold);
+  text-underline-offset: var(--underline-offset);
+}
+
+.c-adm-overview__shortcut:focus-visible,
+.c-adm-overview__row:focus-visible {
+  outline: var(--border-width-thick) solid var(--admin-focus);
+  outline-offset: var(--space-0-5);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .c-adm-overview__shortcut,
+  .c-adm-overview__row {
+    transition: none;
+  }
+}

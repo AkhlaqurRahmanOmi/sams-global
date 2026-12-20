@@ -549,6 +549,139 @@
   --admin-th-tracking: 0.04em;
   --admin-press-scale: 0.98;
   --admin-nav-active-shadow: inset 0.1875rem 0 0 var(--admin-nav-active-rule);
+
+  /* Admin design match (spec 19): cards, status bar, pills, tables, chips, grid, drop zones, page header, banners & switcher */
+  --admin-canvas-bg: #F3F5F6;
+  --admin-card-bg: var(--admin-surface);
+  --admin-card-border: var(--admin-line);
+  --admin-card-border-hover: var(--brand);
+  --admin-card-empty-bg: #F8FAFB;
+  --admin-card-empty-border: var(--admin-line);
+  --admin-card-accent: var(--deep-teal);
+  --admin-card-accent-w: var(--border-width-accent);
+  --admin-card-radius: var(--radius-panel);
+  --admin-card-pad: var(--space-5);
+  --admin-card-shadow-hover: 0 0.25rem 0.875rem rgb(22 44 53 / 8%);
+
+  --admin-statusbar-bg: var(--admin-surface);
+  --admin-statusbar-border: var(--admin-line);
+  --admin-statusbar-shadow: 0 0.25rem 0.875rem rgb(22 44 53 / 8%);
+  --admin-statusbar-shadow-desktop: none;
+  --admin-statusbar-top: var(--space-4);
+  --admin-statusbar-bottom: 0;
+  --admin-statusbar-z: var(--z-sticky);
+  --admin-nav-pages-max-h: 22.5rem;
+  --admin-shortcut-min-h: 8.25rem;
+  --admin-shared-max-w: 55rem;
+  --admin-preview-card-h: 28rem;
+
+  --admin-draft-bg: #E3ECF6;
+  --admin-draft-fg: #2B4F7A;
+  --admin-scheduled-bg: var(--info-bg);
+  --admin-scheduled-fg: var(--info-fg);
+  --admin-archived-bg: var(--admin-pending-bg);
+  --admin-archived-fg: var(--admin-pending-fg);
+  --admin-alert-border: #E2B9A9;
+  --admin-dot-size: 0.75rem;
+  --admin-dot-ring-w: var(--border-width-thick);
+
+  --admin-table-head-bg: transparent;
+  --admin-table-head-fg: var(--admin-text-muted);
+  --admin-table-row-border: #EAF0F2;
+  --admin-table-row-hover-bg: var(--admin-base-50);
+  --admin-table-row-selected-bg: #F2F8FA;
+  --admin-table-stack-pad: var(--space-3-5);
+  --admin-table-stack-gap: var(--space-2);
+
+  --admin-chip-bg: var(--admin-surface);
+  --admin-chip-fg: var(--brand-strong);
+  --admin-chip-border: var(--admin-line);
+  --admin-chip-hover-bg: var(--admin-base-50);
+  --admin-chip-active-bg: var(--brand-strong);
+  --admin-chip-active-fg: var(--white);
+  --admin-chip-active-border: var(--brand-strong);
+
+  --admin-tab-fg: var(--admin-text-muted);
+  --admin-tab-active-fg: var(--admin-text);
+  --admin-tab-underline: var(--brand-strong);
+  --admin-tab-bar-border: var(--admin-line);
+
+  --admin-grid-border: #EAF0F2;
+  --admin-row-active-bg: #F2F8FA;
+  --admin-row-active-border: var(--brand);
+  --admin-locked-bg: var(--admin-base-50);
+  --admin-locked-fg: var(--admin-text-muted);
+  --admin-locked-border: var(--admin-line);
+  --admin-control-accent: var(--brand-strong);
+  --admin-input-bg: var(--admin-surface);
+  --admin-input-border: #B7C8D0;
+  --admin-input-readonly-bg: #F3F6F7;
+  --admin-input-readonly-fg: var(--admin-text-muted);
+
+  --admin-dropzone-bg: #FAFCFC;
+  --admin-dropzone-border: var(--control-border);
+  --admin-dropzone-hover-bg: var(--pale-blue-grey);
+  --admin-dropzone-hover-border: var(--brand);
+  --admin-dropzone-fg: var(--admin-text);
+  --admin-dropzone-icon-fg: var(--admin-text-muted);
+
+  --admin-page-breadcrumb-fg: var(--admin-text-muted);
+  --admin-page-title-size: 1.875rem;
+  --admin-page-title-tracking: var(--ls-heading);
+  --admin-page-intro-max-w: 51.25rem;
+  --admin-page-help-fg: var(--admin-link);
+  --admin-page-action-gap: var(--space-2);
+
+  --admin-banner-demo-bg: var(--admin-review-bg);
+  --admin-banner-demo-fg: var(--admin-review-fg);
+  --admin-banner-demo-border: #EBC3A0;
+  --admin-banner-viewas-bg: var(--pale-blue-grey);
+  --admin-banner-viewas-fg: var(--deep-ink);
+  --admin-banner-viewas-border: var(--brand);
+
+  --admin-switcher-bg: var(--admin-surface);
+  --admin-switcher-fg: var(--admin-text);
+  --admin-switcher-muted: var(--admin-text-muted);
+  --admin-switcher-border: var(--admin-line);
+  --admin-switcher-hover-bg: #F6F8F9;
+  --admin-switcher-active-bg: var(--pale-blue-grey);
+  --admin-switcher-active-fg: var(--admin-text);
+  --admin-switcher-active-border: var(--brand);
+
+  /* SAMS Pay savings calculator (--calc-*, spec 19 E7) */
+  --calc-bg: var(--surface-page);
+  --calc-card-bg: var(--surface-raised);
+  --calc-card-border: var(--line);
+  --calc-card-shadow: var(--shadow-card);
+  --calc-card-pad: var(--space-5);
+  --calc-card-radius: var(--radius-panel);
+  --calc-strip-bg: var(--pale-blue-grey);
+  --calc-strip-fg: var(--deep-ink);
+  --calc-strip-border: var(--line);
+  --calc-tile-bg: var(--surface-muted);
+  --calc-tile-border: var(--line);
+  --calc-dark-bg: var(--deep-teal);
+  --calc-dark-fg: var(--white);
+  --calc-dark-muted: var(--muted-on-dark);
+  --calc-dark-accent: var(--accent-orange);
+  --calc-bench-bg: var(--pale-blue-grey);
+  --calc-bench-fg: var(--deep-ink);
+  --calc-bench-border: var(--line);
+  --calc-warn-bg: var(--review-bg);
+  --calc-warn-fg: var(--review-fg);
+  --calc-warn-border: #EBC3A0;
+  --calc-error-bg: var(--alert-bg);
+  --calc-error-fg: var(--alert-fg);
+  --calc-error-border: #D98A7A;
+  --calc-demo-bg: var(--review-bg);
+  --calc-demo-fg: var(--review-fg);
+  --calc-demo-border: #EBC3A0;
+  --calc-accent: var(--brand-strong);
+  --calc-accent-hover: var(--deep-teal);
+  --calc-input-border: var(--control-border);
+  --calc-eyebrow-fs: var(--fs-micro);
+  --calc-logo-h: var(--space-7);
+  --calc-dropdown-max-h: 14rem;
 }
 
 /* Admin dark theme: Payload sets data-theme="dark" on <html> (Account → Theme). */
@@ -589,4 +722,83 @@ html[data-theme='dark'] {
   --admin-pending-fg: var(--admin-base-200);
   --admin-overlay: rgb(3 9 11 / 70%);
   --admin-graphic-filter: brightness(0) invert(1);
+
+  /* Admin design match (spec 19) dark mode */
+  --admin-canvas-bg: var(--admin-base-950);
+  --admin-card-bg: var(--admin-base-850);
+  --admin-card-border: var(--admin-base-700);
+  --admin-card-border-hover: var(--admin-success-300);
+  --admin-card-empty-bg: var(--admin-base-950);
+  --admin-card-empty-border: var(--admin-base-550);
+  --admin-card-accent: var(--admin-success-400);
+  --admin-card-shadow-hover: 0 0.25rem 0.875rem rgb(3 9 11 / 45%);
+
+  --admin-statusbar-bg: var(--admin-base-850);
+  --admin-statusbar-border: var(--admin-base-550);
+  --admin-statusbar-shadow: 0 0.25rem 1rem rgb(3 9 11 / 45%);
+
+  --admin-draft-bg: #183047;
+  --admin-draft-fg: #A8CBEF;
+  --admin-scheduled-bg: var(--admin-success-800);
+  --admin-scheduled-fg: var(--admin-success-200);
+  --admin-archived-bg: var(--admin-base-800);
+  --admin-archived-fg: var(--admin-base-200);
+  --admin-alert-border: #C76B58;
+
+  --admin-table-head-bg: transparent;
+  --admin-table-head-fg: var(--admin-text-muted);
+  --admin-table-row-border: var(--admin-base-750);
+  --admin-table-row-hover-bg: var(--admin-base-800);
+  --admin-table-row-selected-bg: var(--admin-success-800);
+
+  --admin-chip-bg: var(--admin-base-850);
+  --admin-chip-fg: var(--admin-base-100);
+  --admin-chip-border: var(--admin-base-550);
+  --admin-chip-hover-bg: var(--admin-base-800);
+  --admin-chip-active-bg: var(--admin-success-300);
+  --admin-chip-active-fg: var(--admin-base-950);
+  --admin-chip-active-border: var(--admin-success-300);
+
+  --admin-tab-fg: var(--admin-base-350);
+  --admin-tab-active-fg: var(--admin-base-50);
+  --admin-tab-underline: var(--admin-success-300);
+  --admin-tab-bar-border: var(--admin-base-700);
+
+  --admin-grid-border: var(--admin-base-750);
+  --admin-row-active-bg: var(--admin-success-800);
+  --admin-row-active-border: var(--admin-success-300);
+  --admin-locked-bg: var(--admin-base-800);
+  --admin-locked-fg: var(--admin-base-300);
+  --admin-locked-border: var(--admin-base-700);
+  --admin-control-accent: var(--admin-success-300);
+  --admin-input-bg: var(--admin-base-900);
+  --admin-input-border: var(--admin-base-550);
+  --admin-input-readonly-bg: var(--admin-base-800);
+  --admin-input-readonly-fg: var(--admin-base-300);
+
+  --admin-dropzone-bg: var(--admin-base-950);
+  --admin-dropzone-border: var(--admin-base-550);
+  --admin-dropzone-hover-bg: var(--admin-success-900);
+  --admin-dropzone-hover-border: var(--admin-success-300);
+  --admin-dropzone-fg: var(--admin-base-100);
+  --admin-dropzone-icon-fg: var(--admin-base-300);
+
+  --admin-page-breadcrumb-fg: var(--admin-base-350);
+  --admin-page-help-fg: var(--admin-success-300);
+
+  --admin-banner-demo-bg: var(--admin-review-bg);
+  --admin-banner-demo-fg: var(--admin-review-fg);
+  --admin-banner-demo-border: #C97A3E;
+  --admin-banner-viewas-bg: var(--admin-success-800);
+  --admin-banner-viewas-fg: var(--admin-base-50);
+  --admin-banner-viewas-border: var(--admin-success-400);
+
+  --admin-switcher-bg: var(--admin-base-900);
+  --admin-switcher-fg: var(--admin-base-100);
+  --admin-switcher-muted: var(--admin-base-350);
+  --admin-switcher-border: var(--admin-base-550);
+  --admin-switcher-hover-bg: var(--admin-base-850);
+  --admin-switcher-active-bg: var(--admin-success-800);
+  --admin-switcher-active-fg: var(--admin-base-50);
+  --admin-switcher-active-border: var(--admin-success-300);
 }

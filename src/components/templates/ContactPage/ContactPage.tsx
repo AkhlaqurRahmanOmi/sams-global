@@ -5,6 +5,7 @@ import { Hero } from '@/components/organisms/Hero'
 import type { ContactPageContent } from '@/lib/contact-page'
 import type {
   ContactActionState,
+  ContactFormValues,
   ContactProductOption,
   ContactRoute,
   ContactType,
@@ -22,6 +23,7 @@ export interface ContactPageTemplateProps {
   tabs: ReadonlyArray<TypeTabItem>
   productOptions: ReadonlyArray<ContactProductOption>
   initialProduct: string | null
+  initialValues?: Partial<ContactFormValues>
   resetHref: string
   settings: ShellSiteSettings
   action: (prevState: ContactActionState, formData: FormData) => Promise<ContactActionState>
@@ -35,6 +37,7 @@ export function ContactPageTemplate({
   tabs,
   productOptions,
   initialProduct,
+  initialValues,
   resetHref,
   settings,
   action,
@@ -52,6 +55,7 @@ export function ContactPageTemplate({
               action={action}
               copy={typeCopy}
               initialProduct={initialProduct}
+              initialValues={initialValues}
               key={`${type}:${initialProduct ?? ''}`}
               page={page}
               privacyNote={content.privacyNote}

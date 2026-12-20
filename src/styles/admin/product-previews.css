@@ -1,0 +1,156 @@
+/* Admin Product previews screen (spec 19, AD-2, Task C2). */
+
+.c-adm-pview {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  max-width: var(--admin-content-max-w);
+  padding-block: var(--space-7) var(--space-24);
+  font-family: var(--font-sans);
+  color: var(--admin-text);
+}
+
+@media (--bp-md) {
+  .c-adm-pview {
+    padding-bottom: var(--space-12);
+  }
+}
+
+.c-adm-pview__flash {
+  margin: 0;
+  padding: var(--space-2-5) var(--space-3-5);
+  border-radius: var(--radius-md);
+  background: var(--admin-ok-bg);
+  color: var(--admin-ok-fg);
+  font-size: var(--fs-small);
+  font-weight: var(--fw-semibold);
+}
+
+.c-adm-pview__error {
+  margin: 0;
+  padding: var(--space-2-5) var(--space-3-5);
+  border: var(--border-width-thin) solid var(--admin-alert-border);
+  border-radius: var(--radius-md);
+  background: var(--admin-alert-bg);
+  color: var(--admin-alert-fg);
+  font-size: var(--fs-small);
+  font-weight: var(--fw-semibold);
+}
+
+.c-adm-pview__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3);
+}
+
+@media (--bp-md) {
+  .c-adm-pview__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.c-adm-pview__full {
+  grid-column: 1 / -1;
+}
+
+.c-adm-pview__field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1-5);
+  margin: 0;
+}
+
+.c-adm-pview__label {
+  font-size: var(--fs-small);
+  font-weight: var(--fw-semibold);
+}
+
+.c-adm-pview__hint {
+  margin: 0 0 var(--space-2-5);
+  color: var(--admin-text-muted);
+  font-size: var(--fs-micro);
+}
+
+.c-adm-pview__input,
+.c-adm-pview__textarea {
+  width: 100%;
+  min-width: 0;
+  padding: var(--space-2) var(--space-3);
+  border: var(--border-width-thin) solid var(--admin-input-border);
+  border-radius: var(--radius-control);
+  background: var(--admin-input-bg);
+  color: var(--admin-text);
+  font-family: var(--font-sans);
+  font-size: var(--fs-small);
+}
+
+.c-adm-pview__textarea {
+  resize: vertical;
+  line-height: var(--lh-body);
+}
+
+.c-adm-pview__summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.c-adm-pview__summary-chip {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-1-5);
+  padding: var(--space-2) var(--space-3);
+  border: var(--border-width-thin) solid var(--admin-line);
+  border-radius: var(--radius-md);
+  background: var(--admin-surface-muted);
+}
+
+.c-adm-pview__summary-val {
+  font-size: var(--fs-body);
+  font-weight: var(--fw-bold);
+  color: var(--admin-link);
+}
+
+.c-adm-pview__summary-label {
+  font-size: var(--fs-micro);
+  color: var(--admin-text-muted);
+}
+
+.c-adm-pview__rows {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2-5);
+}
+
+.c-adm-pview__row2,
+.c-adm-pview__row3,
+.c-adm-pview__row4 {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-2);
+  padding: var(--space-2-5);
+  border: var(--border-width-thin) solid var(--admin-line);
+  border-radius: var(--radius-md);
+  background: var(--admin-surface-muted);
+}
+
+@media (--bp-md) {
+  .c-adm-pview__row2 {
+    grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr);
+  }
+
+  .c-adm-pview__row3 {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.3fr) minmax(0, 1.1fr);
+  }
+
+  .c-adm-pview__row4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.c-adm-pview__status-cell {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1-5);
+  min-width: 0;
+}

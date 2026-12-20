@@ -14,6 +14,12 @@ import * as migration_20261211_121612_statistics from './20261211_121612_statist
 import * as migration_20261213_052038_seo from './20261213_052038_seo';
 import * as migration_20261213_063300_cms_core from './20261213_063300_cms_core';
 import * as migration_20261215_124950_crm_pricing_trial from './20261215_124950_crm_pricing_trial';
+import * as migration_20261218_123643_admin_design_a from './20261218_123643_admin_design_a';
+import * as migration_20261218_142848_admin_design_b from './20261218_142848_admin_design_b';
+import * as migration_20261218_170915_admin_design_c from './20261218_170915_admin_design_c';
+import * as migration_20261219_172627_admin_design_d from './20261219_172627_admin_design_d';
+import * as migration_20261219_174856_admin_design_e from './20261219_174856_admin_design_e';
+import * as migration_20261219_182641_admin_design_f from './20261219_182641_admin_design_f';
 
 export const migrations = [
   {
@@ -94,6 +100,36 @@ export const migrations = [
   {
     up: migration_20261215_124950_crm_pricing_trial.up,
     down: migration_20261215_124950_crm_pricing_trial.down,
-    name: '20261215_124950_crm_pricing_trial'
+    name: '20261215_124950_crm_pricing_trial',
+  },
+  {
+    up: migration_20261218_123643_admin_design_a.up,
+    down: migration_20261218_123643_admin_design_a.down,
+    name: '20261218_123643_admin_design_a',
+  },
+  {
+    up: migration_20261218_142848_admin_design_b.up,
+    down: migration_20261218_142848_admin_design_b.down,
+    name: '20261218_142848_admin_design_b',
+  },
+  {
+    up: migration_20261218_170915_admin_design_c.up,
+    down: migration_20261218_170915_admin_design_c.down,
+    name: '20261218_170915_admin_design_c',
+  },
+  {
+    up: migration_20261219_172627_admin_design_d.up,
+    down: migration_20261219_172627_admin_design_d.down,
+    name: '20261219_172627_admin_design_d',
+  },
+  {
+    up: migration_20261219_174856_admin_design_e.up,
+    down: migration_20261219_174856_admin_design_e.down,
+    name: '20261219_174856_admin_design_e',
+  },
+  {
+    up: migration_20261219_182641_admin_design_f.up,
+    down: migration_20261219_182641_admin_design_f.down,
+    name: '20261219_182641_admin_design_f'
   },
 ];

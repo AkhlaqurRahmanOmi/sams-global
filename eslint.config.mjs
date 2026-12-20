@@ -42,7 +42,7 @@ const eslintConfig = [
         { type: 'payload', pattern: 'src/payload/**' },
         { type: 'styles', pattern: 'src/styles/**' },
         { type: 'payload-app', pattern: 'src/app/\\(payload\\)/**' },
-        { type: 'app', pattern: 'src/app/**' },
+        { type: 'app', pattern: ['src/app/**', 'src/proxy.ts'] },
       ],
       'boundaries/include': ['src/**/*'],
     },

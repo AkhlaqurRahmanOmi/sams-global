@@ -18,6 +18,8 @@
 .c-preview-card__image {
   object-fit: cover;
   object-position: var(--crop-x, 50%) var(--crop-y, 50%);
+  transform: scale(var(--crop-zoom, 1));
+  transform-origin: var(--crop-x, 50%) var(--crop-y, 50%);
 }
 
 .c-preview-card__content {
@@ -40,6 +42,13 @@
   margin: var(--space-0);
   font-size: var(--fs-card);
   font-weight: var(--fw-semibold);
+  line-height: var(--lh-snug);
+}
+
+.c-preview-card__subtitle {
+  margin: var(--space-0);
+  color: var(--text-muted);
+  font-size: var(--fs-ui);
   line-height: var(--lh-snug);
 }
 

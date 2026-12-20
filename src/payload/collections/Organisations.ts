@@ -76,6 +76,15 @@ export const Organisations: CollectionConfig = {
           type: 'number',
           admin: { condition: (data) => Boolean(data?.inLogoStrip) },
         },
+        {
+          name: 'partnerOrder',
+          label: 'About partner order',
+          type: 'number',
+          defaultValue: 0,
+          admin: {
+            description: 'Display order in the Our partners section on About.',
+          },
+        },
       ],
     },
   ],

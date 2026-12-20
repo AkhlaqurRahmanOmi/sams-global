@@ -12,6 +12,7 @@ const NEXT_PUBLIC_SERVER_URL = process.env.VERCEL_PROJECT_PRODUCTION_URL
   : process.env.__NEXT_PRIVATE_ORIGIN || 'http://localhost:3000'
 
 const nextConfig: NextConfig = {
+  serverExternalPackages: ['@napi-rs/canvas', 'pdfjs-dist'],
   // Temporarily required on Windows until Next.js fixes Turbopack Sass resolution.
   // See: https://github.com/vercel/next.js/issues/86431
   sassOptions: {
@@ -53,6 +54,17 @@ const nextConfig: NextConfig = {
   },
   // FR-SE-4: legal routes keep trailing slashes. Decided 2026-12-10: slash on every URL (03-site-shell).
   trailingSlash: true,
+  async headers() {
+    return [
+      {
+        source: '/_preview/:path*',
+        headers: [
+          { key: 'X-Robots-Tag', value: 'noindex, nofollow' },
+          { key: 'Cache-Control', value: 'private, no-store' },
+        ],
+      },
+    ]
+  },
   redirects,
   turbopack: {
     root: path.resolve(dirname),

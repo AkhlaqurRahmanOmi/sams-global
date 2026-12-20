@@ -1,6 +1,6 @@
 /**
- * Admin Overview data (spec 16, R4). Pure parts (shortcuts, windows, row model) are tested; the loader
- * runs every count with the signed-in user's access (`overrideAccess: false`), never as an admin.
+ * Admin Overview data (spec 19, AD-1, Q-AD-3, Q-AD-7). Pure parts (shortcuts, windows, row model)
+ * are tested; the loader runs counts with the effective user's access (`overrideAccess: false`).
  */
 import type { Payload, Where } from 'payload'
 
@@ -17,36 +17,36 @@ export type Shortcut = {
 
 export const SHORTCUTS: readonly Shortcut[] = [
   {
-    key: 'event',
-    title: 'Create an event',
-    text: 'A webinar, a fair or your own event.',
-    href: '/admin/collections/events/create',
-    glyph: '◷',
-    permission: 'events.edit',
+    key: 'homepage-feature',
+    title: 'Update homepage feature',
+    text: 'Choose featured upcoming events or set the fallback card.',
+    href: '/admin/homepage-feature',
+    glyph: '★',
+    permission: 'homepage.edit',
   },
   {
     key: 'brochure',
     title: 'Replace a brochure',
-    text: 'Upload a new PDF for a product brochure.',
+    text: 'Upload a new PDF and keep the same page and request history.',
     href: '/admin/collections/brochures',
-    glyph: '▤',
+    glyph: '⇅',
     permission: 'brochures.edit',
+  },
+  {
+    key: 'event',
+    title: 'Create an event',
+    text: 'Webinars, events we’re attending and our own in-person events.',
+    href: '/admin/collections/events/create',
+    glyph: '＋',
+    permission: 'events.edit',
   },
   {
     key: 'copy',
     title: 'Edit website copy',
-    text: 'Headings and text on the main pages.',
-    href: '/admin/collections/site-pages',
+    text: 'Headings, copy and actions on the audience pages.',
+    href: '/admin/collections/pages',
     glyph: '✎',
     permission: 'pages.edit',
-  },
-  {
-    key: 'previews',
-    title: 'Update product previews',
-    text: 'The “See SAMS in action” samples on the homepage.',
-    href: '/admin/globals/product-previews',
-    glyph: '▦',
-    permission: 'homepage.edit',
   },
 ]
 
@@ -66,7 +66,6 @@ export function windows(now: Date): { since: string; now: string; until: string 
   }
 }
 
-/** Collections with drafts whose never-published records count as "not published yet". */
 export const DRAFT_COLLECTIONS: readonly { slug: string; label: string; area: string }[] = [
   { slug: 'site-pages', label: 'Pages', area: 'pages' },
   { slug: 'products', label: 'Products', area: 'pages' },
@@ -124,7 +123,8 @@ export function attentionSpecs(now: Date): CountSpec[] {
       permission: 'registrations.view',
       collection: 'registrations',
       where: { createdAt: { greater_than: w.since } },
-      label: (n) => `${plural(n, 'event registration', 'event registrations')} in the last ${RECENT_DAYS} days`,
+      label: (n) =>
+        `${plural(n, 'event registration', 'event registrations')} in the last ${RECENT_DAYS} days`,
       href: '/admin/collections/registrations',
       tone: 'info',
     },
@@ -133,7 +133,8 @@ export function attentionSpecs(now: Date): CountSpec[] {
       permission: 'brochureRequests.view',
       collection: 'brochure-requests',
       where: { createdAt: { greater_than: w.since } },
-      label: (n) => `${plural(n, 'brochure request', 'brochure requests')} in the last ${RECENT_DAYS} days`,
+      label: (n) =>
+        `${plural(n, 'brochure request', 'brochure requests')} in the last ${RECENT_DAYS} days`,
       href: '/admin/collections/brochure-requests',
       tone: 'info',
     },
@@ -148,7 +149,8 @@ export function attentionSpecs(now: Date): CountSpec[] {
           { archived: { not_equals: true } },
         ],
       },
-      label: (n) => `${plural(n, 'event starts', 'events start')} in the next ${UPCOMING_DAYS} days`,
+      label: (n) =>
+        `${plural(n, 'event starts', 'events start')} in the next ${UPCOMING_DAYS} days`,
       href: '/admin/collections/events',
       tone: 'info',
     },
@@ -173,8 +175,18 @@ export type RecentChange = {
   action: string
 }
 
+export type LastPublishInfo = {
+  who: string
+  when: string
+  item: string | null
+}
+
+export type HomepageFeatureState = 'published' | 'draft'
+
 export type OverviewData = {
   shortcuts: Shortcut[]
+  homepageFeatureState: HomepageFeatureState | null
+  lastPublish: LastPublishInfo | null
   attention: AttentionRow[]
   recent: RecentChange[] | null
 }
@@ -182,8 +194,25 @@ export type OverviewData = {
 export function auditHref(entityType: unknown, entityId: unknown, action: unknown): string | null {
   if (typeof entityType !== 'string' || typeof entityId !== 'string' || !entityId) return null
   if (typeof action === 'string' && action.endsWith('delete')) return null
+  if (entityType === 'global:homepage-feature') return '/admin/homepage-feature'
   if (entityType.startsWith('global:')) return `/admin/globals/${entityType.slice('global:'.length)}`
   return `/admin/collections/${entityType}/${entityId}`
+}
+
+function displayWho(row: Record<string, unknown>, userNames: Map<string, string>): string {
+  const rel = row.user
+  const uid =
+    rel && typeof rel === 'object' && 'id' in rel
+      ? String((rel as { id: unknown }).id)
+      : typeof rel === 'string' || typeof rel === 'number'
+        ? String(rel)
+        : null
+  if (uid && userNames.has(uid)) return userNames.get(uid) ?? ''
+  if (rel && typeof rel === 'object' && 'name' in rel && typeof (rel as { name?: unknown }).name === 'string') {
+    const n = (rel as { name: string }).name.trim()
+    if (n) return n
+  }
+  return typeof row.userEmail === 'string' ? row.userEmail : ''
 }
 
 export async function loadOverview(
@@ -191,6 +220,7 @@ export async function loadOverview(
   user: AccessUser & Record<string, unknown>,
   now = new Date(),
 ): Promise<OverviewData> {
+  const shortcuts = shortcutsFor(user)
   const specs = attentionSpecs(now).filter((s) => can(user, s.permission))
   const counts = await Promise.all(
     specs.map((s) =>
@@ -206,33 +236,111 @@ export async function loadOverview(
     ),
   )
   const attention: AttentionRow[] = specs
-    .map((s, i) => ({ key: s.key, label: s.label(counts[i]), count: counts[i], href: s.href, tone: s.tone }))
+    .map((s, i) => ({
+      key: s.key,
+      label: s.label(counts[i]),
+      count: counts[i],
+      href: s.href,
+      tone: s.tone,
+    }))
     .filter((r) => r.count > 0)
 
-  let recent: RecentChange[] | null = null
-  if (can(user, 'audit.view')) {
-    const res = await payload
-      .find({
-        collection: 'audit-log',
-        limit: 8,
-        sort: '-createdAt',
+  let homepageFeatureState: HomepageFeatureState | null = null
+  if (can(user, 'homepage.edit')) {
+    const hf = await payload
+      .findGlobal({
+        slug: 'homepage-feature' as never,
+        draft: true,
         depth: 0,
-        overrideAccess: false,
-        user,
+        overrideAccess: true,
       })
       .catch(() => null)
-    recent = (res?.docs ?? []).map((d) => {
-      const row = d as unknown as Record<string, unknown>
-      return {
-        id: String(row.id),
-        item: typeof row.entityLabel === 'string' && row.entityLabel ? row.entityLabel : String(row.entityType ?? ''),
-        href: auditHref(row.entityType, row.entityId, row.action),
-        who: typeof row.userEmail === 'string' ? row.userEmail : '',
-        when: typeof row.createdAt === 'string' ? row.createdAt : '',
-        action: typeof row.action === 'string' ? row.action : '',
-      }
-    })
+    const status = (hf as { _status?: unknown } | null)?._status
+    homepageFeatureState = status === 'published' ? 'published' : 'draft'
   }
 
-  return { shortcuts: shortcutsFor(user), attention, recent }
+  const recentPromise = can(user, 'audit.view')
+    ? payload
+        .find({
+          collection: 'audit-log',
+          limit: 8,
+          sort: '-createdAt',
+          depth: 0,
+          overrideAccess: false,
+          user,
+        })
+        .catch(() => null)
+    : Promise.resolve(null)
+
+  const lastPubPromise = payload
+    .find({
+      collection: 'audit-log',
+      where: { action: { equals: 'publish' } },
+      limit: 1,
+      sort: '-createdAt',
+      depth: 0,
+      overrideAccess: true,
+    })
+    .catch(() => null)
+
+  const [recentRes, lastPubRes] = await Promise.all([recentPromise, lastPubPromise])
+
+  const allAuditDocs = [...(recentRes?.docs ?? []), ...(lastPubRes?.docs ?? [])] as unknown as Record<
+    string,
+    unknown
+  >[]
+  const userIds = [
+    ...new Set(
+      allAuditDocs
+        .map((r) => (typeof r.user === 'string' || typeof r.user === 'number' ? String(r.user) : null))
+        .filter((v): v is string => Boolean(v)),
+    ),
+  ]
+  const userNames = new Map<string, string>()
+  if (userIds.length) {
+    const usersRes = await payload
+      .find({
+        collection: 'users',
+        where: { id: { in: userIds } },
+        pagination: false,
+        depth: 0,
+        overrideAccess: true,
+      })
+      .catch(() => null)
+    for (const u of usersRes?.docs ?? []) {
+      const row = u as unknown as Record<string, unknown>
+      if (typeof row.name === 'string' && row.name.trim()) {
+        userNames.set(String(row.id), row.name.trim())
+      }
+    }
+  }
+
+  let lastPublish: LastPublishInfo | null = null
+  const pubRow = (lastPubRes?.docs?.[0] as unknown as Record<string, unknown> | undefined) ?? undefined
+  if (pubRow) {
+    lastPublish = {
+      who: displayWho(pubRow, userNames) || 'Staff',
+      when: typeof pubRow.createdAt === 'string' ? pubRow.createdAt : '',
+      item: typeof pubRow.entityLabel === 'string' && pubRow.entityLabel ? pubRow.entityLabel : null,
+    }
+  }
+
+  const recent: RecentChange[] | null = recentRes
+    ? recentRes.docs.map((d) => {
+        const row = d as unknown as Record<string, unknown>
+        return {
+          id: String(row.id),
+          item:
+            typeof row.entityLabel === 'string' && row.entityLabel
+              ? row.entityLabel
+              : String(row.entityType ?? ''),
+          href: auditHref(row.entityType, row.entityId, row.action),
+          who: displayWho(row, userNames),
+          when: typeof row.createdAt === 'string' ? row.createdAt : '',
+          action: typeof row.action === 'string' ? row.action : '',
+        }
+      })
+    : null
+
+  return { shortcuts, homepageFeatureState, lastPublish, attention, recent }
 }

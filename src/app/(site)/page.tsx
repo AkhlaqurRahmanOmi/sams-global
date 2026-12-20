@@ -15,6 +15,7 @@ import { todayIn } from '@/lib/events/dates'
 import { getPublishedEvents } from '@/lib/events-data'
 import { getPageHero } from '@/lib/hero'
 import { pickFeatured } from '@/lib/home/featured'
+import { getPublishedHomepageFallback } from '@/lib/home/featured-data'
 import { getHomeContent } from '@/lib/home'
 import { organization, website } from '@/lib/jsonld'
 import { pageMetadata, toSeoImage } from '@/lib/page-metadata'
@@ -41,7 +42,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function HomePage({ searchParams }: HomePageProps) {
-  const [{ preview }, hero, home, shell, stats, logos, previews, cards, events, brochures] =
+  const [{ preview }, hero, home, shell, stats, logos, previews, cards, events, brochures, fallback] =
     await Promise.all([
     searchParams,
     getPageHero('home'),
@@ -53,8 +54,9 @@ export default async function HomePage({ searchParams }: HomePageProps) {
     getPreviewCards('home'),
     getPublishedEvents(),
     getPublishedBrochures(),
+    getPublishedHomepageFallback(),
   ])
-  const featured = pickFeatured(events, brochures, todayIn())
+  const featured = pickFeatured(events, brochures, todayIn(), fallback)
 
   const organizationSchema = organization(shell.settings)
   const websiteSchema = website(SITE_NAME)

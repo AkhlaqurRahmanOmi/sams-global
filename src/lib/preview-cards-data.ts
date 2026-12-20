@@ -24,10 +24,11 @@ export interface PublicPreviewCard {
   id: string
   eyebrow: string | null
   title: string
+  subtitle?: string | null
   details: string[]
   body: PreviewCardDoc['body'] | null
   image: { src: string; width: number; height: number; alt: string } | null
-  crop: { x: number; y: number }
+  crop: { x: number; y: number; zoom?: number }
   buttonLabel: string
   href: string
   external: boolean
@@ -72,10 +73,14 @@ export function serializeCard(doc: PreviewCardDoc): PublicPreviewCard | null {
   const destination = resolveCardHref(doc)
   if (!destination) return null
 
+  const cropRec = (doc.crop ?? {}) as { x?: number | null; y?: number | null; zoom?: number | null }
+  const subtitleVal = (doc as unknown as { subtitle?: string | null }).subtitle
+
   return {
     id: doc.id,
     eyebrow: trimOrNull(doc.eyebrow),
     title: doc.title,
+    subtitle: trimOrNull(subtitleVal),
     details: String(doc.details ?? '')
       .split('\n')
       .map((line) => line.trim())
@@ -83,8 +88,9 @@ export function serializeCard(doc: PreviewCardDoc): PublicPreviewCard | null {
     body: doc.body ?? null,
     image: serializeImage(doc.image, doc.title),
     crop: {
-      x: typeof doc.crop?.x === 'number' ? doc.crop.x : 50,
-      y: typeof doc.crop?.y === 'number' ? doc.crop.y : 50,
+      x: typeof cropRec.x === 'number' ? cropRec.x : 50,
+      y: typeof cropRec.y === 'number' ? cropRec.y : 50,
+      zoom: typeof cropRec.zoom === 'number' ? cropRec.zoom : 1,
     },
     buttonLabel: doc.buttonLabel,
     ...destination,
@@ -103,6 +109,7 @@ async function fetchPreviewCards(place: SitePageKey): Promise<PublicPreviewCard[
     where: {
       and: [
         { _status: { equals: 'published' } },
+        { archived: { not_equals: true } },
         place === 'home' ? { showOnHome: { equals: true } } : { showOnPages: { in: [place] } },
       ],
     },

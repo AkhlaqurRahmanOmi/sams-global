@@ -1,17 +1,63 @@
-import type { CollectionConfig, GlobalConfig } from 'payload'
+import {
+  APIError,
+  type CollectionBeforeOperationHook,
+  type CollectionConfig,
+  type GlobalBeforeOperationHook,
+  type GlobalConfig,
+} from 'payload'
 
 import { screenTip, TIPS } from '@/lib/admin/tips'
+import { parseViewAsCookie, shouldBlockViewAsWrite } from '@/lib/admin/viewAs'
+
+import { loadAccessUser } from '../access/guards'
 
 /**
- * Spec 16 wiring, applied once in payload.config.ts so no collection is missed (tested):
+ * Spec 16 + Spec 19 wiring, applied once in payload.config.ts so no collection/global is missed:
  * - screen tip (`admin.components.Description`) for every slug in TIPS;
  * - confirm-before-publish button on every collection/global with drafts;
- * - list defaults (columns, sort, search fields) where the collection does not set its own.
- * Only `admin`/list options: no schema change, no migration.
+ * - list defaults (columns, sort, search fields) where the collection does not set its own;
+ * - read-only "View as" write guard (`beforeOperation`) returning 403 when an admin previews a role.
  */
 
 export const CONFIRM_PUBLISH_COMPONENT =
   '/payload/admin/ConfirmPublishButton/ConfirmPublishButton#ConfirmPublishButton'
+
+export const VIEW_AS_WRITE_ERROR =
+  'Read-only preview: stop “Viewing as” before saving or deleting changes.'
+
+const collectionViewAsGuard: CollectionBeforeOperationHook = async ({ operation, req }) => {
+  if (!req.user) return
+  const cookieRoleId = parseViewAsCookie(req.headers?.get?.('cookie'))
+  if (!cookieRoleId) return
+  const realUser = await loadAccessUser(req)
+  if (
+    shouldBlockViewAsWrite({
+      operation,
+      realUser,
+      cookieRoleId,
+      skipGuard: Boolean(req.context?.skipViewAsGuard),
+    })
+  ) {
+    throw new APIError(VIEW_AS_WRITE_ERROR, 403)
+  }
+}
+
+const globalViewAsGuard: GlobalBeforeOperationHook = async ({ operation, req }) => {
+  if (!req.user) return
+  const cookieRoleId = parseViewAsCookie(req.headers?.get?.('cookie'))
+  if (!cookieRoleId) return
+  const realUser = await loadAccessUser(req)
+  if (
+    shouldBlockViewAsWrite({
+      operation,
+      realUser,
+      cookieRoleId,
+      skipGuard: Boolean(req.context?.skipViewAsGuard),
+    })
+  ) {
+    throw new APIError(VIEW_AS_WRITE_ERROR, 403)
+  }
+}
 
 type ListSettings = {
   defaultColumns?: string[]
@@ -56,9 +102,14 @@ export function applyAdminUiToCollection(c: CollectionConfig): CollectionConfig 
   const list = LIST_SETTINGS[c.slug] ?? {}
   const admin = c.admin ?? {}
   const components = admin.components ?? {}
+  const hooks = c.hooks ?? {}
   return {
     ...c,
     defaultSort: c.defaultSort ?? list.defaultSort,
+    hooks: {
+      ...hooks,
+      beforeOperation: [collectionViewAsGuard, ...(hooks.beforeOperation ?? [])],
+    },
     admin: {
       ...admin,
       defaultColumns: admin.defaultColumns ?? list.defaultColumns,
@@ -82,8 +133,13 @@ export function applyAdminUiToCollection(c: CollectionConfig): CollectionConfig 
 export function applyAdminUiToGlobal(g: GlobalConfig): GlobalConfig {
   const admin = g.admin ?? {}
   const components = admin.components ?? {}
+  const hooks = g.hooks ?? {}
   return {
     ...g,
+    hooks: {
+      ...hooks,
+      beforeOperation: [globalViewAsGuard, ...(hooks.beforeOperation ?? [])],
+    },
     admin: {
       ...admin,
       components: {

@@ -44,39 +44,81 @@ function serializeQuote(doc: Testimonial): PublicQuote | null {
   }
 }
 
+export function sortQuotesByOrder(
+  quotes: readonly PublicQuote[],
+  orderedIds: readonly string[],
+): PublicQuote[] {
+  if (!orderedIds.length) return [...quotes]
+  const rank = new Map<string, number>()
+  orderedIds.forEach((id, index) => {
+    if (id && !rank.has(id)) rank.set(id, index)
+  })
+  return [...quotes].sort((a, b) => {
+    const ra = rank.get(a.id)
+    const rb = rank.get(b.id)
+    if (ra !== undefined && rb !== undefined) return ra - rb
+    if (ra !== undefined) return -1
+    if (rb !== undefined) return 1
+    return 0
+  })
+}
+
 export async function fetchPublishedQuotes(): Promise<PublicQuote[]> {
   const payload = await getPayloadClient()
 
-  const result = await payload.find({
-    collection: 'testimonials',
-    depth: 2,
-    draft: false,
-    limit: 100,
-    sort: 'sortOrder',
-    where: {
-      and: [
-        {
-          _status: {
-            equals: 'published',
+  const [result, orderGlobal] = await Promise.all([
+    payload.find({
+      collection: 'testimonials',
+      depth: 2,
+      draft: false,
+      limit: 100,
+      sort: 'sortOrder',
+      where: {
+        and: [
+          {
+            _status: {
+              equals: 'published',
+            },
           },
-        },
-        {
-          archived: {
-            not_equals: true,
+          {
+            archived: {
+              not_equals: true,
+            },
           },
-        },
-        {
-          reviewState: {
-            equals: 'approved',
+          {
+            reviewState: {
+              equals: 'approved',
+            },
           },
-        },
-      ],
-    },
-  })
+        ],
+      },
+    }),
+    payload
+      .findGlobal({
+        slug: 'testimonial-order',
+        depth: 0,
+        draft: false,
+        overrideAccess: true,
+      })
+      .catch(() => null),
+  ])
 
-  return result.docs
+  const quotes = result.docs
     .map(serializeQuote)
     .filter((item): item is PublicQuote => item !== null)
+
+  const orderRec = orderGlobal as unknown as {
+    _status?: string
+    order?: Array<string | { id?: string }>
+  } | null
+  const orderedIds =
+    orderRec && (!orderRec._status || orderRec._status === 'published') && Array.isArray(orderRec.order)
+      ? orderRec.order
+          .map((item) => (typeof item === 'string' ? item : item?.id ? String(item.id) : ''))
+          .filter(Boolean)
+      : []
+
+  return sortQuotesByOrder(quotes, orderedIds)
 }
 
 export const getPublishedQuotes = unstable_cache(

@@ -1,0 +1,147 @@
+/* Admin Calculator Enquiries & Settings screen (spec 19 E11, CA-A1..A3). */
+
+.c-adm-calc {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  max-width: var(--admin-content-max-w);
+  padding-block: var(--space-7) var(--space-24);
+  font-family: var(--font-sans);
+  color: var(--admin-text);
+}
+
+@media (--bp-md) {
+  .c-adm-calc {
+    padding-bottom: var(--space-12);
+  }
+}
+
+.c-adm-calc__filters {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3);
+  align-items: end;
+}
+
+@media (--bp-md) {
+  .c-adm-calc__filters {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) auto;
+  }
+}
+
+.c-adm-calc__field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.c-adm-calc__label {
+  font-size: var(--fs-small);
+  font-weight: var(--fw-semibold);
+  color: var(--admin-text);
+}
+
+.c-adm-calc__help {
+  margin: 0;
+  font-size: var(--fs-micro);
+  color: var(--admin-text-muted);
+}
+
+.c-adm-calc__input,
+.c-adm-calc__select,
+.c-adm-calc__textarea {
+  width: 100%;
+  padding: var(--space-2) var(--space-3);
+  border: var(--border-width-thin) solid var(--admin-input-border);
+  border-radius: var(--radius-control);
+  background: var(--admin-input-bg);
+  color: var(--admin-text);
+  font-family: var(--font-sans);
+  font-size: var(--fs-small);
+}
+
+.c-adm-calc__input,
+.c-adm-calc__select {
+  min-height: var(--space-9);
+}
+
+.c-adm-calc__table-wrap {
+  overflow-x: auto;
+}
+
+.c-adm-calc__settings-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+}
+
+@media (--bp-md) {
+  .c-adm-calc__settings-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (--bp-lg) {
+  .c-adm-calc__settings-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.c-adm-calc__subhead {
+  margin: var(--space-3) 0 var(--space-1);
+  font-size: var(--fs-body);
+  font-weight: var(--fw-bold);
+}
+
+.c-adm-calc__range-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--space-2);
+  padding: var(--space-2-5);
+  border: var(--border-width-thin) solid var(--admin-card-border);
+  border-radius: var(--radius-md);
+  background: var(--admin-surface-muted);
+}
+
+@media (--bp-md) {
+  .c-adm-calc__range-row {
+    grid-template-columns: 1fr 1fr 1fr 1fr auto;
+    align-items: end;
+  }
+}
+
+.c-adm-calc__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.c-adm-calc__row-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.c-adm-calc__flash {
+  margin: 0;
+  padding: var(--space-2-5) var(--space-3-5);
+  border-radius: var(--radius-md);
+  background: var(--admin-ok-bg);
+  color: var(--admin-ok-fg);
+  font-size: var(--fs-small);
+  font-weight: var(--fw-semibold);
+}
+
+.c-adm-calc__error {
+  margin: 0;
+  padding: var(--space-2-5) var(--space-3-5);
+  border: var(--border-width-thin) solid var(--admin-alert-border);
+  border-radius: var(--radius-md);
+  background: var(--admin-alert-bg);
+  color: var(--admin-alert-fg);
+  font-size: var(--fs-small);
+  font-weight: var(--fw-semibold);
+}

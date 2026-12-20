@@ -29,6 +29,18 @@ export const Testimonials: CollectionConfig = {
     hidden: hiddenUnless('pages.edit'),
     defaultColumns: ['organisation', 'product', 'reviewState', 'archived', '_status'],
     group: 'Pages',
+    components: {
+      views: {
+        list: {
+          Component: '/payload/admin/views/TestimonialsView#TestimonialsView',
+        },
+        edit: {
+          root: {
+            Component: '/payload/admin/views/TestimonialsView#TestimonialsView',
+          },
+        },
+      },
+    },
   },
   defaultSort: 'sortOrder',
   fields: [

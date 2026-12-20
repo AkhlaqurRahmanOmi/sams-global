@@ -1,15 +1,19 @@
 import { APIError, type CollectionBeforeValidateHook, type CollectionConfig } from 'payload'
 
-import { areaAccess, hiddenUnless, publishGuardHook } from '../access/guards'
+import { areaAccess, fieldAccess, hiddenUnless, publishGuardHook } from '../access/guards'
 import { auditContentAfterChange, auditContentAfterDelete } from '../hooks/audit'
 
 import { isMonthOnly } from '@/lib/events/dates'
+import { syncEventRemindersAfterChange } from '@/lib/email/reminders'
+import { REMINDER_OFFSET_DEFS } from '@/lib/email/schedule'
 
 import { hrefField } from '../fields/href'
 import { validateNoBracketHint } from '../fields/noBracketHint'
+import { richTextField } from '../fields/richText'
 import { seoTab } from '../fields/seo'
 import { revalidateEventsAfterChange, revalidateEventsAfterDelete } from '../hooks/revalidateTag'
 import { createPublishedSlugLockHook } from '../hooks/slugLock'
+import { eventEmailEndpoints } from '../endpoints/eventEmail'
 
 const ISO_DATE_RE = /^\d{4}-\d{2}-\d{2}$/
 const TIME_24H_RE = /^\d{2}:\d{2}$/
@@ -152,8 +156,15 @@ export const Events: CollectionConfig = {
     defaultColumns: ['title', 'type', 'kind', 'startDate', 'archived', '_status'],
     group: 'Events & Insights',
     useAsTitle: 'title',
+    components: {
+      views: {
+        list: { Component: '/payload/admin/views/EventsListView#EventsListView' },
+        edit: { root: { Component: '/payload/admin/views/EventsEditView#EventsEditView' } },
+      },
+    },
   },
   defaultSort: '-startDate',
+  endpoints: eventEmailEndpoints,
   fields: [
     {
       type: 'tabs',
@@ -312,6 +323,31 @@ export const Events: CollectionConfig = {
                 description: 'Venue/city for events, or publisher name for articles.',
               },
               validate: (value: unknown) => validateNoBracketHint(value),
+            },
+            {
+              name: 'meetLink',
+              label: 'Google Meet joining link',
+              type: 'text',
+              access: {
+                read: fieldAccess('events.edit'),
+                create: fieldAccess('events.edit'),
+                update: fieldAccess('events.edit'),
+              },
+              admin: {
+                condition: (data) => data?.type !== 'article' && data?.kind === 'webinar',
+                description:
+                  'Restricted to editors with events.edit and sent only to registered attendees.',
+              },
+              validate: (value: unknown) => {
+                if (value === null || value === undefined || value === '') return true
+                if (typeof value !== 'string') return 'Enter a valid https:// joining link.'
+                const trimmed = value.trim()
+                if (!trimmed) return true
+                if (!trimmed.startsWith('https://') || /\s/.test(trimmed)) {
+                  return 'Joining link must start with https:// and contain no spaces.'
+                }
+                return true
+              },
             },
           ],
         },
@@ -497,6 +533,84 @@ export const Events: CollectionConfig = {
             }),
           ],
         },
+        {
+          label: 'Emails',
+          fields: [
+            {
+              name: 'email',
+              type: 'group',
+              access: {
+                read: fieldAccess('events.edit'),
+                create: fieldAccess('events.edit'),
+                update: fieldAccess('events.edit'),
+              },
+              admin: {
+                condition: (data) => data?.type !== 'article',
+              },
+              fields: [
+                {
+                  name: 'confirmationSubject',
+                  label: 'Confirmation subject',
+                  type: 'text',
+                  admin: {
+                    description: 'Supports {first_name} and {event}.',
+                  },
+                },
+                richTextField({
+                  name: 'confirmationBody',
+                  label: 'Confirmation message',
+                  description:
+                    'Supports {first_name} and {event}. Event details and invite.ics are appended.',
+                }),
+                {
+                  name: 'reminderOffsets',
+                  label: 'Scheduled reminders',
+                  type: 'select',
+                  hasMany: true,
+                  options: REMINDER_OFFSET_DEFS.map((o) => ({ label: o.label, value: o.value })),
+                },
+                {
+                  name: 'reminderSubject',
+                  label: 'Reminder subject',
+                  type: 'text',
+                  admin: {
+                    description: 'Supports {first_name} and {event}.',
+                  },
+                },
+                {
+                  name: 'reminderBody',
+                  label: 'Reminder message',
+                  type: 'textarea',
+                  admin: {
+                    description: 'Supports {first_name} and {event}.',
+                  },
+                },
+              ],
+            },
+          ],
+        },
+        {
+          label: 'Tracking',
+          fields: [
+            {
+              name: 'trackingLinks',
+              label: 'Tracking links',
+              type: 'array',
+              fields: [
+                {
+                  name: 'key',
+                  type: 'text',
+                  required: true,
+                },
+                {
+                  name: 'label',
+                  type: 'text',
+                  required: true,
+                },
+              ],
+            },
+          ],
+        },
         seoTab,
       ],
     },
@@ -507,7 +621,11 @@ export const Events: CollectionConfig = {
       publishGuardHook(() => 'events'),
       createPublishedSlugLockHook('events', 'an event'),
     ],
-    afterChange: [revalidateEventsAfterChange, auditContentAfterChange],
+    afterChange: [
+      revalidateEventsAfterChange,
+      auditContentAfterChange,
+      syncEventRemindersAfterChange,
+    ],
     afterDelete: [revalidateEventsAfterDelete, auditContentAfterDelete],
   },
   versions: {

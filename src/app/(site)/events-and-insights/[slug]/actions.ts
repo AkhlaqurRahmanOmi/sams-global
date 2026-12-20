@@ -16,6 +16,9 @@ import {
   validateRegistration,
 } from '@/lib/events/validate'
 import { doneFactsFor } from '@/lib/events/view'
+import { emailMetaHeaders } from '@/lib/email/adapter'
+import { scheduleRemindersForRegistration, type ReminderEventDoc } from '@/lib/email/reminders'
+import { buildEventEmail, type EventForEmail } from '@/lib/email/render'
 import { getEventBySlug } from '@/lib/events-data'
 import { getPayloadClient } from '@/lib/payload'
 
@@ -113,7 +116,7 @@ export async function registerForEvent(
     })
 
     if (existing.totalDocs === 0) {
-      await payload.create({
+      const created = await payload.create({
         collection: 'registrations',
         overrideAccess: true,
         data: {
@@ -124,6 +127,59 @@ export async function registerForEvent(
           ...(source ? { source } : {}),
           ipHash,
         },
+      })
+
+      const fullEventDoc = (await payload
+        .findByID({
+          collection: 'events',
+          id: event.id,
+          depth: 0,
+          overrideAccess: true,
+        })
+        .catch(() => null)) as (EventForEmail & ReminderEventDoc) | null
+
+      const emailEvent: EventForEmail & ReminderEventDoc = fullEventDoc ?? {
+        id: event.id,
+        slug: event.slug,
+        title: event.title,
+        kind: event.kind,
+        dateLabel: event.dateLabel,
+        startDate: event.startDate,
+        endDate: event.endDate,
+        startTime: event.startTime,
+        endTime: event.endTime,
+        timeZone: event.timeZone,
+        location: event.location,
+        _status: 'published',
+        type: 'event',
+        registration: event.registration,
+        archived: event.archived,
+      }
+
+      const mail = buildEventEmail({
+        event: emailEvent,
+        recipientName: validated.data.name,
+        kind: 'confirmation',
+      })
+
+      await payload.sendEmail({
+        to: normalizedEmail,
+        subject: mail.subject,
+        text: mail.text,
+        html: mail.html,
+        attachments: [mail.ics],
+        headers: emailMetaHeaders({
+          kind: 'confirmation',
+          eventId: String(emailEvent.id),
+          registrationId: String(created.id),
+          meetLink: emailEvent.kind === 'webinar' ? (emailEvent.meetLink ?? undefined) : undefined,
+        }),
+      })
+
+      await scheduleRemindersForRegistration({
+        payload,
+        event: emailEvent,
+        registrationId: created.id,
       })
     }
 

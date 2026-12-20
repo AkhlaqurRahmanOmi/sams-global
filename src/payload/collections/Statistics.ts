@@ -83,6 +83,12 @@ export const Statistics: CollectionConfig = {
     useAsTitle: 'title',
     description:
       'Approved figures. Each place on the site that shows figures picks from here (Placement slots).',
+    components: {
+      views: {
+        list: { Component: '/payload/admin/views/StatisticsView#StatisticsView' },
+        edit: { root: { Component: '/payload/admin/views/StatisticsView#StatisticsView' } },
+      },
+    },
   },
   defaultSort: 'title',
   fields: [
