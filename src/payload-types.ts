@@ -1410,6 +1410,7 @@ export interface Page {
  */
 export interface Testimonial {
   id: string;
+  type: 'quote' | 'video';
   organisation: string | Organisation;
   /**
    * Optional. Public tag reads "SAMS Global" when empty.
@@ -1418,7 +1419,31 @@ export interface Testimonial {
   /**
    * Stored verbatim as typed (no trimming or quote-mark rewriting).
    */
-  quote: string;
+  quote?: string | null;
+  speakerName?: string | null;
+  speakerRole?: string | null;
+  /**
+   * Paste the link of the video on YouTube.
+   */
+  youtubeUrl?: string | null;
+  /**
+   * Set from the YouTube link.
+   */
+  youtubeId?: string | null;
+  /**
+   * Optional, for example 2:14. Shown on the play button.
+   */
+  duration?: string | null;
+  /**
+   * Optional. When empty, the YouTube thumbnail is used.
+   */
+  cover?: (string | null) | Media;
+  coverAlt?: string | null;
+  /**
+   * Shown under the video as “Read the transcript”.
+   */
+  transcript?: string | null;
+  captionsOnYouTube?: boolean | null;
   reviewState: 'approved' | 'check';
   /**
    * Internal, never shown
@@ -2893,9 +2918,19 @@ export interface OrganisationsSelect<T extends boolean = true> {
  * via the `definition` "testimonials_select".
  */
 export interface TestimonialsSelect<T extends boolean = true> {
+  type?: T;
   organisation?: T;
   product?: T;
   quote?: T;
+  speakerName?: T;
+  speakerRole?: T;
+  youtubeUrl?: T;
+  youtubeId?: T;
+  duration?: T;
+  cover?: T;
+  coverAlt?: T;
+  transcript?: T;
+  captionsOnYouTube?: T;
   reviewState?: T;
   reviewNote?: T;
   sortOrder?: T;

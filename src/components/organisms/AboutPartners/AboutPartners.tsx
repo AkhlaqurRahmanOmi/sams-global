@@ -1,6 +1,7 @@
 import { CollabCard } from '@/components/molecules/CollabCard'
 import { LogoTile } from '@/components/molecules/LogoTile'
 import { QuoteCard } from '@/components/molecules/QuoteCard'
+import { VideoTestimonial } from '@/components/molecules/VideoTestimonial'
 import { StatStrip } from '@/components/organisms/StatStrip'
 import { StatTiles } from '@/components/organisms/StatTiles'
 import type { AboutContent } from '@/lib/about'
@@ -11,6 +12,8 @@ import './AboutPartners.css'
 export interface AboutPartnersProps {
   partners: AboutContent['partners']
   quotes: AboutContent['quotes']
+  /** Spec 19 Stage G: published video testimonials (FR-TS-1, same rows as /what-our-partners-say/). */
+  videos?: AboutContent['videos']
   devPartners: AboutContent['devPartners']
   collaborations: AboutContent['collaborations']
   className?: string
@@ -21,6 +24,7 @@ export interface AboutPartnersProps {
 export function AboutPartners({
   partners,
   quotes,
+  videos = [],
   devPartners,
   collaborations,
   className,
@@ -51,6 +55,25 @@ export function AboutPartners({
               set={figures}
               variant="inverse"
             />
+          ) : null}
+
+          {videos.length > 0 ? (
+            <div aria-labelledby="about-videos-title" className="c-about-partners__block">
+              <div className="c-about-partners__subhead">
+                <h3 className="c-about-partners__subheading" id="about-videos-title">
+                  Video testimonials
+                </h3>
+                <p className="c-about-partners__sublead">
+                  Videos play here only when you press Play. Use the player’s CC button for
+                  captions; transcripts are under each video.
+                </p>
+              </div>
+              <div className="c-about-partners__videos-grid">
+                {videos.map((item) => (
+                  <VideoTestimonial item={item} key={item.id} />
+                ))}
+              </div>
+            </div>
           ) : null}
 
           {quotes.items.length > 0 ? (

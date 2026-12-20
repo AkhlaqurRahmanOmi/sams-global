@@ -1,6 +1,6 @@
 # 19-admin-design-match — plan
 
-Gate 2: `plan.md` written 2026-12-18. P-1…P-9 answered and Gate 2 approved by the human on 2026-12-18 ("Approve, write tasks"). Gate 1 was approved 2026-12-18.
+Gate 2: `plan.md` written 2026-12-18. P-1…P-9 answered and Gate 2 approved by the human on 2026-12-18 ("Approve, write tasks"). Gate 1 was approved 2026-12-18. Changed 2026-12-20 (human): video testimonials are YouTube links only (§ I, P-8).
 Stack: Payload 3.95.0, Next 16.4.6. Approach rules come from `spec.md` and the constitution.
 
 ## Plan questions (answered by the human, 2026-12-18)
@@ -15,7 +15,7 @@ The spec rule is that nothing drawn is left out, and nothing is decided without 
 | P-5 | Reading the page count and rendering page one as the cover (FR-BR-3) needs a PDF library. | `pdfjs-dist` (Apache-2.0) with `@napi-rs/canvas` (MIT), on the server only. Sharp makes the JPEG. Not `mupdf`, which is AGPL. | `pdfjs-dist` + `@napi-rs/canvas` (as proposed) |
 | P-6 | Until Q-12 is answered, emails are only logged (FR-EM-8). Real visitors would never get a calculator code, so they could not open the calculator. | Build it fully, but keep the public page off the sitemap and out of navigation (`noindex`) until a sender is configured. The page says "temporarily unavailable — contact us" when no sender is set. "Use demo access" works in dev. | Hidden until email works (as proposed) |
 | P-7 | Where the kept sidebar extras go (AD-S2). | WEBSITE CONTENT stays as drawn. A new ENQUIRIES group holds Contact submissions and SAMS CRM trial requests. Event registrations open from Events & Insights, and Brochure requests from the Brochures screen, as drawn; neither gets its own sidebar row. ADMINISTRATION holds Users & access, Roles, Media, Site settings, Navigation and Audit log. SUPPORT holds Help & Support. | As proposed |
-| P-8 | Uploaded video needs a CDN or a hosted player (FR-TS-6). The video host is Q-22, and R2 is out of scope (#29). | Build both "Upload" and "Link" (YouTube nocookie or Vimeo). Uploads up to 200 MB go to Media storage and are served with byte ranges by the app until Q-22 is answered. The admin shows a note that a CDN is pending. | Upload + link (as proposed) |
+| P-8 | Uploaded video needs a CDN or a hosted player (FR-TS-6). The video host is Q-22, and R2 is out of scope (#29). | Build both "Upload" and "Link" (YouTube nocookie or Vimeo). Uploads up to 200 MB go to Media storage and are served with byte ranges by the app until Q-22 is answered. The admin shows a note that a CDN is pending. | Upload + link (as proposed). **Replaced 2026-12-20:** YouTube links only; no upload, no Vimeo, no app storage (§ I) |
 | P-9 | The homepage feature editor isn't drawn; it is "Being built next" in `Admin.dc.html:95`. | Use the drawn patterns: page header, status bar, cards. The screen shows what the homepage shows today (the live card through the public component), the featured events with a toggle each, and the fallback choice. Gate 4 shows a screenshot for approval before the work moves on. | Drawn patterns + screenshot for approval in Stage A (as proposed) |
 
 ## Phone layout (decided before any CSS)
@@ -295,11 +295,23 @@ Route: `src/app/(site)/products/[slug]/savings-calculator/page.tsx`. It returns 
 - **Editor screen.** Status bar (Save draft, Publish, View page, Archive, Restore, Replace at this link); Hero; Optional sections; Sections builder (↑ ↓ Duplicate Remove, layout, background, ← Left / Right →, Add block, Add section); "Page preview" Desktop / Mobile iframe.
 - **Built-in pages** keep routine field edits only (FR-PG-1). No lifecycle buttons are shown for them, and the endpoints refuse them.
 
-### I. Video testimonials (Stage G)
-- **New `testimonials` fields:** `type` (written / video), `videoSource` (upload / link), `video` (upload to new collection `testimonial-media`: mime `video/mp4` ≤ 200 MB, `text/vtt`), `videoUrl` (allowed prefixes only, FR-TS-7), `cover` + `coverAlt`, `transcript` (rich text), `captions` (vtt).
-- **Publish gate.** A video testimonial cannot publish without a cover with alt text, a transcript and captions (FR-TS-8). The check is a `beforeValidate` rule on `_status: 'published'`.
-- **Player.** `src/components/molecules/VideoTestimonial`. The cover image and play button come first, and the video or iframe loads only on press (FR-TS-9). The `frame-src` CSP gets the two hosts (FR-TS-7).
-- **Byte-range route** for uploads (P-8): `src/app/(site)/media/testimonials/[file]/route.ts`.
+### I. Video testimonials (Stage G; changed 2026-12-20: YouTube links only)
+- **New `testimonials` fields:**
+  - `type` (written / video);
+  - `youtubeUrl` (editor input): any YouTube link (watch, youtu.be, shorts, embed). A `beforeValidate` hook stores `youtubeId` (11 characters); anything else is rejected with "Paste a YouTube link". Pure parser in `src/lib/testimonials/youtube.ts`;
+  - `cover` (optional upload to `media`, jpeg/png/webp) and `coverAlt` (required for a video);
+  - `transcript` (rich text, shared Lexical factory);
+  - `captionsOnYouTube` (checkbox: "Captions are switched on for this video on YouTube").
+- **No upload, no Vimeo.** No video or `.vtt` files, no `testimonial-media` collection, no byte-range route.
+- **Cover.** The uploaded cover is used if set. Otherwise the cover is the YouTube thumbnail `https://i.ytimg.com/vi/<id>/hqdefault.jpg`, loaded through `next/image` (`i.ytimg.com` added to `images.remotePatterns`).
+- **Publish gate** (FR-TS-8 as changed). A `beforeValidate` rule on `_status: 'published'` needs a `youtubeId`, `coverAlt`, a transcript and `captionsOnYouTube` ticked. The message names each missing item.
+- **Player.** `src/components/molecules/VideoTestimonial` shows the cover and a play button first. Pressing play inserts the iframe `https://www.youtube-nocookie.com/embed/<id>?autoplay=1&cc_load_policy=1&rel=0` (FR-TS-9; autoplay only after the press). The transcript sits in a disclosure under the player.
+- **Admin.** "Add a video testimonial" opens the editor with `type: video`. The fields replace the design's "Video source" choice: a "YouTube link" field shows the video title and thumbnail once a valid link is pasted (oEmbed, fetched on the server).
+- **CSP** (human, 2026-12-20). A frame-only header on every route: `Content-Security-Policy: frame-src 'self' https://www.youtube-nocookie.com` (`next.config.ts` headers). Admin preview iframes are same-origin, so they keep working.
+- **Also drawn, added 2026-12-20:** optional `speakerName`, `speakerRole`, `duration` (m:ss, shown on the play button as "2:14 · Play video"). The short quote is optional for a video ("Short quote shown with the video (optional)", "Take it word for word from the video."). The transcript is a plain textarea, shown with line breaks under "Read the transcript", as drawn (the plan earlier said rich text). The card says "Plays from YouTube. Watch on YouTube (opens in a new tab)".
+- **Where videos show** (human, 2026-12-20: both):
+  - About › Our partners gets a "Video testimonials" block above the written quotes;
+  - new route `src/app/(site)/what-our-partners-say/page.tsx` as drawn in `Testimonials.dc.html`: eyebrow "Our partners", H1 "What our Partners Say", "Universities using SAMS, in their own words."; "Video testimonials" with "Videos play here only when you press Play. Use the player’s CC button for captions; transcripts are under each video." (shown only when one is published); "From the teams using SAMS" / "Quoted as each institution approved them." with every published written quote; closing "Want to talk to one of our partners?" / "We’re happy to put you in touch with an institution already using SAMS." [Book a demo]. Page copy lives in code, like the design. Same published rows as About (FR-TS-1). Added to the sitemap; `generateMetadata`.
 
 ### Client components (constitution §2; each has a reason)
 | Component | Why it runs in the browser |
@@ -321,7 +333,7 @@ Everything else is a server component.
 | `src/payload.config.ts` | New collections and globals, `email` adapter, views, jobs task + dev `autoRun` |
 | `src/payload/admin/{atoms,molecules,organisms,views}/**` | New shell, shared parts and the screen views above. Existing `Nav`, `Overview`, `Help` rewritten in place |
 | `src/payload/admin/applyAdminUi.ts` | Adds the view-as write guard to every collection and global |
-| `src/payload/collections/{Pages,BrochureVersions,EmailLog,EmailReminders,CalculatorCodes,CalculatorEnquiries,TestimonialMedia}.ts` | New |
+| `src/payload/collections/{Pages,BrochureVersions,EmailLog,EmailReminders,CalculatorCodes,CalculatorEnquiries}.ts` | New |
 | `src/payload/collections/{Events,Testimonials,Brochures,BrochureFiles,Users,Organisations,PreviewCards,Statistics}.ts` | Fields and views as above |
 | `src/payload/globals/{HomepageFeature,CalculatorSettings,TestimonialOrder}.ts` | New |
 | `src/payload/globals/ProductPreviews.ts` | `homepageIntro` group, views |
@@ -331,7 +343,7 @@ Everything else is a server component.
 | `src/payload/hooks/**` | Brochure PDF read and cover, reminder rewrite, publish gates, invite activation |
 | `src/lib/{access/grid,email/*,calculator/*,pages/*,home/featured}.ts` | Pure logic + tests |
 | `src/lib/admin/{nav,overview,help/guides}.ts` | New tree, overview data, guides |
-| `src/app/(site)/products/[slug]/savings-calculator/page.tsx`, `src/app/(site)/[slug]/page.tsx`, `src/app/(site)/_gone/route.ts`, `src/app/(site)/%5Fpreview/**`, `src/app/(site)/media/testimonials/[file]/route.ts`, `src/proxy.ts` | New routes |
+| `src/app/(site)/products/[slug]/savings-calculator/page.tsx`, `src/app/(site)/[slug]/page.tsx`, `src/app/(site)/_gone/route.ts`, `src/app/(site)/%5Fpreview/**`, `src/proxy.ts` | New routes |
 | `src/components/{atoms,molecules,organisms}/**` | Calculator, PageRenderer, VideoTestimonial |
 | `src/styles/theme.css`, `src/styles/admin.css`, `src/styles/admin/*.css`, `src/styles/calculator.css` | Tokens and styles |
 | `src/lib/sitemap-data.ts`, product page and For institutions links | Calculator links (subject to P-6) |
@@ -350,7 +362,7 @@ One migration per stage that changes the schema. Each is generated with `pnpm pa
 | D | `admin_design_d` | `email-log`, `email-reminders`, `events.email.*`, `events.meetLink`; Payload jobs tables if not already present |
 | E | `admin_design_e` | `calculator-codes`, `calculator-enquiries`, global `calculator-settings` |
 | F | `admin_design_f` | `pages` (+ versions, blocks tables) |
-| G | `admin_design_g` | `testimonial-media`; `testimonials.type`, `videoSource`, `video`, `videoUrl`, `cover`, `coverAlt`, `transcript`, `captions` |
+| G | `admin_design_g` | `testimonials.type`, `youtubeId`, `cover`, `coverAlt`, `transcript`, `captionsOnYouTube` |
 
 Permission keys are text rows, so they need no migration.
 
@@ -365,6 +377,7 @@ Permission keys are text rows, so they need no migration.
 - **Live previews.** `postMessage` previews must not leak drafts. Preview routes require a signed-in session and send `noindex` and `Cache-Control: private, no-store`.
 - **Email delivery.** Nothing is delivered until Q-12 is answered. Invitations, codes and event mail are logged only, so the calculator can't be used by real visitors (P-6).
 - **Reminders.** Reminders need a runner in production (Q-23). Until then, rows wait as `pending`.
-- **Video storage.** It stays on app storage until Q-22 and #29 are settled (P-8). Video files can be large.
+- **Video availability.** Testimonial video depends on YouTube. A removed or private video shows the cover and transcript with "This video is no longer available".
+- **CSP.** The site has no Content-Security-Policy today (checked 2026-12-20). FR-TS-7 needs `frame-src` to list the YouTube host; whether to add a site CSP in this spec is raised with the human at Stage G.
 - **Size of the work.** This is the largest spec so far. The stage split and a human check after each stage limit how much work can drift before review.
 - **Design differences.** Design details found during Gate 4 that are not in this plan are raised with the human, not dropped (spec rule).

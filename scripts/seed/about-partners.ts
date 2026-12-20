@@ -172,6 +172,7 @@ export async function aboutPartners(payload: Payload, req: PayloadRequest): Prom
           collection: 'testimonials',
           draft: isDraft,
           data: {
+            type: 'quote',
             organisation: organisationId,
             ...(productId ? { product: productId } : {}),
             quote: item.quote,

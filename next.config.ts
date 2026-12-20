@@ -26,6 +26,8 @@ const nextConfig: NextConfig = {
     ],
     qualities: [100],
     remotePatterns: [
+      // Spec 19 Stage G: YouTube thumbnail as the fallback cover of a video testimonial.
+      { protocol: 'https', hostname: 'i.ytimg.com', pathname: '/vi/**' },
       ...[NEXT_PUBLIC_SERVER_URL /* 'https://example.com' */].map((item) => {
         const url = new URL(item)
 
@@ -56,6 +58,17 @@ const nextConfig: NextConfig = {
   trailingSlash: true,
   async headers() {
     return [
+      {
+        // FR-TS-7 (human, 2026-12-20: frame-only CSP). Iframes may load only this site
+        // (admin previews) and the privacy-enhanced YouTube player.
+        source: '/:path*',
+        headers: [
+          {
+            key: 'Content-Security-Policy',
+            value: "frame-src 'self' https://www.youtube-nocookie.com",
+          },
+        ],
+      },
       {
         source: '/_preview/:path*',
         headers: [

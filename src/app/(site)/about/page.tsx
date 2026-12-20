@@ -68,6 +68,7 @@ export default async function AboutPage() {
             figures={stats.about}
             partners={content.partners}
             quotes={content.quotes}
+            videos={content.videos}
           />
           <TeamGrid team={content.team} />
           <CtaBand

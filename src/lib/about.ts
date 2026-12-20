@@ -10,7 +10,12 @@ import type { Organisation, Product, SitePage } from '@/payload-types'
 
 import { toPublicOrganisation, type PublicOrganisation } from './organisations'
 import { getPayloadClient } from './payload'
-import { fetchPublishedQuotes, type PublicQuote } from './testimonials'
+import {
+  fetchPublishedTestimonials,
+  type PublicQuote,
+  type PublicVideo,
+  type PublishedTestimonials,
+} from './testimonials'
 
 export interface AboutMilestone {
   id: string
@@ -56,6 +61,8 @@ export interface AboutContent {
     intro: string | null
     items: PublicQuote[]
   }
+  /** Spec 19 Stage G: published video testimonials, shown above the written quotes. */
+  videos: PublicVideo[]
   devPartners: {
     heading: string
     paragraphs: string[]
@@ -112,7 +119,10 @@ function isPopulatedProduct(value: string | Product | null | undefined): value i
   return Boolean(value && typeof value !== 'string' && value._status !== 'draft')
 }
 
-function serializeAboutContent(doc: SitePage, quotes: PublicQuote[]): AboutContent {
+function serializeAboutContent(
+  doc: SitePage,
+  { quotes, videos }: PublishedTestimonials,
+): AboutContent {
   const about = doc.about ?? {}
 
   const storyParagraphs = (about.story?.paragraphs ?? [])
@@ -199,6 +209,7 @@ function serializeAboutContent(doc: SitePage, quotes: PublicQuote[]): AboutConte
       intro: trimOrNull(about.quotes?.intro),
       items: quotes,
     },
+    videos,
     devPartners: {
       heading: trimOrNull(about.devPartners?.heading) ?? 'Development partners',
       paragraphs: devParagraphs,
@@ -226,7 +237,7 @@ function serializeAboutContent(doc: SitePage, quotes: PublicQuote[]): AboutConte
 async function fetchAboutContent(): Promise<AboutContent | null> {
   const payload = await getPayloadClient()
 
-  const [pageResult, quotes] = await Promise.all([
+  const [pageResult, testimonials] = await Promise.all([
     payload.find({
       collection: 'site-pages',
       depth: 2,
@@ -247,7 +258,7 @@ async function fetchAboutContent(): Promise<AboutContent | null> {
         ],
       },
     }),
-    fetchPublishedQuotes(),
+    fetchPublishedTestimonials(),
   ])
 
   const doc = pageResult.docs[0]
@@ -255,7 +266,7 @@ async function fetchAboutContent(): Promise<AboutContent | null> {
     return null
   }
 
-  return serializeAboutContent(doc, quotes)
+  return serializeAboutContent(doc, testimonials)
 }
 
 export const getAboutContent = unstable_cache(fetchAboutContent, ['about-content', 'v1'], {

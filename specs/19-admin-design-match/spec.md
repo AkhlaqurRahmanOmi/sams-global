@@ -2,7 +2,7 @@
 
 | Gate | Notion tasks | Requirements | Blocked by | Depends on |
 | --- | --- | --- | --- | --- |
-| 4 — Implementing Stage F (started 2026-12-20; Stages A–E approved) | New row "Admin design match (all screens) + SAMS Pay savings calculator" (to add at sync). Absorbs #54–#63 (page builder), #39–#44 (email), #47–#48 (brochure covers and versions), #51–#53 (video testimonials). Replaces the screen work of spec 16 | FR-AC-2, FR-AC-3, FR-AC-5, FR-AC-7, FR-PG-1…10, FR-PB-1…13, FR-BR-1…8, FR-TS-1…10, FR-EV-1…10, FR-EM-1…10, FR-FM-3…5 (copied below); AD-* and CA-* (new, below) | Q-12 (sender address and SPF/DKIM: blocks real email delivery, not the build), Q-22 (video host), Q-23 (what calls the reminder cron) | 10-events, 11-brochures, 12-access, 13-statistics, 15-cms-core, 16-admin-ui (theme, tokens, motion, confirmations stay) |
+| 4 — Implementing Stage G (started 2026-12-20; Stages A–F approved) | New row "Admin design match (all screens) + SAMS Pay savings calculator" (to add at sync). Absorbs #54–#63 (page builder), #39–#44 (email), #47–#48 (brochure covers and versions), #51–#53 (video testimonials). Replaces the screen work of spec 16 | FR-AC-2, FR-AC-3, FR-AC-5, FR-AC-7, FR-PG-1…10, FR-PB-1…13, FR-BR-1…8, FR-TS-1…10, FR-EV-1…10, FR-EM-1…10, FR-FM-3…5 (copied below); AD-* and CA-* (new, below) | Q-12 (sender address and SPF/DKIM: blocks real email delivery, not the build), Q-23 (what calls the reminder cron) | 10-events, 11-brochures, 12-access, 13-statistics, 15-cms-core, 16-admin-ui (theme, tokens, motion, confirmations stay) |
 
 ## Goal
 Every admin screen looks and works like the client's design ("SAMS Global Website Redesign" artifact, play mode, 17 Dec 2026). Each feature the screens show also works for real: the page builder, event email, invitations, video testimonials, brochure covers and versions. The new SAMS Pay savings calculator page and its admin screen are added.
@@ -19,6 +19,7 @@ Every admin screen looks and works like the client's design ("SAMS Global Websit
 | Rich text editor | Payload Lexical, limited to Bold, Italic, Bulleted list, Numbered list, Subheading (where drawn) and Link, styled as drawn. Word/Docs paste comes from Lexical |
 | Dark mode | Keep light and dark. Light matches the design; dark is derived from the same tokens |
 | Rule for this spec | Nothing drawn is left out without asking the human first |
+| Video testimonials (2026-12-20) | YouTube links only. No video upload, no Vimeo. Cover: optional uploaded image, else the YouTube thumbnail; alt text always required. Captions are set on YouTube (no `.vtt` upload); the editor confirms it before publishing. Transcript stays required. This answers Q-22 (video host: YouTube). The design's "Video source" (upload / link) choice is not built. Published videos show in two places: a "Video testimonials" block in About › Our partners, and the new public page `/what-our-partners-say/` (as drawn in `Testimonials.dc.html`). Optional fields as drawn: speaker name, speaker role, short quote; plus an optional video length (m:ss) shown on the play button. CSP: frame-only header `frame-src 'self' https://www.youtube-nocookie.com` |
 
 ## Scope
 - **In — A. Admin shell:** header, demo banner, sidebar, signed-in cards, per-screen "View … ↗" link, page header pattern (breadcrumb, title, "Help with this screen", intro text, primary action), light/dark.
@@ -27,8 +28,8 @@ Every admin screen looks and works like the client's design ("SAMS Global Websit
 - **In — D. Page builder:** created pages, starters, sections and blocks, archive (410), restore, replacement at the same link, desktop and mobile preview.
 - **In — E. Email:** event confirmation, reminders, joining link, one-off updates, send log, ICS; user invitations; calculator codes. Logged-only mode until Q-12 is answered (FR-EM-8).
 - **In — F. Brochures:** cover from page one, page count, version n+1 with a safe switch, request panel and CSV.
-- **In — G. Video testimonials:** upload or link, cover, transcript, captions, publish gate, player.
-- **Out:** public-site pages other than the calculator and the 410 page; changes to the access rules themselves (spec 12); Media on R2 (#29, not shown in the admin design). Anything else found in the design during gates 2–4 that is not listed here is raised with the human, not dropped.
+- **In — G. Video testimonials:** YouTube link, cover (uploaded or YouTube thumbnail) with alt text, transcript, captions confirmation, publish gate, player; shown in About › Our partners and on the new `/what-our-partners-say/` page (decision 2026-12-20).
+- **Out:** public-site pages other than the calculator, the 410 page and `/what-our-partners-say/`; changes to the access rules themselves (spec 12); Media on R2 (#29, not shown in the admin design). Anything else found in the design during gates 2–4 that is not listed here is raised with the human, not dropped.
 
 ## Requirements — copied from Notion "Functional Requirements" (2026-12-11)
 
@@ -98,6 +99,15 @@ Note: FR-AC-1 was changed on 2026-12-11 (roles are records, one role plus extra 
 | FR-TS-8 | A video testimonial cannot be published without a cover image with alt text, a transcript and a captions file. |
 | FR-TS-9 | Video never autoplays and loads only when the visitor presses play. |
 | FR-TS-10 | Create, edit, reorder and save drafts require `pages` edit rights. Publishing requires `pages` publish rights. Archive and restore are administrator-only. |
+
+**Changed by the human, 2026-12-20 (YouTube links only). These replace the Notion text above for this spec:**
+| ID | Criterion as built |
+| --- | --- |
+| FR-TS-5 | No video or captions upload. The optional cover goes to shared media storage as `image/jpeg`, `image/png` or `image/webp`. |
+| FR-TS-6 | Video is served by YouTube's hosted player (adaptive bitrate). Nothing is served by the app. |
+| FR-TS-7 | Only `https://www.youtube-nocookie.com/embed/` is permitted in iframes. The editor pastes any YouTube link (watch, youtu.be, shorts, embed); the server stores the video ID and builds the nocookie embed URL. The host must be listed in the CSP `frame-src` directive. |
+| FR-TS-8 | A video testimonial cannot be published without a valid YouTube video ID, alt text for the cover (uploaded or YouTube thumbnail), a transcript, and the confirmation "Captions are switched on for this video on YouTube". |
+| FR-TS-9 | Unchanged. The player sets `cc_load_policy=1` so captions show by default. |
 
 ### FR-EV Events and registrations
 | ID | Criterion |

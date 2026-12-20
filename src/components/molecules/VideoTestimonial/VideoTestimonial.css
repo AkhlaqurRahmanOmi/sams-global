@@ -1,0 +1,180 @@
+.c-video-testimonial {
+  display: flex;
+  flex-direction: column;
+  margin: var(--space-0);
+  overflow: hidden;
+  background-color: var(--surface-raised);
+  border: var(--border-hairline);
+  border-radius: var(--radius-xl);
+}
+
+.c-video-testimonial__player {
+  position: relative;
+  aspect-ratio: var(--video-ratio);
+  background-color: var(--video-player-bg);
+}
+
+.c-video-testimonial__cover {
+  object-fit: cover;
+}
+
+.c-video-testimonial__frame {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: var(--space-0);
+  background-color: var(--video-player-bg);
+}
+
+.c-video-testimonial__play {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-0);
+  border: var(--space-0);
+  background: var(--video-cover-shade);
+  color: var(--text-on-inverse);
+  font-family: var(--font-sans);
+  cursor: pointer;
+}
+
+.c-video-testimonial__play:focus-visible {
+  outline: var(--border-width-thick) solid var(--video-play-focus);
+  outline-offset: calc(var(--border-width-thick) * -1);
+}
+
+.c-video-testimonial__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--video-play-size);
+  height: var(--video-play-size);
+  border-radius: var(--radius-round);
+  background-color: var(--video-play-bg);
+  color: var(--video-play-fg);
+  box-shadow: var(--shadow-video-play);
+}
+
+.c-video-testimonial__label {
+  position: absolute;
+  left: var(--space-4);
+  bottom: var(--space-3-5);
+  padding: var(--space-1) var(--space-2-5);
+  border-radius: var(--radius-pill);
+  background-color: var(--video-label-bg);
+  font-size: var(--fs-caption);
+  font-weight: var(--fw-semibold);
+}
+
+.c-video-testimonial__gone {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: var(--space-0);
+  padding: var(--space-4);
+  background-color: var(--video-gone-bg);
+  color: var(--text-on-inverse);
+  font-size: var(--fs-ui);
+  font-weight: var(--fw-semibold);
+  text-align: center;
+}
+
+.c-video-testimonial__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2-5);
+  padding: var(--space-4-5) var(--space-5-5) var(--space-5-5);
+}
+
+.c-video-testimonial__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.c-video-testimonial__who {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-0-5);
+  min-width: 0;
+}
+
+.c-video-testimonial__institution {
+  font-size: var(--fs-body);
+  font-weight: var(--fw-semibold);
+  color: var(--text-primary);
+}
+
+.c-video-testimonial__speaker {
+  font-size: var(--fs-caption);
+  color: var(--text-muted);
+}
+
+.c-video-testimonial__tag {
+  flex: 0 0 auto;
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-pill);
+  background-color: var(--surface-muted);
+  color: var(--brand-strong);
+  font-size: var(--fs-small);
+  font-weight: var(--fw-semibold);
+  white-space: nowrap;
+}
+
+.c-video-testimonial__quote {
+  margin: var(--space-0);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--text-primary);
+}
+
+.c-video-testimonial__details {
+  padding-top: var(--space-2-5);
+  border-top: var(--border-hairline);
+}
+
+.c-video-testimonial__summary {
+  display: flex;
+  align-items: center;
+  min-height: var(--space-8);
+  color: var(--brand-strong);
+  font-weight: var(--fw-semibold);
+  cursor: pointer;
+}
+
+.c-video-testimonial__summary:focus-visible {
+  outline: var(--border-width-thick) solid var(--focus-ring);
+  outline-offset: var(--space-0-5);
+  border-radius: var(--radius-sm);
+}
+
+.c-video-testimonial__transcript {
+  margin: var(--space-2) var(--space-0) var(--space-0);
+  font-size: var(--fs-ui);
+  line-height: var(--lh-body);
+  color: var(--text-primary);
+  white-space: pre-line;
+}
+
+.c-video-testimonial__source {
+  margin: var(--space-0);
+  font-size: var(--fs-caption);
+  color: var(--text-muted);
+}
+
+.c-video-testimonial__link {
+  color: var(--text-link);
+  font-weight: var(--fw-semibold);
+}
+
+.c-video-testimonial__link:hover {
+  color: var(--text-link-hover);
+}

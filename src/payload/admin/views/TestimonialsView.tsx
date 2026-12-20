@@ -71,6 +71,15 @@ function hasDraftDiff(draft: Record<string, unknown>, live: Record<string, unkno
     relId(draft.product) !== relId(live.product) ||
     str(draft.reviewState) !== str(live.reviewState) ||
     str(draft.reviewNote) !== str(live.reviewNote) ||
+    str(draft.type) !== str(live.type) ||
+    str(draft.speakerName) !== str(live.speakerName) ||
+    str(draft.speakerRole) !== str(live.speakerRole) ||
+    str(draft.youtubeId) !== str(live.youtubeId) ||
+    str(draft.duration) !== str(live.duration) ||
+    relId(draft.cover) !== relId(live.cover) ||
+    str(draft.coverAlt) !== str(live.coverAlt) ||
+    str(draft.transcript) !== str(live.transcript) ||
+    Boolean(draft.captionsOnYouTube) !== Boolean(live.captionsOnYouTube) ||
     Boolean(draft.archived) !== Boolean(live.archived)
   )
 }
@@ -166,8 +175,10 @@ export async function TestimonialsView(props: CombinedProps) {
     const org = relObj(row.organisation)
     const logoObj = org ? relObj(org.logo) : null
     const prod = relObj(row.product)
+    const cover = relObj(row.cover)
     return {
       id,
+      type: row.type === 'video' ? 'video' : 'quote',
       organisationId: relId(row.organisation) ?? '',
       organisationName: str(org?.name),
       organisationLogoUrl: str(logoObj?.url),
@@ -176,6 +187,16 @@ export async function TestimonialsView(props: CombinedProps) {
       quote: str(row.quote),
       reviewState: row.reviewState === 'approved' ? 'approved' : 'check',
       reviewNote: str(row.reviewNote),
+      speakerName: str(row.speakerName),
+      speakerRole: str(row.speakerRole),
+      youtubeUrl: str(row.youtubeUrl),
+      youtubeId: str(row.youtubeId),
+      duration: str(row.duration),
+      coverId: relId(row.cover) ?? '',
+      coverUrl: str(cover?.url).replace(/\/+$/, ''),
+      coverAlt: str(row.coverAlt),
+      transcript: str(row.transcript),
+      captionsOnYouTube: Boolean(row.captionsOnYouTube),
       archived: Boolean(row.archived),
       sortOrder: num(row.sortOrder, 0),
       status: row._status === 'published' ? 'published' : 'draft',
@@ -222,6 +243,7 @@ export async function TestimonialsView(props: CombinedProps) {
 
   const routeSegs = Array.isArray(props.routeSegments) ? props.routeSegments : []
   const isCreateRoute = routeSegs.includes('create') || singleParam(props.searchParams?.new) === '1'
+  const createType = singleParam(props.searchParams?.type) === 'video' ? 'video' : 'quote'
   const docId = props.doc?.id != null ? String(props.doc.id) : singleParam(props.searchParams?.id)
 
   const initialSelectedId = isCreateRoute
@@ -239,6 +261,7 @@ export async function TestimonialsView(props: CombinedProps) {
         organisations={orgs}
         products={products}
         initialSelectedId={initialSelectedId}
+        initialCreateType={createType}
         canEdit={canEdit}
         canPublish={canPublish}
         canArchive={canArchive}

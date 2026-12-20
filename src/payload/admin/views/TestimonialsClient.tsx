@@ -1,7 +1,14 @@
 'use client'
 
 import { useRouter } from 'next/navigation'
-import { useState } from 'react'
+import { useEffect, useState, type ChangeEvent } from 'react'
+
+import {
+  normaliseDuration,
+  parseYouTubeId,
+  youtubeEmbedUrl,
+  youtubeThumbnailUrl,
+} from '@/lib/testimonials/youtube'
 
 import { Button } from '../atoms/Button'
 import { Pill, type PillTone } from '../atoms/Pill'
@@ -10,8 +17,11 @@ import { EmptyState } from '../molecules/EmptyState'
 import { FieldCard } from '../molecules/FieldCard'
 import { AdminPageHeader } from '../organisms/AdminPageHeader'
 
+export type TestimonialKind = 'quote' | 'video'
+
 export type TestimonialEditorItem = {
   id: string
+  type: TestimonialKind
   organisationId: string
   organisationName: string
   organisationLogoUrl: string
@@ -20,6 +30,16 @@ export type TestimonialEditorItem = {
   quote: string
   reviewState: 'approved' | 'check'
   reviewNote: string
+  speakerName: string
+  speakerRole: string
+  youtubeUrl: string
+  youtubeId: string
+  duration: string
+  coverId: string
+  coverUrl: string
+  coverAlt: string
+  transcript: string
+  captionsOnYouTube: boolean
   archived: boolean
   sortOrder: number
   status: 'draft' | 'published'
@@ -46,6 +66,7 @@ type Props = {
   organisations: TestimonialOrgOption[]
   products: TestimonialProductOption[]
   initialSelectedId: string
+  initialCreateType?: TestimonialKind
   canEdit: boolean
   canPublish: boolean
   canArchive: boolean
@@ -55,9 +76,36 @@ function sameOrder(a: readonly string[], b: readonly string[]): boolean {
   return a.length === b.length && a.every((v, i) => v === b[i])
 }
 
-function emptyDraft(orgs: TestimonialOrgOption[], count: number): TestimonialEditorItem {
+type YouTubeInfo = {
+  id: string
+  available: boolean | null
+  title: string | null
+  authorName: string | null
+  thumbnailUrl: string
+}
+
+const VIDEO_FIELDS_EMPTY = {
+  speakerName: '',
+  speakerRole: '',
+  youtubeUrl: '',
+  youtubeId: '',
+  duration: '',
+  coverId: '',
+  coverUrl: '',
+  coverAlt: '',
+  transcript: '',
+  captionsOnYouTube: false,
+}
+
+function emptyDraft(
+  orgs: TestimonialOrgOption[],
+  count: number,
+  type: TestimonialKind = 'quote',
+): TestimonialEditorItem {
   return {
     id: '',
+    type,
+    ...VIDEO_FIELDS_EMPTY,
     organisationId: orgs[0]?.id ?? '',
     organisationName: orgs[0]?.name ?? '',
     organisationLogoUrl: orgs[0]?.logoUrl ?? '',
@@ -86,7 +134,22 @@ function statusPillInfo(item: TestimonialEditorItem): { label: string; tone: Pil
   return { label: 'Published', tone: 'published' }
 }
 
-/** Written testimonials manager with draftable site order (spec 19 AD-7, Task B8). */
+/** The items a video still needs, worded as the server's publish gate (FR-TS-8 as changed). */
+function videoProblems(draft: TestimonialEditorItem): string[] {
+  return [
+    !parseYouTubeId(draft.youtubeUrl) ? 'Paste a YouTube link.' : '',
+    !draft.coverAlt.trim() ? 'Add alternative text for the cover image.' : '',
+    !draft.transcript.trim() ? 'Add the transcript.' : '',
+    !draft.captionsOnYouTube
+      ? 'Confirm that captions are switched on for this video on YouTube.'
+      : '',
+    draft.duration.trim() && !normaliseDuration(draft.duration)
+      ? 'Enter the video length as minutes and seconds, for example 2:14.'
+      : '',
+  ].filter(Boolean)
+}
+
+/** Written and video testimonials with a draftable site order (spec 19 AD-7, Tasks B8 and G6). */
 export function TestimonialsClient({
   initialItems,
   initialPublishedOrder,
@@ -94,6 +157,7 @@ export function TestimonialsClient({
   organisations,
   products,
   initialSelectedId,
+  initialCreateType = 'quote',
   canEdit,
   canPublish,
   canArchive,
@@ -109,7 +173,9 @@ export function TestimonialsClient({
   const [selectedId, setSelectedId] = useState<string>(initialSelectedId)
   const [draft, setDraft] = useState<TestimonialEditorItem | null>(() => {
     if (!initialSelectedId) return null
-    if (initialSelectedId === '__new__') return emptyDraft(organisations, initialItems.length)
+    if (initialSelectedId === '__new__') {
+      return emptyDraft(organisations, initialItems.length, initialCreateType)
+    }
     return initialItems.find((t) => t.id === initialSelectedId) ?? null
   })
 
@@ -119,6 +185,36 @@ export function TestimonialsClient({
   const [flash, setFlash] = useState<string | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [confirmMode, setConfirmMode] = useState<'archive' | 'restore' | 'delete' | null>(null)
+  const [uploadingCover, setUploadingCover] = useState(false)
+  const [previewPlaying, setPreviewPlaying] = useState(false)
+  const [ytInfo, setYtInfo] = useState<YouTubeInfo | null>(null)
+
+  const draftYouTubeId = draft?.type === 'video' ? parseYouTubeId(draft.youtubeUrl) : null
+  const draftYouTubeUrl = draft?.youtubeUrl ?? ''
+
+  // G6: once a valid link is pasted, show the video's title and thumbnail (oEmbed on the server).
+  useEffect(() => {
+    if (!draftYouTubeId) return
+    const controller = new AbortController()
+    const timer = window.setTimeout(() => {
+      fetch(`/api/testimonials/youtube-info?${new URLSearchParams({ url: draftYouTubeUrl })}`, {
+        signal: controller.signal,
+      })
+        .then((res) => (res.ok ? (res.json() as Promise<YouTubeInfo>) : null))
+        .then((info) => {
+          if (info) setYtInfo(info)
+        })
+        .catch(() => undefined)
+    }, 300)
+    return () => {
+      controller.abort()
+      window.clearTimeout(timer)
+    }
+    // Only the parsed ID matters: another link to the same video is not looked up again.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [draftYouTubeId])
+
+  const shownYtInfo = ytInfo && ytInfo.id === draftYouTubeId ? ytInfo : null
 
   const hasUnsavedOrderWork = !sameOrder(workOrder, savedDraftOrder)
   const hasDraftOrderVsLive = !sameOrder(savedDraftOrder, publishedOrder)
@@ -137,16 +233,18 @@ export function TestimonialsClient({
     setSelectedId(item.id)
     setDraft(item)
     setPreviewOpen(false)
+    setPreviewPlaying(false)
     setError(null)
     setFlash(null)
   }
 
-  const startCreate = () => {
+  const startCreate = (type: TestimonialKind) => {
     if (!canEdit) return
-    const fresh = emptyDraft(organisations, items.length)
+    const fresh = emptyDraft(organisations, items.length, type)
     setSelectedId('__new__')
     setDraft(fresh)
     setPreviewOpen(false)
+    setPreviewPlaying(false)
     setError(null)
     setFlash(null)
   }
@@ -238,6 +336,41 @@ export function TestimonialsClient({
     )
   }
 
+  const handleCoverUpload = async (e: ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0]
+    e.target.value = ''
+    if (!file || !draft || !canEdit) return
+    if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) {
+      setError('Choose a JPEG, PNG or WebP image for the cover.')
+      return
+    }
+    setError(null)
+    setUploadingCover(true)
+    try {
+      const alt =
+        draft.coverAlt.trim() || `Video testimonial from ${draft.organisationName || 'a partner'}`
+      const form = new FormData()
+      form.append('_payload', JSON.stringify({ alt }))
+      form.append('file', file)
+      const res = await fetch('/api/media', { method: 'POST', body: form })
+      const body = (await res.json().catch(() => ({}))) as {
+        doc?: { id?: string; url?: string }
+        errors?: { message?: string }[]
+        message?: string
+      }
+      if (!res.ok || !body.doc?.id) {
+        setError(body.errors?.[0]?.message ?? body.message ?? 'Could not upload the cover image.')
+        return
+      }
+      updateDraft({
+        coverId: String(body.doc.id),
+        coverUrl: (body.doc.url ?? '').replace(/\/+$/, ''),
+      })
+    } finally {
+      setUploadingCover(false)
+    }
+  }
+
   const persistTestimonial = async (mode: 'draft' | 'publish') => {
     if (!draft) return
     setError(null)
@@ -253,11 +386,24 @@ export function TestimonialsClient({
         body: JSON.stringify({
           organisation: draft.organisationId || undefined,
           product: draft.productId || null,
+          type: draft.type,
           // FR-TS-3: preserve quote verbatim without trimming or rewriting.
           quote: draft.quote,
           reviewState: draft.reviewState,
           reviewNote: draft.reviewNote || null,
           sortOrder: draft.sortOrder,
+          ...(draft.type === 'video'
+            ? {
+                speakerName: draft.speakerName || null,
+                speakerRole: draft.speakerRole || null,
+                youtubeUrl: draft.youtubeUrl,
+                duration: draft.duration,
+                cover: draft.coverId || null,
+                coverAlt: draft.coverAlt || null,
+                transcript: draft.transcript || null,
+                captionsOnYouTube: draft.captionsOnYouTube,
+              }
+            : {}),
           _status: mode === 'publish' ? 'published' : 'draft',
         }),
       })
@@ -273,6 +419,10 @@ export function TestimonialsClient({
       const savedId = String(body.doc.id)
       const saved: TestimonialEditorItem = {
         ...draft,
+        youtubeId:
+          draft.type === 'video' ? (parseYouTubeId(draft.youtubeUrl) ?? '') : draft.youtubeId,
+        duration:
+          draft.type === 'video' ? (normaliseDuration(draft.duration) ?? '') : draft.duration,
         id: savedId,
         status: mode === 'publish' ? 'published' : 'draft',
         hasLive: mode === 'publish' ? true : draft.hasLive,
@@ -320,6 +470,24 @@ export function TestimonialsClient({
         live.product && typeof live.product === 'object'
           ? (live.product as { id?: string; name?: string })
           : null
+      const coverObj =
+        live.cover && typeof live.cover === 'object'
+          ? (live.cover as { id?: string; url?: string })
+          : null
+      const liveText = (key: string) => (typeof live[key] === 'string' ? (live[key] as string) : '')
+      const liveVideo = {
+        type: (live.type === 'video' ? 'video' : 'quote') as TestimonialKind,
+        speakerName: liveText('speakerName'),
+        speakerRole: liveText('speakerRole'),
+        youtubeUrl: liveText('youtubeUrl'),
+        youtubeId: liveText('youtubeId'),
+        duration: liveText('duration'),
+        coverId: coverObj?.id ? String(coverObj.id) : liveText('cover'),
+        coverUrl: (coverObj?.url ?? '').replace(/\/+$/, ''),
+        coverAlt: liveText('coverAlt'),
+        transcript: liveText('transcript'),
+        captionsOnYouTube: Boolean(live.captionsOnYouTube),
+      }
       const orgId = orgObj?.id ? String(orgObj.id) : String(live.organisation ?? '')
       const prodId = prodObj?.id ? String(prodObj.id) : typeof live.product === 'string' ? live.product : ''
 
@@ -332,6 +500,15 @@ export function TestimonialsClient({
           quote: typeof live.quote === 'string' ? live.quote : '',
           reviewState: live.reviewState === 'approved' ? 'approved' : 'check',
           reviewNote: typeof live.reviewNote === 'string' ? live.reviewNote : null,
+          type: liveVideo.type,
+          speakerName: liveVideo.speakerName || null,
+          speakerRole: liveVideo.speakerRole || null,
+          youtubeUrl: liveVideo.youtubeUrl,
+          duration: liveVideo.duration,
+          cover: liveVideo.coverId || null,
+          coverAlt: liveVideo.coverAlt || null,
+          transcript: liveVideo.transcript || null,
+          captionsOnYouTube: liveVideo.captionsOnYouTube,
           _status: 'published',
         }),
       })
@@ -347,6 +524,7 @@ export function TestimonialsClient({
         quote: typeof live.quote === 'string' ? live.quote : '',
         reviewState: live.reviewState === 'approved' ? 'approved' : 'check',
         reviewNote: typeof live.reviewNote === 'string' ? live.reviewNote : '',
+        ...liveVideo,
         hasPendingChanges: false,
       }
       setDraft(restored)
@@ -416,15 +594,26 @@ export function TestimonialsClient({
     }
   }
 
+  const isVideo = draft?.type === 'video'
   const publishProblems = draft
     ? [
         !draft.organisationId ? 'Choose the institution the quote is attributed to.' : '',
-        !draft.quote.trim() ? 'Add the quote text.' : '',
+        !isVideo && !draft.quote.trim() ? 'Add the quote text.' : '',
         draft.reviewState === 'check'
           ? 'Set Wording check to "Approved by the institution" before publishing.'
           : '',
+        ...(isVideo ? videoProblems(draft) : []),
       ].filter(Boolean)
     : []
+  const linkText = !draftYouTubeUrl.trim()
+    ? 'Paste the page address of the video on YouTube. It plays here, from YouTube.'
+    : draftYouTubeId
+      ? shownYtInfo?.available === false
+        ? 'YouTube says this video is not available. Check it is public or unlisted, and that embedding is allowed.'
+        : 'Recognised YouTube video. It loads only when a visitor presses Play.'
+      : 'Not a YouTube link. Use https://www.youtube.com/watch?v=…, https://youtu.be/…, https://www.youtube.com/shorts/… or https://www.youtube.com/embed/….'
+  const previewCover =
+    draft?.coverUrl || (draftYouTubeId ? youtubeThumbnailUrl(draftYouTubeId) : '')
 
   const editorPill = draft ? statusPillInfo(draft) : null
   const isLocked = !canEdit || Boolean(draft?.archived)
@@ -434,13 +623,18 @@ export function TestimonialsClient({
       <AdminPageHeader
         breadcrumbs={[{ label: 'Content', href: '/admin' }, { label: 'Testimonials' }]}
         title="Testimonials"
-        intro="Approve written partner quotes verbatim and control the exact order shown on About and What our Partners Say."
+        intro="Keep quotes exactly as each institution approved them. Drafts are private; visitors only see published testimonials, in the published order. Video testimonials appear on About and What our Partners Say once one is published."
         helpGuide="testimonials"
         actions={
           canEdit ? (
-            <Button variant="primary" onClick={startCreate}>
-              + Add a written testimonial
-            </Button>
+            <>
+              <Button variant="primary" onClick={() => startCreate('quote')}>
+                + Add a written testimonial
+              </Button>
+              <Button variant="secondary" onClick={() => startCreate('video')}>
+                + Add a video testimonial
+              </Button>
+            </>
           ) : null
         }
       />
@@ -511,8 +705,8 @@ export function TestimonialsClient({
 
           {visibleOrderIds.length === 0 ? (
             <EmptyState
-              title="No written testimonials yet"
-              text="Add a written testimonial to queue it for approval and site ordering."
+              title="No testimonials yet"
+              text="Add a written or video testimonial to queue it for approval and site ordering."
             />
           ) : (
             <ol className="c-adm-testimonials__list">
@@ -535,7 +729,8 @@ export function TestimonialsClient({
                       >
                         <strong>{item.organisationName || 'Untitled organisation'}</strong>
                         <span className="c-adm-testimonials__row-meta">
-                          {item.productName || 'SAMS Global'} · Written quote
+                          {item.productName || 'SAMS Global'} ·{' '}
+                          {item.type === 'video' ? 'Video' : 'Written quote'}
                         </span>
                       </button>
                       <Pill tone={pill.tone}>{pill.label}</Pill>
@@ -577,7 +772,10 @@ export function TestimonialsClient({
             </FieldCard>
           ) : (
             <FieldCard
-              title={draft.organisationName || 'New written testimonial'}
+              title={
+                draft.organisationName ||
+                (isVideo ? 'New video testimonial' : 'New written testimonial')
+              }
               headingId="testimonial-editor-heading"
               headerRight={
                 editorPill ? <Pill tone={editorPill.tone}>{editorPill.label}</Pill> : undefined
@@ -671,6 +869,30 @@ export function TestimonialsClient({
                 </div>
               ) : null}
 
+              <fieldset className="c-adm-testimonials__kind" disabled={isLocked}>
+                <legend className="c-adm-testimonials__hint">Type</legend>
+                <label className="c-adm-testimonials__check">
+                  <input
+                    type="radio"
+                    name="testimonial-kind"
+                    value="quote"
+                    checked={!isVideo}
+                    onChange={() => updateDraft({ type: 'quote' })}
+                  />
+                  <span>Written quote</span>
+                </label>
+                <label className="c-adm-testimonials__check">
+                  <input
+                    type="radio"
+                    name="testimonial-kind"
+                    value="video"
+                    checked={isVideo}
+                    onChange={() => updateDraft({ type: 'video' })}
+                  />
+                  <span>Video</span>
+                </label>
+              </fieldset>
+
               <div className="c-adm-testimonials__grid2">
                 <label className="c-adm-testimonials__field">
                   <span className="c-adm-testimonials__label">Institution (attribution)</span>
@@ -751,21 +973,234 @@ export function TestimonialsClient({
                 ) : null}
 
                 <label className="c-adm-testimonials__field c-adm-testimonials__full">
-                  <span className="c-adm-testimonials__label">Quote (stored verbatim)</span>
+                  <span className="c-adm-testimonials__label">
+                    {isVideo
+                      ? 'Short quote shown with the video (optional)'
+                      : 'Quote (stored verbatim)'}
+                  </span>
                   <textarea
                     className="c-adm-testimonials__textarea"
-                    rows={5}
+                    rows={isVideo ? 3 : 5}
                     value={draft.quote}
                     disabled={isLocked}
                     onChange={(e) => updateDraft({ quote: e.target.value })}
                   />
                   <span className="c-adm-testimonials__hint">
-                    Saved exactly as typed without trimming spaces or changing quotation marks.
+                    {isVideo
+                      ? 'Take it word for word from the video.'
+                      : 'Saved exactly as typed without trimming spaces or changing quotation marks.'}
                   </span>
                 </label>
               </div>
 
-              {previewOpen ? (
+              {isVideo ? (
+                <div className="c-adm-testimonials__video">
+                  <div className="c-adm-testimonials__grid2">
+                    <label className="c-adm-testimonials__field">
+                      <span className="c-adm-testimonials__label">
+                        Speaker name <span className="c-adm-testimonials__hint">optional</span>
+                      </span>
+                      <input
+                        type="text"
+                        className="c-adm-testimonials__input"
+                        value={draft.speakerName}
+                        disabled={isLocked}
+                        onChange={(e) => updateDraft({ speakerName: e.target.value })}
+                      />
+                    </label>
+                    <label className="c-adm-testimonials__field">
+                      <span className="c-adm-testimonials__label">
+                        Speaker role <span className="c-adm-testimonials__hint">optional</span>
+                      </span>
+                      <input
+                        type="text"
+                        className="c-adm-testimonials__input"
+                        value={draft.speakerRole}
+                        disabled={isLocked}
+                        onChange={(e) => updateDraft({ speakerRole: e.target.value })}
+                      />
+                    </label>
+
+                    <label className="c-adm-testimonials__field c-adm-testimonials__full">
+                      <span className="c-adm-testimonials__label">YouTube link</span>
+                      <input
+                        type="url"
+                        className="c-adm-testimonials__input"
+                        value={draft.youtubeUrl}
+                        placeholder="https://www.youtube.com/watch?v=…"
+                        aria-invalid={Boolean(draft.youtubeUrl.trim()) && !draftYouTubeId}
+                        aria-describedby="testimonial-youtube-help"
+                        disabled={isLocked}
+                        onChange={(e) => updateDraft({ youtubeUrl: e.target.value })}
+                      />
+                      <span
+                        id="testimonial-youtube-help"
+                        className={
+                          draft.youtubeUrl.trim() && !draftYouTubeId
+                            ? 'c-adm-testimonials__field-error'
+                            : 'c-adm-testimonials__hint'
+                        }
+                      >
+                        {linkText}
+                      </span>
+                    </label>
+
+                    {draftYouTubeId ? (
+                      <div className="c-adm-testimonials__yt c-adm-testimonials__full">
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img
+                          src={youtubeThumbnailUrl(draftYouTubeId)}
+                          alt=""
+                          className="c-adm-testimonials__yt-thumb"
+                        />
+                        <div className="c-adm-testimonials__yt-text">
+                          <strong>{shownYtInfo?.title ?? 'YouTube video'}</strong>
+                          <span className="c-adm-testimonials__hint">
+                            {shownYtInfo?.authorName
+                              ? `${shownYtInfo.authorName} · ID ${draftYouTubeId}`
+                              : `ID ${draftYouTubeId}`}
+                          </span>
+                        </div>
+                      </div>
+                    ) : null}
+
+                    <label className="c-adm-testimonials__field">
+                      <span className="c-adm-testimonials__label">
+                        Video length <span className="c-adm-testimonials__hint">optional</span>
+                      </span>
+                      <input
+                        type="text"
+                        inputMode="numeric"
+                        className="c-adm-testimonials__input"
+                        value={draft.duration}
+                        placeholder="2:14"
+                        disabled={isLocked}
+                        onChange={(e) => updateDraft({ duration: e.target.value })}
+                      />
+                      <span className="c-adm-testimonials__hint">Shown on the play button.</span>
+                    </label>
+
+                    <div className="c-adm-testimonials__field">
+                      <label className="c-adm-testimonials__label" htmlFor="testimonial-cover">
+                        Cover image (recommended)
+                      </label>
+                      <input
+                        id="testimonial-cover"
+                        type="file"
+                        accept="image/jpeg,image/png,image/webp"
+                        className="c-adm-testimonials__file"
+                        disabled={isLocked || uploadingCover}
+                        onChange={(e) => void handleCoverUpload(e)}
+                      />
+                      <span className="c-adm-testimonials__hint">
+                        {uploadingCover
+                          ? 'Uploading…'
+                          : draft.coverId
+                            ? 'Cover image added.'
+                            : 'JPEG, PNG or WebP, 16:9 works best. Without one, the YouTube thumbnail is used.'}
+                      </span>
+                      {draft.coverId && !isLocked ? (
+                        <Button
+                          variant="quiet"
+                          size="sm"
+                          onClick={() => updateDraft({ coverId: '', coverUrl: '' })}
+                        >
+                          Use the YouTube thumbnail instead
+                        </Button>
+                      ) : null}
+                    </div>
+
+                    <label className="c-adm-testimonials__field c-adm-testimonials__full">
+                      <span className="c-adm-testimonials__label">
+                        Cover image alternative text
+                      </span>
+                      <input
+                        type="text"
+                        className="c-adm-testimonials__input"
+                        value={draft.coverAlt}
+                        disabled={isLocked}
+                        onChange={(e) => updateDraft({ coverAlt: e.target.value })}
+                      />
+                      <span className="c-adm-testimonials__hint">
+                        Describe the cover, whether it is your upload or the YouTube thumbnail.
+                      </span>
+                    </label>
+
+                    <label className="c-adm-testimonials__field c-adm-testimonials__full">
+                      <span className="c-adm-testimonials__label">Transcript (required)</span>
+                      <textarea
+                        className="c-adm-testimonials__textarea"
+                        rows={5}
+                        value={draft.transcript}
+                        disabled={isLocked}
+                        onChange={(e) => updateDraft({ transcript: e.target.value })}
+                      />
+                      <span className="c-adm-testimonials__hint">
+                        Shown under the video as “Read the transcript”.
+                      </span>
+                    </label>
+
+                    <label className="c-adm-testimonials__check c-adm-testimonials__full">
+                      <input
+                        type="checkbox"
+                        checked={draft.captionsOnYouTube}
+                        disabled={isLocked}
+                        onChange={(e) => updateDraft({ captionsOnYouTube: e.target.checked })}
+                      />
+                      <span>Captions are switched on for this video on YouTube</span>
+                    </label>
+                  </div>
+                </div>
+              ) : null}
+
+              {previewOpen && isVideo ? (
+                <div className="c-adm-testimonials__preview">
+                  <p className="c-adm-testimonials__hint">
+                    Preview
+                    {draft.hasLive && !draft.hasPendingChanges
+                      ? ' (published version)'
+                      : ' (your changes, not yet visible to visitors)'}
+                  </p>
+                  <div className="c-adm-testimonials__pv-player">
+                    {previewPlaying && draftYouTubeId ? (
+                      <iframe
+                        src={youtubeEmbedUrl(draftYouTubeId)}
+                        title="Preview video"
+                        allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+                        allowFullScreen
+                        referrerPolicy="strict-origin-when-cross-origin"
+                      />
+                    ) : (
+                      <>
+                        {previewCover ? (
+                          // eslint-disable-next-line @next/next/no-img-element
+                          <img src={previewCover} alt={draft.coverAlt} />
+                        ) : null}
+                        {draftYouTubeId ? (
+                          <button
+                            type="button"
+                            className="c-adm-testimonials__pv-play"
+                            aria-label="Play preview video"
+                            onClick={() => setPreviewPlaying(true)}
+                          >
+                            <span aria-hidden="true">
+                              <svg width="24" height="24" viewBox="0 0 24 24">
+                                <path d="M8 5v14l11-7z" fill="currentColor" />
+                              </svg>
+                            </span>
+                          </button>
+                        ) : null}
+                      </>
+                    )}
+                  </div>
+                  <p className="c-adm-testimonials__pv-caption">
+                    <strong>{draft.organisationName || 'Institution'}</strong>{' '}
+                    <Pill tone="info">{draft.productName || 'SAMS Global'}</Pill>
+                  </p>
+                </div>
+              ) : null}
+
+              {previewOpen && !isVideo ? (
                 <figure className="c-adm-testimonials__preview">
                   <div className="c-adm-testimonials__preview-top">
                     {draft.organisationLogoUrl ? (

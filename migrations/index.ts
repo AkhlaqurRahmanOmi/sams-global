@@ -20,6 +20,7 @@ import * as migration_20261218_170915_admin_design_c from './20261218_170915_adm
 import * as migration_20261219_172627_admin_design_d from './20261219_172627_admin_design_d';
 import * as migration_20261219_174856_admin_design_e from './20261219_174856_admin_design_e';
 import * as migration_20261219_182641_admin_design_f from './20261219_182641_admin_design_f';
+import * as migration_20261220_125407_admin_design_g from './20261220_125407_admin_design_g';
 
 export const migrations = [
   {
@@ -130,6 +131,11 @@ export const migrations = [
   {
     up: migration_20261219_182641_admin_design_f.up,
     down: migration_20261219_182641_admin_design_f.down,
-    name: '20261219_182641_admin_design_f'
+    name: '20261219_182641_admin_design_f',
+  },
+  {
+    up: migration_20261220_125407_admin_design_g.up,
+    down: migration_20261220_125407_admin_design_g.down,
+    name: '20261220_125407_admin_design_g'
   },
 ];

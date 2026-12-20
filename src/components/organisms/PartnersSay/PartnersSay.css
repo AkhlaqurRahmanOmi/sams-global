@@ -1,0 +1,90 @@
+.c-partners-say__intro {
+  background-color: var(--surface-inverse);
+  color: var(--text-on-inverse);
+}
+
+.c-partners-say__wrap {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-7);
+  padding-block: var(--space-11);
+}
+
+.c-partners-say__wrap--intro {
+  gap: var(--space-3-5);
+  padding-block: var(--space-11);
+}
+
+.c-partners-say__eyebrow {
+  margin: var(--space-0);
+  font-size: var(--fs-caption);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--ls-eyebrow-tight);
+  text-transform: uppercase;
+  color: var(--text-muted-on-inverse);
+}
+
+.c-partners-say__title {
+  margin: var(--space-0);
+  font-size: var(--fs-page-title);
+  line-height: var(--lh-display);
+  font-weight: var(--fw-bold);
+}
+
+.c-partners-say__intro-lead {
+  margin: var(--space-0);
+  max-width: var(--partners-intro-lead-max-w);
+  font-size: var(--fs-lead);
+  color: var(--text-muted-on-inverse);
+}
+
+.c-partners-say__section--divided {
+  border-bottom: var(--border-hairline);
+}
+
+.c-partners-say__head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.c-partners-say__heading {
+  margin: var(--space-0);
+  font-size: var(--fs-section);
+  line-height: var(--lh-tight);
+  font-weight: var(--fw-bold);
+  letter-spacing: var(--ls-heading);
+}
+
+.c-partners-say__lead {
+  margin: var(--space-0);
+  max-width: var(--partners-lead-max-w);
+  font-size: var(--fs-lead);
+  color: var(--text-muted);
+}
+
+.c-partners-say__videos {
+  display: grid;
+  gap: var(--space-6);
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--video-card-min-w)), 1fr));
+}
+
+.c-partners-say__quotes {
+  display: grid;
+  gap: var(--space-5);
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (--bp-md) {
+  .c-partners-say__wrap {
+    padding-block: var(--space-16);
+  }
+
+  .c-partners-say__wrap--intro {
+    padding-block: var(--space-14);
+  }
+
+  .c-partners-say__quotes {
+    grid-template-columns: repeat(auto-fill, minmax(var(--about-quote-card-min-w), 1fr));
+  }
+}

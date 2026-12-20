@@ -80,6 +80,12 @@
   grid-template-columns: minmax(0, 1fr);
 }
 
+.c-about-partners__videos-grid {
+  display: grid;
+  gap: var(--space-6);
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--video-card-min-w)), 1fr));
+}
+
 .c-about-partners__dev {
   display: flex;
   flex-direction: column;

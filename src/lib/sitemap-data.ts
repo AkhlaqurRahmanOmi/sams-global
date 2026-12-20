@@ -17,6 +17,8 @@ export const STATIC_ROUTES = [
   '/brochures/',
   '/contact/',
   '/book-a-demo/',
+  // Spec 19 Stage G.
+  '/what-our-partners-say/',
 ] as const
 
 export interface SitemapRecord {

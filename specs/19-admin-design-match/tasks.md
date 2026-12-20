@@ -231,17 +231,18 @@ Gate 3: written 2026-12-18 and waiting for human approval. Each task is small en
   AD-5 · check: `tsc --noEmit`
 - [x] F9: Generate migration `admin_design_f`. **Do not apply it.** · check: file exists; the human applies it
 - [x] F10: Verify Stage F: the Pages list and editor against the artifact at 1440px light and dark; at 375px; a page made from each starter and published, archived (410), restored, replaced. · check: screenshots + Notes
-- [ ] F11: **Human check of Stage F.** · check: sign-off recorded
+- [x] F11: **Human check of Stage F.** · check: sign-off recorded
 
-## Stage G — Video testimonials
-- [ ] G1: `testimonial-media` collection for MP4 (up to 200 MB) and VTT; cover images stay on `media`. Add the video fields on `testimonials`. Uploads outside the allowed MIME types are refused. FR-TS-5 · owner: `payload-expert` · check: int test (wrong MIME refused; 200 MB limit enforced)
-- [ ] G2: `videoUrl` accepts only the two allowed prefixes. Add both hosts to the CSP `frame-src`. FR-TS-7 · check: unit test; response header checked
-- [ ] G3: Publish gate: a video testimonial cannot publish without a cover with alt text, a transcript and captions. FR-TS-8 · check: int test
-- [ ] G4: Byte-range route for uploaded video (P-8), and the admin note that a CDN is pending. FR-TS-6 · check: int test (a `Range` request gets 206)
-- [ ] G5: `VideoTestimonial` molecule: cover and play button first, video or iframe loads only on press, transcript disclosure. FR-TS-9 · check: e2e (no video request before the press)
-- [ ] G6: Editor: "Add a video testimonial", Type, Video source (upload / link), fields as drawn. AD-7 · check: `tsc --noEmit`
-- [ ] G7: Generate migration `admin_design_g`. **Do not apply it.** · check: file exists; the human applies it
-- [ ] G8: Verify Stage G: the editor and the public player at 375px and 1440px. · check: screenshots + Notes
+## Stage G — Video testimonials (YouTube links only; changed 2026-12-20)
+- [x] G1: `src/lib/testimonials/youtube.ts`: parse watch, youtu.be, shorts and embed links to an 11-character ID; reject everything else. Build the nocookie embed URL and the thumbnail URL. FR-TS-7 · check: unit tests (each link form; Vimeo and random URLs rejected)
+- [x] G2: `testimonials` fields: `type`, `youtubeUrl` → `youtubeId` (hook), optional `speakerName`, `speakerRole`, `duration` (m:ss), optional `cover` (jpeg/png/webp), `coverAlt`, `transcript` (textarea, as drawn), `captionsOnYouTube`; `quote` optional for a video. No video or `.vtt` upload. FR-TS-5 (as changed) · owner: `payload-expert` · check: int test (a bad link is refused with "Paste a YouTube link")
+- [x] G3: Publish gate: a video testimonial needs a `youtubeId`, `coverAlt`, a transcript and `captionsOnYouTube` ticked; the message names each missing item. FR-TS-8 (as changed) · check: int test
+- [x] G4: CSP (human, 2026-12-20: frame-only): header `Content-Security-Policy: frame-src 'self' https://www.youtube-nocookie.com` on every route in `next.config.ts`. Add `i.ytimg.com` to `images.remotePatterns`. FR-TS-7 · check: `curl -I` shows the header; admin previews still load
+- [x] G5: `VideoTestimonial` molecule: cover (uploaded, else YouTube thumbnail) and play button first; the iframe (`autoplay=1&cc_load_policy=1&rel=0`) is inserted only on press; transcript disclosure; "This video is no longer available" when YouTube reports the video gone. FR-TS-9 · check: e2e (no youtube-nocookie request before the press)
+- [x] G5b: Public placement (human, 2026-12-20: both): a "Video testimonials" block in About › Our partners above the written quotes, and the new page `/what-our-partners-say/` as drawn (videos, then written quotes, then "Want to talk to one of our partners?" with Book a demo); `generateMetadata`, sitemap entry, admin "View What our Partners Say ↗" now resolves. FR-TS-1 · owner: `nextjs-expert` · check: `/what-our-partners-say/` HTTP 200; int test (both read the same published rows)
+- [x] G6: Editor: "Add a video testimonial" opens with `type: video`. A "YouTube link" field shows the video title and thumbnail once valid (server oEmbed). Cover, alt text, transcript and the captions checkbox are laid out in the design's style. AD-7 · check: `tsc --noEmit`
+- [x] G7: Generate migration `admin_design_g`. **Do not apply it.** · check: file exists; the human applies it
+- [x] G8: Verify Stage G: the editor and the public player at 375px and 1440px. · check: screenshots + Notes
 - [ ] G9: **Human check of Stage G.** · check: sign-off recorded
 
 ## Stage H — Help and full verification
@@ -515,3 +516,74 @@ Verified on `http://localhost:3000/admin` (signed in as `admin@sams-admin.com`, 
 - **Screenshots:** `step_65.png`, `step_71_shot_1_pages-list-1440-dark.png`, `step_71_shot_2_pages-list-375-dark.png`, `step_108_shot_1_page-builder-1440-dark.png`, `step_114_shot_1_page-builder-1440-light.png`, `step_135_shot_1/2.png`, `step_137_shot_1.png`, `step_139_shot_1.png`, `step_141_shot_1.png`, `step_186_shot_1.png` (410), `step_200_shot_1/2.png` (replacement live), `step_202.png` under `/home/omirahman/.gemini/antigravity/brain/8b392e33-88ee-456b-846f-0022c92eb119/browser_sandbox/screenshots/` (`latest_screenshot` host-verified: `final_step_202.png`).
 - **Pending F11:** Human check & sign-off for Stage F.
 
+### F11 — Stage F human check (2026-12-20)
+- Signed off by human ("Signed off, start G", 2026-12-20).
+- G4 answer (human, 2026-12-20): frame-only CSP, site-wide header `Content-Security-Policy: frame-src 'self' https://www.youtube-nocookie.com`.
+
+### Stage G (`G1`–`G7`) (2026-12-20)
+- **G1:** `src/lib/testimonials/youtube.ts`: `parseYouTubeId` takes https watch, youtu.be, Shorts, Live and embed links (also on youtube-nocookie.com) and returns the 11-character ID. It refuses http, Vimeo, look-alike hosts, channel links and short IDs. Also `youtubeEmbedUrl` (`autoplay=1&cc_load_policy=1&rel=0&modestbranding=1`, nocookie), `youtubeThumbnailUrl`, `youtubeWatchUrl` and `normaliseDuration`. Test: `tests/int/testimonials-youtube.int.spec.ts`, 23/23 pass.
+- **G2:** New fields in `src/payload/collections/Testimonials.ts`:
+  - `type` (quote / video, default quote), `speakerName`, `speakerRole`, `youtubeUrl`, `youtubeId` (read-only, indexed), `duration`;
+  - `cover`: upload to `media`, with `filterOptions` set to jpeg/png/webp;
+  - `coverAlt`, `transcript` (textarea, as drawn), `captionsOnYouTube`.
+
+  The `deriveYouTubeId` `beforeValidate` hook stores the ID. On every save, drafts included, it refuses a bad link with "Paste a YouTube link" and a bad length with `DURATION_ERROR`. `quote` is no longer required by the schema; `enforceVideoBeforePublish` still requires it for a written quote. The seed sets `type: 'quote'`. `src/lib/testimonials/routes.ts` holds the page path.
+- **G3:** `videoPublishProblems` / `videoPublishMessage`. When `_status: 'published'`, a video needs a YouTube link, cover alt text, a transcript and the captions confirmation. The message names each missing item. Test: `tests/int/testimonials-video.int.spec.ts`, 9/9 pass.
+- **G4:** `next.config.ts` sends `Content-Security-Policy: frame-src 'self' https://www.youtube-nocookie.com` on `/:path*`, and `images.remotePatterns` now allows `https://i.ytimg.com/vi/**`. `curl -D -` on the dev server (2026-12-20) shows the header on `/` (200), `/contact/` (200) and `/admin/login/` (200), and on `/about/` and `/what-our-partners-say/`, which return 500 until migration `g` is applied. The admin preview iframes are same-origin, so `'self'` keeps them working. Re-check them in G8.
+- **G5 (built; the browser network check is in G8):**
+  - `src/components/molecules/VideoTestimonial/` (client; listed in plan § Client components).
+  - Before the press: cover (the uploaded cover, else the YouTube thumbnail through `next/image`) and a play button reading "2:14 · Play video", with `aria-label` "Play video: <institution>, <speaker>". The iframe is added only on press.
+  - Under the player: "Read the transcript" disclosure (`white-space: pre-line`) and "Plays from YouTube. Watch on YouTube (opens in a new tab)".
+  - When YouTube oEmbed answers 400/401/403/404, the card shows "This video is no longer available". This comes from `src/lib/testimonials/availability.ts`, which builds the request from the ID only and caches it for a day; a network failure counts as available.
+  - Tokens `--video-*` added in `theme.css`.
+  - Test: `tests/int/testimonials-placement.int.spec.ts`. The server markup has no `<iframe>` and no `youtube-nocookie.com`. After a click, the iframe is the nocookie origin with `cc_load_policy=1`.
+- **G5b (built; HTTP 200 needs migration `g`):**
+  - `fetchPublishedTestimonials` returns `{ quotes, videos }` from one query, in the published order. About (`src/lib/about.ts` → `AboutPartners` "Video testimonials" block above the written quotes) and the new `src/app/(site)/what-our-partners-say/page.tsx` (`PartnersSay` organism + `CtaBand` "Want to talk to one of our partners?") both use it.
+  - The page has `generateMetadata`, a breadcrumb JSON-LD and a `STATIC_ROUTES` sitemap entry.
+  - Incomplete videos are never shown, and a written quote never shows a video row.
+  - Test (same file): 5/5 pass. Page and About loaders give equal results; only the oEmbed host is called; the video section is hidden when none is published.
+- **G6:** Admin Testimonials editor (`TestimonialsClient.tsx`, `TestimonialsView.tsx`, `src/styles/admin/testimonials.css`):
+  - "+ Add a video testimonial" (also `?new=1&type=video`), the Type radio (Written quote / Video), and the drawn quote label and help for videos.
+  - Speaker name and role (optional). YouTube link with live recognised / not-a-link text and a thumbnail + title card from `GET /api/testimonials/youtube-info` (`src/payload/endpoints/youtubeInfo.ts`, `pages.edit`, 403 otherwise).
+  - Video length, cover upload (jpeg/png/webp to `media`) with "Use the YouTube thumbnail instead", cover alt text, transcript, and the captions checkbox.
+  - The publish-problem list mirrors the server gate. Video preview with press-to-play. Discard restores the video fields.
+  - Page intro now uses the artboard text, adding "About and" because videos show there too (human, 2026-12-20).
+- **G7:** `migrations/20261220_125407_admin_design_g.ts` generated with `pnpm payload migrate:create admin_design_g`. **Not applied.** Additive only:
+  - enums `enum_testimonials_type` and `enum__testimonials_v_version_type`;
+  - 10 new `testimonials` columns plus their `_testimonials_v` copies, with `type` defaulting to `'quote'` for existing rows;
+  - `cover_id` foreign keys to `media`, `ON DELETE set null`;
+  - `youtube_id` and `cover_id` indexes.
+
+  `pnpm generate:importmap` (no new imports) and `pnpm generate:types` exit 0.
+- **Not reused:** `src/lib/events/youtube.ts` (events recordings) stays as it is. It accepts http links and is covered by `events.int.spec.ts`, so it was left alone.
+- **Checks after the final edit (2026-12-20):**
+  - `pnpm lint:css` exit 0
+  - `npx eslint src tests` exit 0 (0 errors; 6 known warnings: 3 `no-img-element` in `PageRenderer.tsx`, 3 in `tests/e2e/`)
+  - `npx tsc --noEmit` exit 0
+  - `pnpm exec vitest run tests/int/testimonials-youtube.int.spec.ts tests/int/testimonials-video.int.spec.ts tests/int/testimonials-placement.int.spec.ts tests/int/testimonials-order.int.spec.ts tests/int/about-legal.int.spec.ts tests/int/seo.int.spec.ts tests/int/admin-ui.int.spec.ts tests/int/admin-theme-vars.int.spec.ts tests/int/events.int.spec.ts`: 9 files, 98/98 pass.
+- **Pending G8:** the human applies migration `g`. Then: the browser check of the editor and the public player at 375px and 1440px; no `youtube-nocookie.com` request before the press; `/what-our-partners-say/` and `/about/` HTTP 200; admin previews still load under the CSP.
+
+### G8 — Stage G browser verification (2026-12-20)
+- Migration `migrations/20261220_125407_admin_design_g.ts` applied by the human (`pnpm payload migrate`, 2026-12-20 19:00).
+- `curl -D -` on the dev server: `/about/`, `/what-our-partners-say/`, `/admin/` and `/sitemap.xml` all HTTP 200, each with `Content-Security-Policy: frame-src 'self' https://www.youtube-nocookie.com`. The sitemap lists `/what-our-partners-say/`.
+- **Admin editor** (`/admin/collections/testimonials/`, signed in by the human):
+  - "+ Add a video testimonial" opens with Type = Video.
+  - A Vimeo link shows "Not a YouTube link…", and Save draft is refused by the server with "Paste a YouTube link".
+  - `https://www.youtube.com/watch?v=aqz-KE-bpKQ` shows "Recognised YouTube video…" and the oEmbed card "Big Buck Bunny 60fps 4K… · Blender · ID aqz-KE-bpKQ".
+  - The saved draft stores `youtubeId: aqz-KE-bpKQ`, and length `02:14` is stored as `2:14`.
+  - A direct `PATCH {_status:'published'}` returned HTTP 400: "Before publishing this video testimonial, add alternative text for the cover image, a transcript and confirmation that captions are switched on for this video on YouTube."
+  - After filling those fields, the problem list cleared and Publish gave "Testimonial published on About and What our Partners Say."
+  - The preview shows the YouTube-thumbnail cover with the alt text. Pressing play loads the `youtube-nocookie.com/embed/aqz-KE-bpKQ?autoplay=1&cc_load_policy=1&rel=0&modestbranding=1` iframe and it plays: the same-origin admin page works under the CSP, with no console errors.
+  - At 375×812: `scrollWidth = 375`, editor fields stacked.
+- **`/what-our-partners-say/` at 1440×900:**
+  - Headings in order: "What our Partners Say", "Video testimonials", "From the teams using SAMS", "Want to talk to one of our partners?". 6 quote cards.
+  - Before the press: 0 iframes, and no request matching `youtube` in the network log (the cover goes through `/_next/image`). Play button `aria-label` "Play video: University of Leeds, G8 TEST Speaker, Head of Partnerships", text "2:14 · Play video".
+  - The transcript opens with line breaks kept.
+  - After the press: one iframe, `title` "Video testimonial: University of Leeds", nocookie origin with `cc_load_policy=1`, playing, no console errors.
+  - `scrollWidth = 1425 <= 1440`.
+- **`/what-our-partners-say/` at 375×812:** `scrollWidth = 375`, card 335px wide, 0 iframes.
+- **`/about/`:** at 375×812, the `#our-partners` h3 order is "Video testimonials", "What our customers say", "Development partners", "Strategic collaborations", with 1 video card, `scrollWidth = 375` and 0 iframes. At 1440×900, `scrollWidth = 1425`.
+- **Clean-up:** the test row `f0fd8000-d532-4c36-af95-0ec81bad6a65` was deleted (`DELETE` HTTP 200; 0 rows left). `curl` of `/about/` and `/what-our-partners-say/` finds no "G8 TEST" text. The testimonial order global was not changed.
+- **Screenshots** under `/tmp/claude-1000/s/103599851626/scratchpad/g8/`: `admin-1440-video-preview.jpg`, `admin-1440-preview-playing.jpg`, `admin-375-video-editor.jpg`, `partners-say-1440-before-play.jpg`, `partners-say-1440-playing.jpg`, `partners-say-375.jpg`, `about-1440-videos.jpg`, `about-375-videos.jpg`.
+- **Not checked:** an uploaded cover (only the YouTube-thumbnail fallback was exercised in the browser) and the "This video is no longer available" state (covered by `testimonials-placement.int.spec.ts`). Dark mode does not apply: the public site has no dark theme, and the admin was checked in its current theme only.
+- **Pending G9:** human check and sign-off of Stage G.
