@@ -520,8 +520,8 @@
   --admin-nav-fg: var(--admin-base-800);
   --admin-nav-hover-bg: var(--admin-base-50);
   --admin-nav-active-bg: var(--pale-blue-grey);
-  --admin-nav-active-fg: var(--brand-strong);
-  --admin-nav-active-rule: var(--accent-orange);
+  --admin-nav-active-fg: var(--deep-teal);
+  --admin-nav-active-rule: var(--brand-strong);
   --admin-primary-bg: var(--brand-strong);
   --admin-primary-bg-hover: var(--deep-teal);
   --admin-primary-fg: var(--white);
@@ -549,7 +549,11 @@
   --admin-motion-ease: cubic-bezier(0.2, 0, 0, 1);
   --admin-motion-distance: 0.5rem;
   --admin-motion-scale: 0.96;
-  --admin-nav-w: 15.5rem;
+  --admin-nav-w: 15rem; /* AdminNav: 240px column */
+  --admin-nav-lh: 1.4;
+  --admin-nav-link-pad-y: 0.5625rem; /* 9px top-level links */
+  --admin-nav-head-size: 0.6875rem; /* 11px group headings */
+  --admin-nav-head-tracking: 0.09em;
   --admin-logo-h: 1.75rem;
   --admin-login-logo-w: 16rem;
   --admin-icon-size: 1.625rem;

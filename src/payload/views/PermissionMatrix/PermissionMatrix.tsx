@@ -44,43 +44,45 @@ export function PermissionMatrix({ field, path, readOnly }: TextFieldClientProps
   return (
     <div className="field-type permission-matrix">
       <FieldLabel label={field.label ?? 'Permissions'} path={path} />
-      <table className="permission-matrix__table">
-        <thead>
-          <tr>
-            <th scope="col">Content area</th>
-            {LEVELS.map((l) => (
-              <th key={l.value} scope="col">
-                {l.label}
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {AREAS.map((area) => {
-            const current = levelOf(keys, area.key)
-            return (
-              <tr key={area.key}>
-                <th scope="row">
-                  <strong className="permission-matrix__area">{area.label}</strong>
-                  <span className="permission-matrix__help">{area.help}</span>
+      <div className="permission-matrix__scroll">
+        <table className="permission-matrix__table">
+          <thead>
+            <tr>
+              <th scope="col">Content area</th>
+              {LEVELS.map((l) => (
+                <th key={l.value} scope="col">
+                  {l.label}
                 </th>
-                {LEVELS.map((l) => (
-                  <td key={l.value}>
-                    <input
-                      aria-label={`${area.label}: ${l.label}`}
-                      checked={current === l.value}
-                      disabled={disabled}
-                      name={`${path}-${area.key}`}
-                      onChange={() => setArea(area.key, l.value)}
-                      type="radio"
-                    />
-                  </td>
-                ))}
-              </tr>
-            )
-          })}
-        </tbody>
-      </table>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {AREAS.map((area) => {
+              const current = levelOf(keys, area.key)
+              return (
+                <tr key={area.key}>
+                  <th scope="row">
+                    <strong className="permission-matrix__area">{area.label}</strong>
+                    <span className="permission-matrix__help">{area.help}</span>
+                  </th>
+                  {LEVELS.map((l) => (
+                    <td key={l.value}>
+                      <input
+                        aria-label={`${area.label}: ${l.label}`}
+                        checked={current === l.value}
+                        disabled={disabled}
+                        name={`${path}-${area.key}`}
+                        onChange={() => setArea(area.key, l.value)}
+                        type="radio"
+                      />
+                    </td>
+                  ))}
+                </tr>
+              )
+            })}
+          </tbody>
+        </table>
+      </div>
       <p className="permission-matrix__help">Publish includes Edit and preview.</p>
 
       {[

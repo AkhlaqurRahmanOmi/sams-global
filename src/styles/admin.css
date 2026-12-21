@@ -18,7 +18,11 @@
  * login__brand, btn, btn--style-primary, btn--style-secondary, confirmation-modal,
  * confirmation-modal__wrapper, confirmation-modal__content, confirmation-modal__controls,
  * payload__modal-item--enterDone, payload-toast-item, table, pill, doc-controls,
- * collection-list__header, render-title, list-header
+ * collection-list__header, render-title, list-header, field-type, auth-fields, date-time-picker,
+ * react-select, rs__control, code-editor, point, edit-upload__input,
+ * file-field__filename, file-field__remote-file, search-filter__input, item-search__input,
+ * block-search__input, condition-value-text, condition-value-number, checkbox-input__input,
+ * payload-settings
  */
 
 @import "./admin/atoms.css";
@@ -38,8 +42,17 @@
 @import "./admin/calculator.css";
 @import "./admin/pages.css";
 
+/* ---------- Root size: 16px, as the design and every rem token assume ----------
+ * Payload pins the admin root to 13px, which drew every --fs-* / --space-* / --admin-* token at 81%
+ * of the design (nav links 11.4px, nav 202px). --base-body-size: 16 keeps Payload's own spacing
+ * (--base = 20px) unchanged; only Payload's rem-sized text grows from 13px to 16px. */
+html {
+  font-size: var(--fs-body); /* 1rem on the root = the browser's 16px */
+}
+
 /* ---------- Payload variables ---------- */
 :root {
+  --base-body-size: 16;
   --color-base-0: var(--admin-base-0);
   --color-base-50: var(--admin-base-50);
   --color-base-100: var(--admin-base-100);
@@ -195,6 +208,7 @@ html[data-theme] body {
     flex: 1;
     height: auto;
     min-height: 100%;
+    padding: 0; /* .c-adm-nav carries the design's 20px 12px padding */
   }
 }
 
@@ -289,6 +303,71 @@ html[data-theme] body {
 /* ---------- Login ---------- */
 .login__brand {
   margin-bottom: var(--space-8);
+}
+
+/* ---------- Account › Payload settings dividers ----------
+ * Payload draws them 100% + 100px wide, which pushes a phone-width page 53px sideways.
+ * Below 1024px they span exactly the gutters; from 1024px Payload's width applies again. */
+.payload-settings::before,
+.payload-settings::after {
+  width: calc(100% + var(--gutter-h) * 2);
+}
+
+@media (--bp-lg) {
+  .payload-settings::before,
+  .payload-settings::after {
+    width: calc(100% + var(--base) * 5);
+  }
+}
+
+/* ---------- Payload's native form fields: design input border (#B7C8D0), not the card line ----------
+ * Payload's formInput mixin borders fields with --theme-elevation-150, the faint card line, so in the
+ * light theme inputs on white cards almost vanish. The design draws inputs with a stronger border. */
+.field-type.text:not(.has-many) input,
+.field-type.email input,
+.field-type.number:not(.has-many) input,
+.field-type.password input,
+.field-type.confirm-password input,
+.field-type.textarea textarea,
+.auth-fields .field-type.api-key input,
+.date-time-picker .react-datepicker__input-container input,
+.react-select .rs__control,
+.code-editor,
+.point input,
+.edit-upload__input input,
+.file-field__filename,
+.file-field__remote-file,
+.search-filter__input,
+.item-search__input,
+.block-search__input,
+.condition-value-text,
+.condition-value-number,
+.checkbox-input__input {
+  border-color: var(--admin-input-border);
+}
+
+.field-type.text input:hover,
+.field-type.email input:hover,
+.field-type.number input:hover,
+.field-type.password input:hover,
+.field-type.confirm-password input:hover,
+.field-type.textarea textarea:hover,
+.date-time-picker .react-datepicker__input-container input:hover,
+.react-select .rs__control:hover,
+.search-filter__input:hover {
+  border-color: var(--admin-input-line);
+}
+
+.field-type.text input:focus,
+.field-type.email input:focus,
+.field-type.number input:focus,
+.field-type.password input:focus,
+.field-type.confirm-password input:focus,
+.field-type.textarea textarea:focus,
+.date-time-picker .react-datepicker__input-container input:focus,
+.react-select .rs__control:focus-within,
+.search-filter__input:focus {
+  border-color: var(--admin-focus);
 }
 
 @keyframes admin-modal-in {
