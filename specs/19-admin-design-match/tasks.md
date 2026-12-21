@@ -587,3 +587,8 @@ Verified on `http://localhost:3000/admin` (signed in as `admin@sams-admin.com`, 
 - **Screenshots** under `/tmp/claude-1000/s/103599851626/scratchpad/g8/`: `admin-1440-video-preview.jpg`, `admin-1440-preview-playing.jpg`, `admin-375-video-editor.jpg`, `partners-say-1440-before-play.jpg`, `partners-say-1440-playing.jpg`, `partners-say-375.jpg`, `about-1440-videos.jpg`, `about-375-videos.jpg`.
 - **Not checked:** an uploaded cover (only the YouTube-thumbnail fallback was exercised in the browser) and the "This video is no longer available" state (covered by `testimonials-placement.int.spec.ts`). Dark mode does not apply: the public site has no dark theme, and the admin was checked in its current theme only.
 - **Pending G9:** human check and sign-off of Stage G.
+
+### Fix 2026-12-21 — admin content width cap
+- Live admin (https://sams-web.revinr.com/admin/, 1900px window) left the right half blank: every custom view set `max-width: var(--admin-content-max-w)` = 72rem, which is 936px at Payload's 13px root.
+- Design `.adm-main` has no max-width (`flex:999 1 680px`), so it fills the window. `--admin-content-max-w` in `src/styles/theme.css` is now `none`. The overview shortcut grid (`auto-fill`) and the shared box (880px in design) are unchanged.
+- Checked on live, with a temporary in-page style override, nothing saved: Overview, Testimonials, Events & Insights, Brochures, Calculator Enquiries and Users & access each fill 1684px (the full main column). `npx stylelint src/styles/theme.css` exit 0. Not deployed yet.

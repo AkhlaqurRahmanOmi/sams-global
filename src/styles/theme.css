@@ -556,7 +556,7 @@
   --admin-glyph-size: 2.25rem;
   --admin-modal-max-w: 30rem;
   --admin-shortcut-min: 14.375rem;
-  --admin-content-max-w: 72rem;
+  --admin-content-max-w: none; /* design .adm-main fills the window (flex:999), no cap */
   --admin-help-max-w: 46rem;
   --admin-header-rule-w: 0.1875rem;
   --admin-count-min-w: 2rem;
