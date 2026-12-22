@@ -18,6 +18,10 @@
   text-align: start;
 }
 
+.permission-matrix__table .permission-matrix__lead {
+  padding-inline-start: 0; /* content-area text lines up with the field labels */
+}
+
 .permission-matrix__area {
   display: block;
 }
@@ -30,9 +34,13 @@
 .permission-matrix__group {
   display: grid;
   gap: calc(var(--base) * 0.25);
-  margin-block-start: var(--base);
+  margin: var(--base) 0 0;
   padding: calc(var(--base) * 0.5) 0 0;
   border: 0;
+}
+
+.permission-matrix__group legend {
+  padding: 0;
 }
 
 .permission-matrix__check {

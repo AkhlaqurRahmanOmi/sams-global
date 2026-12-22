@@ -103,6 +103,16 @@ const protectAccess: CollectionBeforeChangeHook = async ({ data, originalDoc, op
   return data
 }
 
+export const SELF_DELETE_MESSAGE =
+  'You can’t delete your own account. Another administrator can suspend or remove it.'
+
+/** Nobody deletes their own account, on any path (REST, Local API with a user, overrideAccess). */
+const protectSelfDelete: CollectionBeforeDeleteHook = ({ id, req }) => {
+  if (req.user && String(req.user.id) === String(id)) {
+    throw new APIError(SELF_DELETE_MESSAGE, 403)
+  }
+}
+
 const protectLastAdminDelete: CollectionBeforeDeleteHook = async ({ id, req }) => {
   const user = await req.payload.findByID({
     collection: 'users',
@@ -240,6 +250,13 @@ const manageOrSelf: Access = async ({ req }) => {
 
 const manageUsers: Access = async ({ req }) => can(await loadAccessUser(req), 'users.manage')
 
+/** Managers may delete other accounts, never their own (also hides Delete on /admin/account). */
+const manageOthers: Access = async ({ req }) => {
+  const user = await loadAccessUser(req)
+  if (!user || !can(user, 'users.manage')) return false
+  return { id: { not_equals: user.id } }
+}
+
 const managersOnly = fieldAccess('users.manage')
 
 export const Users: CollectionConfig = {
@@ -247,7 +264,7 @@ export const Users: CollectionConfig = {
   access: {
     admin: activeAccount,
     create: manageUsers,
-    delete: manageUsers,
+    delete: manageOthers,
     read: manageOrSelf,
     unlock: manageUsers,
     update: manageOrSelf,
@@ -330,7 +347,7 @@ export const Users: CollectionConfig = {
   ],
   hooks: {
     beforeChange: [protectAccess],
-    beforeDelete: [protectLastAdminDelete],
+    beforeDelete: [protectSelfDelete, protectLastAdminDelete],
     beforeLogin: [refuseSuspendedLogin],
     afterLogin: [activateInvitedOnLogin],
     afterChange: [auditUserChange],

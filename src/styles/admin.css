@@ -22,7 +22,8 @@
  * react-select, rs__control, code-editor, point, edit-upload__input,
  * file-field__filename, file-field__remote-file, search-filter__input, item-search__input,
  * block-search__input, condition-value-text, condition-value-number, checkbox-input__input,
- * payload-settings
+ * payload-settings, document-fields__sidebar, relationship-add-new, tooltip--position-top,
+ * popup__content, popup-button-list__button
  */
 
 @import "./admin/atoms.css";
@@ -53,6 +54,7 @@ html {
 /* ---------- Payload variables ---------- */
 :root {
   --base-body-size: 16;
+  --gutter-h: var(--admin-gutter);
   --color-base-0: var(--admin-base-0);
   --color-base-50: var(--admin-base-50);
   --color-base-100: var(--admin-base-100);
@@ -98,6 +100,13 @@ html {
   --style-radius-m: var(--radius-md);
   --style-radius-l: var(--radius-panel);
   --theme-overlay: var(--admin-overlay);
+}
+
+/* ---------- Page gutter: design .adm-main padding (16px phones, 32px from 768px), not Payload's 60px ---------- */
+@media (--bp-md) {
+  :root {
+    --gutter-h: var(--admin-gutter-md);
+  }
 }
 
 /* Payload sets these on html[data-theme=dark] (layered); restate so ours win in both themes. */
@@ -209,6 +218,16 @@ html[data-theme] body {
     height: auto;
     min-height: 100%;
     padding: 0; /* .c-adm-nav carries the design's 20px 12px padding */
+    overflow: visible; /* Payload's overflow:auto would trap the sticky sidebar below */
+  }
+
+  /* Sidebar links stay on screen while long pages scroll. */
+  .nav__scroll > .c-adm-nav {
+    position: sticky;
+    top: 0;
+    flex-grow: 0;
+    height: var(--admin-nav-sticky-h);
+    overflow-y: auto;
   }
 }
 
@@ -303,6 +322,54 @@ html[data-theme] body {
 /* ---------- Login ---------- */
 .login__brand {
   margin-bottom: var(--space-8);
+}
+
+/* ---------- Account / user edit: email + password block on the same left edge as the other fields ----------
+ * Payload draws .auth-fields as a grey box with 40px padding, which insets Email from Name and the
+ * permissions below. Keep it as a section with a rule underneath instead. */
+.auth-fields {
+  padding: 0 0 var(--space-6);
+  margin-bottom: var(--space-6);
+  border-bottom: var(--border-width-thin) solid var(--admin-line);
+  background: none;
+}
+
+/* The "+" next to Role: its tooltip is centred on a button at the column's right edge, which gave the
+ * sidebar a horizontal scrollbar. Anchor it to the button's right edge instead. */
+.document-fields__sidebar .relationship-add-new .tooltip--position-top {
+  right: 0;
+  left: auto;
+  transform: translate3d(0, calc(var(--caret-size) * -1), 0);
+}
+
+.document-fields__sidebar .relationship-add-new .tooltip--position-top::after {
+  right: var(--space-3);
+  left: auto;
+  transform: translate3d(0, 100%, 0);
+}
+
+/* ---------- Popup menus (Save ⋮ → Create New / Duplicate / Delete): design card style ---------- */
+.popup__content {
+  --popup-button-highlight: var(--admin-nav-hover-bg);
+
+  padding: var(--space-1-5);
+  border: var(--border-width-thin) solid var(--admin-line);
+  border-radius: var(--radius-md);
+  background: var(--admin-surface);
+  box-shadow: var(--admin-card-shadow-hover);
+}
+
+.popup-button-list__button {
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-control);
+  color: var(--admin-text);
+  font-family: var(--font-sans);
+  font-size: var(--fs-caption);
+  font-weight: var(--fw-medium);
+}
+
+.popup-button-list__button[id='action-delete'] {
+  color: var(--admin-alert-fg);
 }
 
 /* ---------- Account › Payload settings dividers ----------

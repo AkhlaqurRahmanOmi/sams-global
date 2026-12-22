@@ -55,7 +55,15 @@
 
 @media (--bp-lg) {
   .c-adm-pcards__split {
-    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.5fr);
+    grid-template-columns: minmax(0, var(--admin-pcards-list-w)) minmax(0, 1fr);
+  }
+
+  /* The card list stays beside the long editor while it scrolls. */
+  .c-adm-pcards__listpanel {
+    position: sticky;
+    top: var(--admin-sticky-top);
+    max-height: var(--admin-pcards-list-max-h);
+    overflow-y: auto;
   }
 }
 

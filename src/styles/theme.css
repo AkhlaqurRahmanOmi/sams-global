@@ -588,6 +588,12 @@
   --admin-statusbar-shadow: 0 0.25rem 0.875rem rgb(22 44 53 / 8%);
   --admin-statusbar-shadow-desktop: none;
   --admin-statusbar-top: var(--space-4);
+  --admin-sticky-top: var(--space-4); /* sticky side panels sit 16px below the viewport top */
+  --admin-nav-sticky-h: 100vh; /* desktop sidebar: one screen tall, scrolls on its own */
+  --admin-pcards-list-w: 23.75rem; /* Admin-CustomPreviews: list panel max-width 380px */
+  --admin-pcards-list-max-h: calc(100vh - 2rem);
+  --admin-gutter: var(--space-4); /* design .adm-main side padding: 16px on phones */
+  --admin-gutter-md: var(--space-8); /* 32px from 768px */
   --admin-statusbar-bottom: 0;
   --admin-statusbar-z: var(--z-sticky);
   --admin-nav-pages-max-h: 22.5rem;

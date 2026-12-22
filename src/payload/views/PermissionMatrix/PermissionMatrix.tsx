@@ -48,7 +48,9 @@ export function PermissionMatrix({ field, path, readOnly }: TextFieldClientProps
         <table className="permission-matrix__table">
           <thead>
             <tr>
-              <th scope="col">Content area</th>
+              <th className="permission-matrix__lead" scope="col">
+                Content area
+              </th>
               {LEVELS.map((l) => (
                 <th key={l.value} scope="col">
                   {l.label}
@@ -61,7 +63,7 @@ export function PermissionMatrix({ field, path, readOnly }: TextFieldClientProps
               const current = levelOf(keys, area.key)
               return (
                 <tr key={area.key}>
-                  <th scope="row">
+                  <th className="permission-matrix__lead" scope="row">
                     <strong className="permission-matrix__area">{area.label}</strong>
                     <span className="permission-matrix__help">{area.help}</span>
                   </th>

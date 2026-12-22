@@ -490,7 +490,7 @@ export function PreviewCardsClient({
       />
 
       <div className="c-adm-pcards__split">
-        <section className="c-adm-card" aria-labelledby="pcards-list-heading">
+        <section className="c-adm-card c-adm-pcards__listpanel" aria-labelledby="pcards-list-heading">
           <div className="c-adm-card__head">
             <h2 className="c-adm-card__title" id="pcards-list-heading">
               Your cards

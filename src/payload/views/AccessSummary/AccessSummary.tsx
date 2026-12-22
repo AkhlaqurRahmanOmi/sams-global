@@ -27,7 +27,10 @@ export async function AccessSummaryField({ payload, data }: { payload: Payload; 
   return (
     <div className="field-type">
       <p className="field-description">
-        <strong>Effective access:</strong> {summarise(await withRole(payload, data))}
+        {/* One flex item: Payload's .field-description is flex, which drops a bare space. */}
+        <span>
+          <strong>Effective access:</strong> {summarise(await withRole(payload, data))}
+        </span>
       </p>
     </div>
   )
