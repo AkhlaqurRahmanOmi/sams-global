@@ -11,7 +11,7 @@ import { payFigures } from '@/lib/previews/figures'
 import { PREVIEW_SEED } from '@/lib/previews/seed'
 import { statusTone } from '@/lib/previews/tone'
 import { PREVIEW_ORDER } from '@/lib/previews/types'
-import { buildPreviewView, dwell, isAnimated, stepDelay } from '@/lib/previews/view'
+import { buildPreviewView, dwell, stepDelay } from '@/lib/previews/view'
 
 describe('payFigures (counted from rows, never stored)', () => {
   it('counts the total, then each status in first-seen order, case-insensitive', () => {
@@ -92,9 +92,21 @@ describe('buildPreviewView', () => {
     expect(v.figures[0].value).toBe(String(Math.round((124 * 2) / 5)))
   })
 
-  it('CRM is static at every step', () => {
-    expect(buildPreviewView('crm', PREVIEW_SEED, 0)).toEqual(buildPreviewView('crm', PREVIEW_SEED))
-    expect(isAnimated('crm')).toBe(false)
+  it('CRM brings students in one by one and leaves the figures alone (spec 20 CF-10)', () => {
+    const final = buildPreviewView('crm', PREVIEW_SEED)
+    const v = buildPreviewView('crm', PREVIEW_SEED, 3)
+    expect(v.rows.map((r) => r.dim)).toEqual(final.rows.map((_, i) => i >= 2))
+    expect(v.rows[0]).toEqual(final.rows[0])
+    expect(v.rows[2].pills[0].text).toBe('Updating…')
+    expect(v.figures).toEqual(final.figures)
+  })
+
+  it('CRM ends on every student with their stage', () => {
+    const final = buildPreviewView('crm', PREVIEW_SEED)
+    expect(final.rows.map((r) => [r.dim, r.pills[0].text])).toEqual(
+      PREVIEW_SEED.crm.students.slice(0, 5).map((s) => [false, s.stage]),
+    )
+    expect(final.footnote).toBe('Showing the latest records')
   })
 
   it('never shows more than 5 rows', () => {

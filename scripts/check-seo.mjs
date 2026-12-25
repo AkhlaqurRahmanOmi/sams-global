@@ -7,6 +7,9 @@ const SUFFIX = ' — SAMS Global'
 const EXTRA = ['/contact/?type=demo', '/events-and-insights/?tab=past']
 const NOT_FOUND = ['/no-such-page/', '/products/no-such-product/']
 
+const LOCAL_URL = /https?:\/\/(?:localhost|127\.0\.0\.1)(?::\d+)?/g
+const isLocal = (url) => ['localhost', '127.0.0.1'].includes(new URL(url).hostname)
+
 let failures = 0
 const fail = (url, msg) => {
   failures += 1
@@ -63,8 +66,13 @@ function nestedType(pathname) {
 async function checkPage(url) {
   const res = await fetch(url, { redirect: 'manual' })
   if (res.status !== 200) return fail(url, `status ${res.status}`)
-  const h = head(await res.text())
+  const html = await res.text()
+  const h = head(html)
   const path = new URL(url).pathname
+
+  // Spec 20 CF-02b: a public site must never send visitors to a local address.
+  const local = isLocal(base) ? [] : [...new Set(html.match(LOCAL_URL) ?? [])]
+  if (local.length) fail(url, `local address in HTML: ${local.join(', ')}`)
 
   if (!h.title) fail(url, 'no <title>')
   const suffixCount = h.title.split(SUFFIX).length - 1

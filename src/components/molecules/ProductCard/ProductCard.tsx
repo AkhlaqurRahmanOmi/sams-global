@@ -4,6 +4,7 @@ import type { CSSProperties, ReactNode } from 'react'
 
 import { ColourDot } from '@/components/atoms/ColourDot'
 import { Icon } from '@/components/atoms/Icon'
+import { hasProductIllustration, ProductIllustration } from '@/components/atoms/ProductIllustration'
 import type { ShellProduct } from '@/lib/site-shell'
 
 import './ProductCard.css'
@@ -25,6 +26,12 @@ export function ProductCard({
   const classes = ['c-product-card', className].filter(Boolean).join(' ')
   const accentVars = {
     '--product-accent': product.accent.main,
+    // Read by the illustration.
+    '--accent-main': product.accent.main,
+    '--accent-text': product.accent.text,
+    '--accent-tint': product.accent.tint,
+    '--accent-line': product.accent.line,
+    '--accent-on': product.accent.on,
   } as CSSProperties
 
   return (
@@ -45,6 +52,11 @@ export function ProductCard({
       )}
       {product.card.line ? <p className="c-product-card__line">{product.card.line}</p> : null}
       {product.card.body ? <p className="c-product-card__body">{product.card.body}</p> : null}
+      {hasProductIllustration(product.key) ? (
+        <div aria-hidden="true" className="c-product-card__illus">
+          <ProductIllustration compact productKey={product.key} />
+        </div>
+      ) : null}
       {showWorksOnOwn ? (
         <span className="c-product-card__badge">
           <Icon name="check-circle" size="md" />

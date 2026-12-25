@@ -75,7 +75,7 @@
 
 @media (--bp-lg) {
   .c-audience-product-card {
-    grid-row: span 4;
+    grid-row: span 5;
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: subgrid;

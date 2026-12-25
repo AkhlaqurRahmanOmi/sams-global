@@ -14,7 +14,7 @@ import {
 
 import { PreviewPanel, type PreviewPanelLogo } from '@/components/molecules/PreviewPanel'
 import { PREVIEW_FINAL_STEP, type PreviewKey, type ProductPreviewsData } from '@/lib/previews/types'
-import { buildPreviewView, dwell, isAnimated, stepDelay } from '@/lib/previews/view'
+import { buildPreviewView, dwell, stepDelay } from '@/lib/previews/view'
 
 export interface PreviewSlide {
   key: PreviewKey
@@ -88,9 +88,9 @@ export function PreviewCarousel({
     stepTimer.current = null
   }
 
-  const playSequence = useCallback((key: PreviewKey) => {
+  const playSequence = useCallback(() => {
     clearStep()
-    if (prefersReducedMotion() || !isAnimated(key)) {
+    if (prefersReducedMotion()) {
       setStep(PREVIEW_FINAL_STEP)
       return
     }
@@ -110,7 +110,7 @@ export function PreviewCarousel({
       rotateTimer.current = setTimeout(() => {
         const next = order[(order.indexOf(key) + 1) % order.length] ?? key
         setActive(next)
-        playSequence(next)
+        playSequence()
         scheduleRef.current(next)
       }, dwell(key))
     },
@@ -133,7 +133,7 @@ export function PreviewCarousel({
     const start = setTimeout(() => {
       if (!prefersReducedMotion() && !initiallyPicked) {
         setPaused(false)
-        playSequence(initialKey)
+        playSequence()
         schedule(initialKey)
       }
     }, 0)
@@ -170,7 +170,7 @@ export function PreviewCarousel({
     setPaused(true)
     setPicked(true)
     setActive(key)
-    playSequence(key)
+    playSequence()
     if (focus) tabRefs.current[key]?.focus()
   }
 
@@ -214,8 +214,8 @@ export function PreviewCarousel({
   const controls = enhanced ? (
     <>
       <span>
-        {isAnimated(active) && !reduced ? (
-          <button className="c-in-action__control" onClick={() => playSequence(active)} type="button">
+        {!reduced ? (
+          <button className="c-in-action__control" onClick={playSequence} type="button">
             Replay demo
           </button>
         ) : null}

@@ -2,7 +2,16 @@ import './ProductIllustration.css'
 
 export type ProductIllustrationKey = 'pay' | 'manage' | 'planner' | 'crm'
 
+const ILLUSTRATION_KEYS: readonly string[] = ['pay', 'manage', 'planner', 'crm']
+
+/** Products added later in the CMS have no drawing. */
+export function hasProductIllustration(key: string): key is ProductIllustrationKey {
+  return ILLUSTRATION_KEYS.includes(key)
+}
+
 export interface ProductIllustrationProps {
+  /** Inside a narrow card: Manage keeps its phone layout, CRM keeps it below --bp-lg. */
+  compact?: boolean
   productKey: string
   className?: string
 }
@@ -340,8 +349,8 @@ function ManageIllustration({ classes }: { classes: string }) {
   )
 }
 
-export function ProductIllustration({ productKey, className }: ProductIllustrationProps) {
-  const classes = ['c-illus', className].filter(Boolean).join(' ')
+export function ProductIllustration({ productKey, compact = false, className }: ProductIllustrationProps) {
+  const classes = ['c-illus', compact ? 'c-illus--compact' : '', className].filter(Boolean).join(' ')
 
   if (productKey === 'crm') {
     return <CrmIllustration classes={classes} />

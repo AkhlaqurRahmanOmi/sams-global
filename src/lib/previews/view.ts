@@ -50,11 +50,6 @@ export interface PreviewView {
   footnote: string | null
 }
 
-/** Pay, Planner and Manage play a step sequence; CRM is static. */
-export function isAnimated(key: PreviewKey): boolean {
-  return key !== 'crm'
-}
-
 /** Delay before moving to `step` (1000 ms, then 700 ms, then 550 ms per step). */
 export function stepDelay(step: number): number {
   return step === 1 ? 1000 : step === 2 ? 700 : 550
@@ -84,7 +79,7 @@ export function buildPreviewView(
   data: ProductPreviewsData,
   step: number = PREVIEW_FINAL_STEP,
 ): PreviewView {
-  const animating = isAnimated(key) && step < PREVIEW_FINAL_STEP
+  const animating = step < PREVIEW_FINAL_STEP
   const base = {
     key,
     productName: PREVIEW_NAMES[key],
@@ -132,6 +127,9 @@ export function buildPreviewView(
 
   if (key === 'crm') {
     const d = data.crm
+    const students = d.students.slice(0, PREVIEW_MAX_ROWS)
+    // Spec 20 CF-10: students come in one by one. The figures are totals, not the sum of these rows, so they stay.
+    const shown = animating ? Math.max(0, Math.min(students.length, step - 1)) : students.length
     return {
       ...base,
       title: d.title,
@@ -139,10 +137,10 @@ export function buildPreviewView(
       linkLabel: d.linkLabel,
       href: d.href,
       figures: d.figures.slice(0, 4),
-      rows: d.students.slice(0, PREVIEW_MAX_ROWS).map((s) => ({
-        dim: false,
+      rows: students.map((s, i) => ({
+        dim: i >= shown,
         cells: [cell(s.name, { bold: true }), cell(s.course, { muted: true })],
-        pills: [pill(s.stage)],
+        pills: [pill(i < shown ? s.stage : 'Updating…')],
       })),
       footnote: 'Showing the latest records',
     }

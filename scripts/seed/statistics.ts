@@ -22,7 +22,7 @@ export async function statistics(payload: Payload, req: PayloadRequest): Promise
   }
 
   const NOTE =
-    'Figures cover seven universities as at November 2026 and exclude the September 2026 intake.'
+    'Figures cover seven universities as at November 2026 and exclude the September 2026 recruitment intake.'
   const stats = [
     {
       ref: 'pay-claims',

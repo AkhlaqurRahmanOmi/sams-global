@@ -49,16 +49,9 @@
   }
 
   .c-about-story__inner {
-    flex-flow: row wrap;
+    display: grid;
+    grid-template-columns: var(--about-story-columns);
     gap: var(--space-12);
-    align-items: flex-start;
-  }
-
-  .c-about-story__intro {
-    flex: 1 1 var(--about-story-copy-min-w);
-  }
-
-  .c-about-story__body {
-    flex: 1 1 var(--about-story-body-min-w);
+    align-items: start;
   }
 }

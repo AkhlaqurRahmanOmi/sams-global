@@ -16,8 +16,8 @@ export interface TrustedByProps {
   link?: { href: string; label: string }
 }
 
-/** "What our Partners Say →" goes to the testimonials on About (human, 2026-12-14). */
-export const PARTNERS_LINK = { href: '/about/#say-title', label: 'What our Partners Say' }
+/** "What our Partners Say →" goes to the testimonials page (spec 20 CF-07, client feedback 2026-12-22). */
+export const PARTNERS_LINK = { href: '/what-our-partners-say/', label: 'What our Partners Say' }
 
 /** "Trusted by institutions" (homepage and For institutions): orange rule, heading, logo strip, figures. */
 export function TrustedBy({

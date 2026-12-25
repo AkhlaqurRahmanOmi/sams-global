@@ -1,11 +1,12 @@
 import { describe, expect, it } from 'vitest'
 
 import { formatStat, spokenStat } from '@/lib/statistics/format'
+import { countUpText } from '@/lib/statistics/count-up'
 import { illustrativeNote, statSet, type StatInput } from '@/lib/statistics/set'
 import { productSlotKey, SLOT_FULL_MESSAGE, validateSlot } from '@/lib/statistics/slots'
 
 const NOTE =
-  'Figures cover seven universities as at November 2026 and exclude the September 2026 intake.'
+  'Figures cover seven universities as at November 2026 and exclude the September 2026 recruitment intake.'
 const pay = (id: string, value: number, format: string, label: string): StatInput => ({
   id,
   value,
@@ -28,6 +29,19 @@ describe('formatStat / spokenStat (FR-ST-6, FR-ST-8)', () => {
     expect(spokenStat({ value: 102800000, format: 'gbp-millions' })).toBe('£102.8 million')
     expect(spokenStat({ value: 53458, format: 'number' })).toBe('53,458')
     expect(spokenStat({ value: 89, format: 'percent' })).toBe('89%')
+  })
+})
+
+describe('countUpText (spec 20 CF-06c)', () => {
+  it.each([
+    [53458, 'number', '0', '53,458'],
+    [102800000, 'gbp-millions', '£0.0m', '£102.8m'],
+    [1250, 'gbp', '£0', '£1,250'],
+    [89, 'percent', '0%', '89%'],
+  ])('%s as %s runs from %s to %s', (value, format, first, last) => {
+    expect(countUpText({ value, format }, 0)).toBe(first)
+    expect(countUpText({ value, format }, 1)).toBe(last)
+    expect(last).toBe(formatStat({ value, format }))
   })
 })
 

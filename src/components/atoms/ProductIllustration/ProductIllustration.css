@@ -369,39 +369,39 @@
 }
 
 @media (--bp-sm) {
-  .c-illus__steps {
+  :where(.c-illus:not(.c-illus--compact)) .c-illus__steps {
     grid-template-columns: repeat(5, minmax(0, 1fr));
     gap: var(--space-0);
   }
 
-  .c-illus__steps::before {
+  :where(.c-illus:not(.c-illus--compact)) .c-illus__steps::before {
     inset: var(--illus-rail-offset) 10% auto;
     width: auto;
     height: var(--border-width-accent);
   }
 
-  .c-illus__step {
+  :where(.c-illus:not(.c-illus--compact)) .c-illus__step {
     flex-direction: column;
     gap: var(--space-1-5);
     text-align: center;
     font-size: var(--fs-micro);
   }
 
-  .c-illus__dot {
+  :where(.c-illus:not(.c-illus--compact)) .c-illus__dot {
     width: var(--illus-dot-size);
     height: var(--illus-dot-size);
   }
 
-  .c-illus__net {
+  :where(.c-illus:not(.c-illus--compact)) .c-illus__net {
     grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
     grid-template-rows: auto auto;
   }
 
-  .c-illus__lines {
+  :where(.c-illus:not(.c-illus--compact)) .c-illus__lines {
     display: block;
   }
 
-  .c-illus__uni {
+  :where(.c-illus:not(.c-illus--compact)) .c-illus__uni {
     grid-column: 2;
     grid-row: 1 / span 2;
     flex-direction: column;
@@ -409,33 +409,59 @@
     max-width: var(--illus-uni-max-w);
   }
 
-  .c-illus__uni-circle {
+  :where(.c-illus:not(.c-illus--compact)) .c-illus__uni-circle {
     width: var(--illus-uni-size);
     height: var(--illus-uni-size);
   }
 
-  .c-illus__uni-svg {
+  :where(.c-illus:not(.c-illus--compact)) .c-illus__uni-svg {
     width: var(--space-7);
     height: var(--space-7);
   }
 
-  .c-illus__agency--tl {
+  :where(.c-illus:not(.c-illus--compact)) .c-illus__agency--tl {
     grid-column: 1;
     grid-row: 1;
   }
 
-  .c-illus__agency--bl {
+  :where(.c-illus:not(.c-illus--compact)) .c-illus__agency--bl {
     grid-column: 1;
     grid-row: 2;
   }
 
-  .c-illus__agency--tr {
+  :where(.c-illus:not(.c-illus--compact)) .c-illus__agency--tr {
     grid-column: 3;
     grid-row: 1;
   }
 
-  .c-illus__agency--br {
+  :where(.c-illus:not(.c-illus--compact)) .c-illus__agency--br {
     grid-column: 3;
     grid-row: 2;
+  }
+}
+
+/* In a card the CRM steps go side by side only once the card is wide (homepage, two columns). */
+@media (--bp-lg) {
+  :where(.c-illus--compact) .c-illus__steps {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: var(--space-0);
+  }
+
+  :where(.c-illus--compact) .c-illus__steps::before {
+    inset: var(--illus-rail-offset) 10% auto;
+    width: auto;
+    height: var(--border-width-accent);
+  }
+
+  :where(.c-illus--compact) .c-illus__step {
+    flex-direction: column;
+    gap: var(--space-1-5);
+    text-align: center;
+    font-size: var(--fs-micro);
+  }
+
+  :where(.c-illus--compact) .c-illus__dot {
+    width: var(--illus-dot-size);
+    height: var(--illus-dot-size);
   }
 }

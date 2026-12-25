@@ -44,7 +44,8 @@ function eventToCard(event: PublicEvent, eyebrow: string): FeaturedCard {
     eyebrow,
     title: event.title,
     body: eventBody(event),
-    cta: 'Find out more and register',
+    // CF-01a: no promise of registration while the event has none.
+    cta: event.registration === 'none' ? 'Find out more' : 'Find out more and register',
     href: `/events-and-insights/${event.slug}/`,
   }
 }

@@ -161,6 +161,7 @@
   --duration-fast: 150ms;
   --duration-base: 200ms;
   --duration-slow: 350ms;
+  --duration-count-up: 1400ms;
   --ease-standard: cubic-bezier(0.2, 0, 0, 1);
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --spinner-size-sm: 1rem;
@@ -240,6 +241,10 @@
   );
   --hero-photo-min-h: 28.75rem;
   --hero-ratio-phone: 16 / 10;
+
+  /* Spec 20 CF-06: the home headline and audience cards sit higher than in the design. */
+  --hero-ratio-phone-home: 16 / 7;
+  --hero-pad-top-home: var(--space-8);
   --hero-copy-max-w: 37.5rem;
 
   /* Design .hero-in.tall: 300px content + 56px top + 60px bottom padding (content-box). */
@@ -332,8 +337,7 @@
   --timeline-dot-ring: 0 0 0 0.1875rem var(--surface-page);
   --timeline-arrow-w: 1.375rem;
   --timeline-arrow-color: #7FA3B4;
-  --about-story-copy-min-w: 26.25rem;
-  --about-story-body-min-w: 32.5rem;
+  --about-story-columns: minmax(0, 4fr) minmax(0, 5fr);
   --about-how-card-min-w: 15rem;
   --about-partners-lead-max-w: 51.25rem;
   --about-quote-card-min-w: 20rem;

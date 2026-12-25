@@ -18,6 +18,9 @@ export type StatInput = {
 
 export type StatItemView = {
   id: string
+  /** Raw value and format, for the count-up (spec 20 CF-06c). */
+  value: number
+  format: StatFormat | string
   display: string
   label: string
   /** Full sentence for assistive technology, e.g. "53,458 commission claims recorded". */
@@ -70,6 +73,8 @@ export function statSet(stats: readonly StatInput[]): StatSetView {
     product: products.length === 1 ? products[0] : null,
     items: items.map((s) => ({
       id: s.id,
+      value: s.value,
+      format: s.format,
       display: formatStat(s),
       label: s.label,
       full: `${spokenStat(s)} ${s.label.toLowerCase()}${s.illustrative ? ' (illustrative figure)' : ''}`,

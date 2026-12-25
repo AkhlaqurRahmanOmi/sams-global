@@ -1,3 +1,4 @@
+import { CountUp } from '@/components/atoms/CountUp'
 import type { StatItemView } from '@/lib/statistics/set'
 
 import './StatFigure.css'
@@ -28,7 +29,7 @@ export function StatFigure({
     <div className={`c-stat-figure c-stat-figure--${variant}`}>
       {showProduct ? <span className="c-stat-figure__product">{item.product}</span> : null}
       <p aria-hidden="true" className="c-stat-figure__value">
-        {item.display}
+        <CountUp display={item.display} format={item.format} value={item.value} />
       </p>
       <span className="sr-only">
         {item.full}

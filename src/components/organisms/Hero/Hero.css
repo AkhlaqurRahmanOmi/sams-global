@@ -16,6 +16,10 @@
   aspect-ratio: var(--hero-ratio-phone);
 }
 
+.c-hero--home .c-hero__picture-wrap {
+  aspect-ratio: var(--hero-ratio-phone-home);
+}
+
 .c-hero__picture {
   position: absolute;
   inset: 0;
@@ -99,6 +103,10 @@
     aspect-ratio: auto;
   }
 
+  .c-hero--home .c-hero__picture-wrap {
+    aspect-ratio: auto;
+  }
+
   .c-hero__picture {
     position: absolute;
     inset: 0 0 0 auto;
@@ -121,6 +129,7 @@
   .c-hero--home .c-hero__in {
     min-height: auto;
     display: block;
+    padding-top: var(--hero-pad-top-home);
   }
 
   .c-hero--home .c-hero__title {

@@ -1,0 +1,13 @@
+/* While counting, an invisible copy of the final figure holds the width, so nothing moves. */
+.c-count-up {
+  display: inline-grid;
+}
+
+.c-count-up__final,
+.c-count-up__now {
+  grid-area: 1 / 1;
+}
+
+.c-count-up__final {
+  visibility: hidden;
+}

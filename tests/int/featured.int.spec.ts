@@ -92,6 +92,15 @@ describe('pickFeatured (P-1)', () => {
     })
   })
 
+  it('promises registration only when the event has a registration route (spec 20 CF-01a)', () => {
+    const cta = (registration: PublicEvent['registration']) =>
+      pickFeatured([makeEvent({ registration })], [], TODAY)?.cta
+    expect(cta('none')).toBe('Find out more')
+    for (const mode of ['form', 'external', 'interest', 'invite'] as const) {
+      expect(cta(mode)).toBe('Find out more and register')
+    }
+  })
+
   it('ignores non-featured upcoming events and uses the fallback brochure', () => {
     const unfeatured = makeEvent({ featured: false })
     const card = pickFeatured([unfeatured], [makeBrochure()], TODAY)
