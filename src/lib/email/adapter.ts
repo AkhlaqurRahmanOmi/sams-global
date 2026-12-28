@@ -27,9 +27,16 @@ export type EmailTransport = (
   message: SendEmailOptions & { from: string },
 ) => Promise<EmailTransportResult | void>
 
+export type SmtpConfig = {
+  host: string
+  port: number
+  username: string
+  password: string
+  encryption: string
+}
+
 export type SamsEmailAdapterOptions = {
   from?: string
-  transportUrl?: string
   defaultFromName?: string
   transport?: EmailTransport
 }
@@ -49,11 +56,24 @@ export function emailMetaHeaders(meta: EmailSendMeta): Record<string, string> {
   return headers
 }
 
-export function isEmailSenderConfigured(
-  from = process.env.EMAIL_FROM,
-  transportUrl = process.env.EMAIL_TRANSPORT_URL,
-): boolean {
-  return Boolean(from?.trim() && transportUrl?.trim())
+/** Reads the `MAIL_*` variables. Returns null when SMTP is off or a required value is empty. */
+export function readSmtpConfig(): SmtpConfig | null {
+  if (process.env.MAIL_DRIVER?.trim().toLowerCase() !== 'smtp') return null
+  const host = process.env.MAIL_HOST?.trim()
+  const username = process.env.MAIL_USERNAME?.trim()
+  const password = process.env.MAIL_PASSWORD?.trim()
+  if (!host || !username || !password) return null
+  return {
+    host,
+    port: Number(process.env.MAIL_PORT) || 587,
+    username,
+    password,
+    encryption: process.env.MAIL_ENCRYPTION?.trim().toLowerCase() || 'tls',
+  }
+}
+
+export function isEmailSenderConfigured(): boolean {
+  return Boolean(process.env.EMAIL_FROM?.trim() && readSmtpConfig())
 }
 
 export function formatEmailFrom(from = process.env.EMAIL_FROM): string {
@@ -99,12 +119,7 @@ function stripInternalHeaders(
   headers: SendEmailOptions['headers'],
 ): SendEmailOptions['headers'] | undefined {
   if (!headers) return undefined
-  const internal = new Set([
-    HEADER_KIND,
-    HEADER_EVENT_ID,
-    HEADER_REGISTRATION_ID,
-    HEADER_MEET_LINK,
-  ])
+  const internal = new Set([HEADER_KIND, HEADER_EVENT_ID, HEADER_REGISTRATION_ID, HEADER_MEET_LINK])
   if (Array.isArray(headers)) {
     const filtered = headers.filter((h) => !internal.has(h.key.toLowerCase()))
     return filtered.length ? filtered : undefined
@@ -113,9 +128,7 @@ function stripInternalHeaders(
   for (const [k, v] of Object.entries(headers as Record<string, unknown>)) {
     if (!internal.has(k.toLowerCase())) filtered[k] = v
   }
-  return Object.keys(filtered).length
-    ? (filtered as SendEmailOptions['headers'])
-    : undefined
+  return Object.keys(filtered).length ? (filtered as SendEmailOptions['headers']) : undefined
 }
 
 function inferKind(message: SendEmailOptions): EmailKind {
@@ -130,36 +143,32 @@ function inferKind(message: SendEmailOptions): EmailKind {
   return 'update'
 }
 
-async function sendViaWebhook(
-  transportUrl: string,
+async function sendViaSmtp(
+  smtp: SmtpConfig,
   message: SendEmailOptions & { from: string },
 ): Promise<EmailTransportResult> {
-  if (transportUrl.startsWith('http://') || transportUrl.startsWith('https://')) {
-    const response = await fetch(transportUrl, {
-      method: 'POST',
-      headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({
-        from: message.from,
-        to: message.to,
-        subject: message.subject,
-        text: message.text,
-        html: message.html,
-        attachments: message.attachments,
-      }),
-    })
-    if (!response.ok) {
-      throw new Error(`Email webhook returned HTTP ${response.status}`)
-    }
-    return { messageId: `http-${response.status}` }
-  }
-  throw new Error(
-    'EMAIL_TRANSPORT_URL is configured with an unsupported scheme; install an SMTP transport or set an HTTPS webhook URL.',
-  )
+  // Loaded on first send: public pages import this module only to check the configuration.
+  const { default: nodemailer } = await import('nodemailer')
+  const secure = smtp.encryption === 'ssl' || smtp.port === 465
+  const transporter = nodemailer.createTransport({
+    host: smtp.host,
+    port: smtp.port,
+    secure,
+    // `tls` means STARTTLS: fail instead of sending credentials unencrypted.
+    requireTLS: !secure && smtp.encryption === 'tls',
+    auth: { user: smtp.username, pass: smtp.password },
+    // Some emails are sent while a visitor waits, so do not use the long defaults.
+    connectionTimeout: 15_000,
+    greetingTimeout: 15_000,
+    socketTimeout: 30_000,
+  })
+  const info = await transporter.sendMail(message)
+  return { messageId: info.messageId }
 }
 
 /**
  * Custom Payload email adapter (spec 19 D1, FR-EM-8).
- * When `EMAIL_FROM` or `EMAIL_TRANSPORT_URL` is unset/empty, logs every message into
+ * When `EMAIL_FROM` or the `MAIL_*` SMTP settings are unset/empty, logs every message into
  * `email-log` with `status: 'logged'` and calls no outbound transport.
  */
 export function samsEmailAdapter(options: SamsEmailAdapterOptions = {}): EmailAdapter {
@@ -172,8 +181,10 @@ export function samsEmailAdapter(options: SamsEmailAdapterOptions = {}): EmailAd
     defaultFromName,
     sendEmail: async (message: SendEmailOptions) => {
       const fromEnv = options.from ?? process.env.EMAIL_FROM ?? ''
-      const transportUrlEnv = options.transportUrl ?? process.env.EMAIL_TRANSPORT_URL ?? ''
-      const configured = isEmailSenderConfigured(fromEnv, transportUrlEnv)
+      const smtp = readSmtpConfig()
+      const transport =
+        options.transport ??
+        (smtp ? (mail: SendEmailOptions & { from: string }) => sendViaSmtp(smtp, mail) : null)
 
       const to = normalizeAddressList(message.to)
       const subject = message.subject?.trim() || '(no subject)'
@@ -193,7 +204,7 @@ export function samsEmailAdapter(options: SamsEmailAdapterOptions = {}): EmailAd
         sentAt,
       }
 
-      if (!configured) {
+      if (!fromEnv.trim() || !transport) {
         const entry = await payload.create({
           collection: 'email-log',
           overrideAccess: true,
@@ -215,9 +226,7 @@ export function samsEmailAdapter(options: SamsEmailAdapterOptions = {}): EmailAd
       }
 
       try {
-        const result = options.transport
-          ? await options.transport(outbound)
-          : await sendViaWebhook(transportUrlEnv.trim(), outbound)
+        const result = await transport(outbound)
 
         const entry = await payload.create({
           collection: 'email-log',

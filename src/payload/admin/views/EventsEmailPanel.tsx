@@ -273,7 +273,7 @@ export function EventsEmailPanel({
       <p className="c-adm-events__email-banner" role="status">
         {emailConfigured
           ? `Outbound sender active (${senderFrom}). Saving a draft never schedules reminders or sends emails.`
-          : 'No sender configured yet (EMAIL_FROM / EMAIL_TRANSPORT_URL empty) — messages are written to the Send log instead of leaving the server. Saving a draft never schedules reminders or sends emails.'}
+          : 'No sender configured yet (EMAIL_FROM / MAIL_* settings empty) — messages are written to the Send log instead of leaving the server. Saving a draft never schedules reminders or sends emails.'}
       </p>
 
       <div className="c-adm-events__email-grid">

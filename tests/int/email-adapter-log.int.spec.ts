@@ -1,8 +1,25 @@
 import { type Payload, type PayloadRequest } from 'payload'
 import { describe, expect, it, vi } from 'vitest'
 
-import { emailMetaHeaders, samsEmailAdapter } from '@/lib/email/adapter'
+import { emailMetaHeaders, isEmailSenderConfigured, samsEmailAdapter } from '@/lib/email/adapter'
 import { EmailLog } from '@/payload/collections/EmailLog'
+
+const smtpMock = vi.hoisted(() => ({ createTransport: vi.fn(), sendMail: vi.fn() }))
+vi.mock('nodemailer', () => ({ default: { createTransport: smtpMock.createTransport } }))
+
+function stubSmtpEnv(overrides: Record<string, string> = {}) {
+  const env = {
+    EMAIL_FROM: 'noreply@samsglobal.co.uk',
+    MAIL_DRIVER: 'smtp',
+    MAIL_HOST: 'smtp.postmarkapp.com',
+    MAIL_PORT: '587',
+    MAIL_USERNAME: 'token',
+    MAIL_PASSWORD: 'token',
+    MAIL_ENCRYPTION: 'tls',
+    ...overrides,
+  }
+  for (const [key, value] of Object.entries(env)) vi.stubEnv(key, value)
+}
 
 function reqWithUser(user: Record<string, unknown> | null): PayloadRequest {
   return {
@@ -20,10 +37,8 @@ describe('D1 & D2: samsEmailAdapter logged mode and EmailLog permissions', () =>
     }))
     const transportSpy = vi.fn()
 
-    const prevFrom = process.env.EMAIL_FROM
-    const prevTransport = process.env.EMAIL_TRANSPORT_URL
-    delete process.env.EMAIL_FROM
-    delete process.env.EMAIL_TRANSPORT_URL
+    vi.stubEnv('EMAIL_FROM', '')
+    vi.stubEnv('MAIL_DRIVER', '')
 
     try {
       const adapterFactory = samsEmailAdapter({ transport: transportSpy })
@@ -61,8 +76,7 @@ describe('D1 & D2: samsEmailAdapter logged mode and EmailLog permissions', () =>
         }),
       )
     } finally {
-      if (prevFrom !== undefined) process.env.EMAIL_FROM = prevFrom
-      if (prevTransport !== undefined) process.env.EMAIL_TRANSPORT_URL = prevTransport
+      vi.unstubAllEnvs()
     }
   })
 
@@ -72,7 +86,6 @@ describe('D1 & D2: samsEmailAdapter logged mode and EmailLog permissions', () =>
 
     const adapterFactory = samsEmailAdapter({
       from: 'events@samsglobal.co.uk',
-      transportUrl: 'smtp://configured',
       transport: transportSpy,
     })
     const initialized = adapterFactory({
@@ -94,6 +107,76 @@ describe('D1 & D2: samsEmailAdapter logged mode and EmailLog permissions', () =>
         data: expect.objectContaining({ status: 'sent', kind: 'reminder' }),
       }),
     )
+  })
+
+  it('sends over SMTP with STARTTLS using the MAIL_* settings', async () => {
+    stubSmtpEnv()
+    smtpMock.sendMail.mockResolvedValue({ messageId: 'smtp-1' })
+    smtpMock.createTransport.mockReturnValue({ sendMail: smtpMock.sendMail })
+    const createMock = vi.fn().mockResolvedValue({ id: 'log-3' })
+    try {
+      const attachments = [
+        { filename: 'invite.ics', content: 'BEGIN:VCALENDAR', contentType: 'text/calendar' },
+      ]
+      const result = await samsEmailAdapter()({
+        payload: { create: createMock } as unknown as Payload,
+      }).sendEmail({ to: 'priya@college.ac.uk', subject: 'Update', text: 'Hi', attachments })
+
+      expect(result).toEqual({ logged: false, id: 'log-3', messageId: 'smtp-1' })
+      expect(smtpMock.createTransport).toHaveBeenCalledWith(
+        expect.objectContaining({
+          host: 'smtp.postmarkapp.com',
+          port: 587,
+          secure: false,
+          requireTLS: true,
+          auth: { user: 'token', pass: 'token' },
+        }),
+      )
+      expect(smtpMock.sendMail).toHaveBeenCalledWith(
+        expect.objectContaining({ from: 'SAMS Global <noreply@samsglobal.co.uk>', attachments }),
+      )
+    } finally {
+      vi.unstubAllEnvs()
+    }
+  })
+
+  it('logs "failed" and rethrows when SMTP rejects the message', async () => {
+    stubSmtpEnv()
+    smtpMock.sendMail.mockRejectedValue(new Error('535 Authentication failed'))
+    smtpMock.createTransport.mockReturnValue({ sendMail: smtpMock.sendMail })
+    const createMock = vi.fn().mockResolvedValue({ id: 'log-4' })
+    try {
+      const adapter = samsEmailAdapter()({ payload: { create: createMock } as unknown as Payload })
+      await expect(
+        adapter.sendEmail({ to: 'priya@college.ac.uk', subject: 'Update', text: 'Hi' }),
+      ).rejects.toThrow('535 Authentication failed')
+      expect(createMock).toHaveBeenCalledWith(
+        expect.objectContaining({
+          data: expect.objectContaining({ status: 'failed', error: '535 Authentication failed' }),
+        }),
+      )
+    } finally {
+      vi.unstubAllEnvs()
+    }
+  })
+
+  it('counts as configured only with a sender, the smtp driver and credentials', () => {
+    try {
+      stubSmtpEnv()
+      expect(isEmailSenderConfigured()).toBe(true)
+      for (const key of [
+        'EMAIL_FROM',
+        'MAIL_DRIVER',
+        'MAIL_HOST',
+        'MAIL_USERNAME',
+        'MAIL_PASSWORD',
+      ]) {
+        stubSmtpEnv({ [key]: '' })
+        expect(isEmailSenderConfigured(), key).toBe(false)
+      }
+    } finally {
+      vi.unstubAllEnvs()
+    }
   })
 
   it('rejects EmailLog reads without registrations.email permission and allows with it', async () => {

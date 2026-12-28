@@ -34,7 +34,7 @@ import { generateMetadata } from '@/app/(site)/products/[slug]/savings-calculato
 describe('E6 & E10: calculator route metadata, 404 guard, links, and sitemap follow sender config', () => {
   it('omits calculator from sitemap and marks noindex when no email sender is configured', async () => {
     vi.stubEnv('EMAIL_FROM', '')
-    vi.stubEnv('EMAIL_TRANSPORT_URL', '')
+    vi.stubEnv('MAIL_DRIVER', '')
     try {
       const records = await getSitemapRecords()
       expect(records.some((r) => r.path === SAMS_CALCULATOR_PATH)).toBe(false)
@@ -51,7 +51,10 @@ describe('E6 & E10: calculator route metadata, 404 guard, links, and sitemap fol
 
   it('includes calculator in sitemap and removes noindex override when email sender is configured', async () => {
     vi.stubEnv('EMAIL_FROM', 'events@samsglobal.co.uk')
-    vi.stubEnv('EMAIL_TRANSPORT_URL', 'https://mail.example/send')
+    vi.stubEnv('MAIL_DRIVER', 'smtp')
+    vi.stubEnv('MAIL_HOST', 'smtp.example.com')
+    vi.stubEnv('MAIL_USERNAME', 'user')
+    vi.stubEnv('MAIL_PASSWORD', 'pass')
     try {
       const records = await getSitemapRecords()
       expect(records.some((r) => r.path === SAMS_CALCULATOR_PATH)).toBe(true)
